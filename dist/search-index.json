@@ -1,5 +1,13 @@
 [
   {
+    "title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules",
+    "url": "/articles/excel-conditional-formatting-cheat-sheet/",
+    "category": "excel",
+    "category_label": "Excel Formulas",
+    "reading_time": "6 min read",
+    "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"
+  },
+  {
     "title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas",
     "url": "/articles/excel-if-ifs-nested-logic/",
     "category": "excel",
@@ -80,6 +88,14 @@
     "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"
   },
   {
+    "title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference",
+    "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/",
+    "category": "windows-11",
+    "category_label": "Windows 11 Fixes",
+    "reading_time": "5 min read",
+    "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"
+  },
+  {
     "title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis",
     "url": "/articles/ai-prompts-excel-data-analysis/",
     "category": "ai-prompts",
@@ -102,6 +118,14 @@
     "category_label": "Work AI Prompts",
     "reading_time": "5 min read",
     "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"
+  },
+  {
+    "title": "AI Prompts for Slide Decks, Presentations & Speaker Notes",
+    "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/",
+    "category": "ai-prompts",
+    "category_label": "Work AI Prompts",
+    "reading_time": "6 min read",
+    "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"
   },
   {
     "title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports",

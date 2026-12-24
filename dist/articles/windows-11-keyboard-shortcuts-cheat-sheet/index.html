@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference | DeskCheatSheet</title>
+  <meta name="description" content="Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference | DeskCheatSheet">
+  <meta property="og:description" content="Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "description": "Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my Windows key shortcuts suddenly stop working?", "acceptedAnswer": {"@type": "Answer", "text": "On many laptops and mechanical keyboards, pressing Fn + Win (or a dedicated Game Mode key) locks the Windows key to prevent accidental presses. Toggle it back off first; if shortcuts still fail, restart Windows Explorer with taskkill /f /im explorer.exe && start explorer.exe."}}, {"@type": "Question", "name": "How do I make Win + V Clipboard History sync across PCs?", "acceptedAnswer": {"@type": "Answer", "text": "Press Win + R, run ms-settings:clipboard, and turn on both Clipboard history and Sync across your devices. You must be signed in with the same Microsoft account on each Windows 11 PC, and only text items smaller than 4 MB sync automatically."}}, {"@type": "Question", "name": "What is the fastest shortcut to move a window to a second monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Click the window (or switch to it with Alt + Tab) and press Win + Shift + Left Arrow or Win + Shift + Right Arrow. It preserves the window's maximized or snapped state when jumping displays."}}, {"@type": "Question", "name": "Can I use Win + PrintScreen instead of Win + Shift + S?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Win + PrintScreen immediately saves a full-screen PNG to Pictures\\Screenshots without opening an overlay. Use Win + Shift + S when you only want a specific region or open window copied to your clipboard."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  <h1>Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference</h1>
+  <p class="content-lead">Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>5 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#window-snapping-and-virtual-desktops">Window Snapping and Virtual Desktops</a></li><li><a href="#daily-productivity-clipboard-and-captures">Daily Productivity, Clipboard, and Captures</a></li><li><a href="#file-explorer-and-system-shortcuts">File Explorer and System Shortcuts</a></li><li><a href="#essential-win-r-run-commands">Essential Win + R Run Commands</a></li><li><a href="#set-up-power-user-shortcuts-and-fix-stuck-hotkeys">Set Up Power-User Shortcuts and Fix Stuck Hotkeys</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Memorizing the right Windows 11 keyboard shortcuts eliminates repetitive mouse travel and lets you manage windows, screenshots, and files in seconds. Keep this desk reference open to speed up daily office work, fix stuck hotkeys, and launch system tools directly from the keyboard.</p>
+<h2 id="window-snapping-and-virtual-desktops">Window Snapping and Virtual Desktops</h2>
+<p>Use these shortcuts to tile side-by-side spreadsheets, move apps across monitors, and separate projects into clean workspaces.</p>
+<div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Action</th><th>Best Used For</th></tr></thead><tbody><tr><td><code>Win + Z</code></td><td>Open Snap Layouts flyout</td><td>Choosing 2-, 3-, or 4-zone window grids</td></tr><tr><td><code>Win + Left / Right</code></td><td>Snap window to left or right half</td><td>Side-by-side documents and calls</td></tr><tr><td><code>Win + Up / Down</code></td><td>Maximize, restore, or minimize</td><td>Expanding charts or clearing space</td></tr><tr><td><code>Win + Alt + Up / Down</code></td><td>Snap window to top or bottom half</td><td>Vertical monitors and split chat views</td></tr><tr><td><code>Win + Shift + Left / Right</code></td><td>Move window to next monitor</td><td>Multi-display office desks</td></tr><tr><td><code>Win + D</code></td><td>Show or hide the Desktop</td><td>Reaching desktop files quickly</td></tr><tr><td><code>Win + Tab</code></td><td>Open Task View</td><td>Viewing all windows and desktops</td></tr><tr><td><code>Win + Ctrl + D</code></td><td>Create a new virtual desktop</td><td>Separating focus tasks from meetings</td></tr><tr><td><code>Win + Ctrl + Left / Right</code></td><td>Switch between virtual desktops</td><td>Jumping cleanly between projects</td></tr><tr><td><code>Win + Ctrl + F4</code></td><td>Close current virtual desktop</td><td>Consolidating open apps back together</td></tr></tbody></table></div>
+<h2 id="daily-productivity-clipboard-and-captures">Daily Productivity, Clipboard, and Captures</h2>
+<p>These built-in Windows 11 tools replace several third-party utilities when you know their hotkeys.</p>
+<div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Action</th><th>Notes</th></tr></thead><tbody><tr><td><code>Win + V</code></td><td>Open Clipboard History</td><td>Stores copied text and images; enable once</td></tr><tr><td><code>Win + .</code> (or <code>Win + ;</code>)</td><td>Open Emoji, GIF, and symbol picker</td><td>Includes math symbols and kaomoji</td></tr><tr><td><code>Win + Shift + S</code></td><td>Open Snipping Tool screenshot overlay</td><td>Captures region, window, or full screen</td></tr><tr><td><code>Win + Shift + R</code></td><td>Open Snipping Tool screen recorder</td><td>Available on updated Windows 11 builds</td></tr><tr><td><code>Win + H</code></td><td>Start Voice Typing dictation</td><td>Works inside most text fields</td></tr><tr><td><code>Win + L</code></td><td>Lock PC immediately</td><td>Essential habit before stepping away</td></tr><tr><td><code>Win + A</code></td><td>Open Quick Settings</td><td>Wi-Fi, Bluetooth, audio, and brightness</td></tr><tr><td><code>Win + N</code></td><td>Open Notification Center &amp; Calendar</td><td>Quick check of alerts and dates</td></tr><tr><td><code>Win + K</code></td><td>Open Cast menu</td><td>Connect to wireless displays or TVs</td></tr><tr><td><code>Win + 1</code> to <code>9</code></td><td>Launch or switch pinned taskbar app</td><td>Add <code>Shift</code> to open a new instance</td></tr></tbody></table></div>
+<h2 id="file-explorer-and-system-shortcuts">File Explorer and System Shortcuts</h2>
+<p>Keep hands on the home row while renaming files, managing Explorer tabs, and opening diagnostics.</p>
+<div class="table-wrap"><table><thead><tr><th>Shortcut</th><th>Action</th><th>Context</th></tr></thead><tbody><tr><td><code>Win + E</code></td><td>Open File Explorer</td><td>Works from any app</td></tr><tr><td><code>Win + I</code></td><td>Open Windows Settings</td><td>Faster than searching Start</td></tr><tr><td><code>Win + X</code></td><td>Open Quick Link (Power User) menu</td><td>Fast access to Terminal and Disk Management</td></tr><tr><td><code>Ctrl + Shift + Esc</code></td><td>Open Task Manager directly</td><td>Bypasses the <code>Ctrl + Alt + Del</code> screen</td></tr><tr><td><code>Ctrl + T</code> / <code>Ctrl + W</code></td><td>Open or close File Explorer tab</td><td>Windows 11 22H2 and newer</td></tr><tr><td><code>Alt + D</code> (or <code>Ctrl + L</code>)</td><td>Focus the address bar</td><td>Copy paths or type commands in Explorer</td></tr><tr><td><code>Ctrl + Shift + N</code></td><td>Create a new folder</td><td>File Explorer and Desktop</td></tr><tr><td><code>F2</code></td><td>Rename selected file or folder</td><td>Press <code>Tab</code> after to rename the next file</td></tr><tr><td><code>Alt + Enter</code></td><td>Open Properties dialog</td><td>Check file size, location, or permissions</td></tr><tr><td><code>Shift + Delete</code></td><td>Permanently delete selected items</td><td>Bypasses Recycle Bin (use carefully)</td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="essential-win-r-run-commands">Essential Win + R Run Commands</h2>
+<p>Press <strong><code>Win + R</code></strong>, type any command below, and press <strong>Enter</strong> to jump straight to system tools without digging through menus.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Opens</th><th>Quick Use Case</th></tr></thead><tbody><tr><td><code>ms-settings:clipboard</code></td><td>Clipboard Settings</td><td>Enable history and cross-device sync</td></tr><tr><td><code>ms-settings:multitasking</code></td><td>Multitasking Settings</td><td>Toggle Snap Layouts and window titles</td></tr><tr><td><code>appwiz.cpl</code></td><td>Programs and Features</td><td>Uninstall classic desktop apps</td></tr><tr><td><code>ncpa.cpl</code></td><td>Network Connections</td><td>Manage Wi-Fi and Ethernet adapters</td></tr><tr><td><code>devmgmt.msc</code></td><td>Device Manager</td><td>Update or inspect hardware drivers</td></tr><tr><td><code>services.msc</code></td><td>Windows Services</td><td>Restart Print Spooler or Bluetooth</td></tr><tr><td><code>wt</code></td><td>Windows Terminal</td><td>Launch PowerShell or Command Prompt</td></tr><tr><td><code>control</code></td><td>Classic Control Panel</td><td>Access legacy sound and power options</td></tr></tbody></table></div>
+<h2 id="set-up-power-user-shortcuts-and-fix-stuck-hotkeys">Set Up Power-User Shortcuts and Fix Stuck Hotkeys</h2>
+<p>Follow these steps to enable Clipboard History, add a custom app hotkey, and recover quickly when Windows shortcuts stop responding.</p>
+<ol><li><strong>Enable Clipboard History (<code>Win + V</code>) from PowerShell.</strong> Run this command in Windows Terminal to turn on per-user Clipboard History without clicking through Settings (reopen <code>Win + V</code> afterward):</li></ol>
+<pre><code class="language-powershell">$path = &quot;HKCU:\Software\Microsoft\Clipboard&quot;
+if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
+Set-ItemProperty -Path $path -Name &quot;EnableClipboardHistory&quot; -Value 1 -Type DWord</code></pre>
+<ol><li><strong>Create a custom global app hotkey (<code>Ctrl + Alt + T</code>).</strong> Use this snippet to place a shortcut on your Desktop that launches Windows Terminal instantly; keep the <code>.lnk</code> file on your Desktop (or Start Menu Programs folder) so the hotkey stays active:</li></ol>
+<pre><code class="language-powershell">$ws = New-Object -ComObject WScript.Shell
+$s = $ws.CreateShortcut(&quot;$env:USERPROFILE\Desktop\QuickTerminal.lnk&quot;)
+$s.TargetPath = &quot;wt.exe&quot;
+$s.Hotkey = &quot;CTRL+ALT+T&quot;
+$s.Save()</code></pre>
+<ol><li><strong>Restart Windows Explorer if <code>Win + Z</code>, <code>Win + D</code>, or <code>Win + X</code> stops working.</strong> Open Command Prompt (<code>Win + R</code> &gt; <code>cmd</code>) and run this single line to refresh the Windows shell without rebooting:</li></ol>
+<pre><code class="language-cmd">taskkill /f /im explorer.exe &amp;&amp; start explorer.exe</code></pre>
+<ol><li><strong>Check Sticky Keys, Filter Keys, and hardware Win-key lock.</strong> Press <code>Win + R</code> and enter the URI below to inspect Windows keyboard settings, and verify your laptop or keyboard does not have Game Mode / <code>Fn + Win</code> lock toggled on:</li></ol>
+<pre><code class="language-text">ms-settings:easeofaccess-keyboard</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> If your screen freezes or goes blank while rearranging monitors, press <strong>Win + Ctrl + Shift + B</strong> before forcing a reboot. Windows 11 restarts the graphics driver in under two seconds (you will hear a short beep and see a quick flicker) while preserving all open spreadsheets, emails, and browser tabs.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-did-my-windows-key-shortcuts-suddenly-stop-working">Why did my Windows key shortcuts suddenly stop working?</h3>
+<p>On many laptops and mechanical keyboards, pressing <strong><code>Fn + Win</code></strong> (or a dedicated Game Mode key) locks the Windows key to prevent accidental presses. Toggle it back off first; if shortcuts still fail, restart Windows Explorer with <code>taskkill /f /im explorer.exe &amp;&amp; start explorer.exe</code>.</p>
+<h3 id="how-do-i-make-win-v-clipboard-history-sync-across-pcs">How do I make Win + V Clipboard History sync across PCs?</h3>
+<p>Press <strong><code>Win + R</code></strong>, run <code>ms-settings:clipboard</code>, and turn on both <strong>Clipboard history</strong> and <strong>Sync across your devices</strong>. You must be signed in with the same Microsoft account on each Windows 11 PC, and only text items smaller than 4 MB sync automatically.</p>
+<h3 id="what-is-the-fastest-shortcut-to-move-a-window-to-a-second-monitor">What is the fastest shortcut to move a window to a second monitor?</h3>
+<p>Click the window (or switch to it with <code>Alt + Tab</code>) and press <strong><code>Win + Shift + Left Arrow</code></strong> or <strong><code>Win + Shift + Right Arrow</code></strong>. It preserves the window&#x27;s maximized or snapped state when jumping displays.</p>
+<h3 id="can-i-use-win-printscreen-instead-of-win-shift-s">Can I use Win + PrintScreen instead of Win + Shift + S?</h3>
+<p>Yes, <strong><code>Win + PrintScreen</code></strong> immediately saves a full-screen PNG to <code>Pictures\Screenshots</code> without opening an overlay. Use <strong><code>Win + Shift + S</code></strong> when you only want a specific region or open window copied to your clipboard.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Windows 11 Fixes</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-high-ram-cpu-usage-fix/">Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</a></h3><p>Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p><a class="article-card__cta" href="/articles/windows-11-high-ram-cpu-usage-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-audio-no-sound-fix/">Fix No Sound or Audio Not Working in Windows 11</a></h3><p>Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.</p><a class="article-card__cta" href="/articles/windows-11-audio-no-sound-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

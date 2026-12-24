@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/excel/</link>
     <description>Practical Excel formula cheat sheets, lookup reference tables, and instant spreadsheet calculators from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:35:32 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 12:42:27 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/excel.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</title>
+      <link>https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/</link>
+      <description>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions. Save this cheat sheet for fast desk reference! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/</guid>
+      <pubDate>Thu, 24 Dec 2026 12:42:27 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/excel-index-match-guide.png" length="109911" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/excel-index-match-guide.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</title>
       <link>https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/</link>

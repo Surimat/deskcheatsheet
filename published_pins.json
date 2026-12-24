@@ -72,6 +72,48 @@
       "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-excel-data-analysis.png",
       "board": "AI Prompts",
       "published_at": "2026-12-24T12:35:34Z"
+    },
+    {
+      "slug": "excel-index-match-guide",
+      "category": "excel",
+      "rss_feed": "excel",
+      "status": "published_rss",
+      "article_title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas",
+      "pin_title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas",
+      "pin_description": "Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions. Save this cheat sheet for fast desk reference! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/",
+      "pin_image": "pins/excel-index-match-guide.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/excel-index-match-guide.png",
+      "board": "Excel Cheat Sheets",
+      "published_at": "2026-12-24T12:42:27Z"
+    },
+    {
+      "slug": "windows-11-high-ram-cpu-usage-fix",
+      "category": "windows-11",
+      "rss_feed": "windows",
+      "status": "published_rss",
+      "article_title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11",
+      "pin_title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11",
+      "pin_description": "Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands. Save this cheat sheet for fast desk reference! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/",
+      "pin_image": "pins/windows-11-high-ram-cpu-usage-fix.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/windows-11-high-ram-cpu-usage-fix.png",
+      "board": "Windows 11 Fixes",
+      "published_at": "2026-12-24T12:42:28Z"
+    },
+    {
+      "slug": "ai-prompts-meeting-notes-action-items",
+      "category": "ai-prompts",
+      "rss_feed": "ai",
+      "status": "published_rss",
+      "article_title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers",
+      "pin_title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers",
+      "pin_description": "Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts. Save this cheat sheet for fast desk reference! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/",
+      "pin_image": "pins/ai-prompts-meeting-notes-action-items.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-meeting-notes-action-items.png",
+      "board": "AI Prompts",
+      "published_at": "2026-12-24T12:42:29Z"
     }
   ]
 }

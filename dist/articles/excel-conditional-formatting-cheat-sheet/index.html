@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Conditional Formatting Cheat Sheet: Custom Formulas &amp; Rules | DeskCheatSheet</title>
+  <meta name="description" content="Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel Conditional Formatting Cheat Sheet: Custom Formulas &amp; Rules | DeskCheatSheet">
+  <meta property="og:description" content="Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "description": "Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my conditional formatting highlighting the wrong row?", "acceptedAnswer": {"@type": "Answer", "text": "Your formula row reference does not match the first row in the Applies to box. For example, if Applies to starts at $A$2:$F$100 but the formula tests $C1=\"Overdue\", Excel shifts every highlight down by one row. Open Manage Rules, confirm both start on row 2, and click Apply."}}, {"@type": "Question", "name": "Why do blank cells get highlighted as overdue dates?", "acceptedAnswer": {"@type": "Answer", "text": "Excel stores dates as serial numbers starting from January 1, 1900, and treats an empty cell as 0 in numeric comparisons. Because 0 is always less than TODAY(), a rule like =$D2<TODAY() highlights blank rows. Wrap the check in =AND($D2<>\"\",$D2<TODAY()) or =AND(ISNUMBER($D2),$D2<TODAY()) to skip blanks and header text."}}, {"@type": "Question", "name": "Should I use ISBLANK(A2) or A2=\"\" to highlight empty cells?", "acceptedAnswer": {"@type": "Answer", "text": "Use A2=\"\" for most office trackers. ISBLANK(A2) returns TRUE only when a cell is completely empty, so it misses cells containing formulas that output an empty string (\"\"). A2=\"\" catches both truly blank cells and empty formula results."}}, {"@type": "Question", "name": "Why do my rules stop working or slow down Excel on large spreadsheets?", "acceptedAnswer": {"@type": "Answer", "text": "Rules containing COUNTIF, COUNTIFS, SEARCH, or TODAY() recalculate frequently, so applying them to full columns (A:F, over 1 million rows each) quickly stalls Excel. Limit Applies to and lookup ranges to your real dataset bounds—or convert the range into an Excel Table (Ctrl + T) so formatting expands automatically row by row without wasted cells."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel Conditional Formatting Cheat Sheet: Custom Formulas &amp; Rules</h1>
+  <p class="content-lead">Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-reference-formula-cheat-sheet">Quick-Reference Formula Cheat Sheet</a></li><li><a href="#dollar-sign-anchoring-cheat-sheet">Dollar-Sign Anchoring Cheat Sheet</a></li><li><a href="#step-by-step-build-dynamic-conditional-formatting-rules">Step-by-Step: Build Dynamic Conditional Formatting Rules</a></li><li><a href="#common-conditional-formatting-fixes">Common Conditional Formatting Fixes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Built-in Excel presets handle basic cell shading, but custom formula rules let you highlight entire rows, flag upcoming deadlines, and catch duplicate records automatically. Every formula below assumes headers sit in row 1 and your active selection starts at cell <code>A2</code> covering <code>A2:F100</code>.</p>
+<h2 id="quick-reference-formula-cheat-sheet">Quick-Reference Formula Cheat Sheet</h2>
+<p>Copy any formula directly into <strong>New Rule &gt; Use a formula to determine which cells to format</strong>. Adjust the column letters to match your sheet, keeping row <code>2</code> equal to the first row of your selected range.</p>
+<div class="table-wrap"><table><thead><tr><th>Formatting Goal</th><th>Custom Formula (<code>Applies to: =$A$2:$F$100</code>)</th><th>Anchor Notes</th></tr></thead><tbody><tr><td>Highlight entire row by status</td><td><code>=$C2=&quot;Overdue&quot;</code></td><td>Locks column <code>C</code>; case-insensitive</td></tr><tr><td>Match either of two statuses (<code>OR</code>)</td><td><code>=OR($C2=&quot;Overdue&quot;,$C2=&quot;At Risk&quot;)</code></td><td>Triggers if either condition is true</td></tr><tr><td>Open items past due (<code>AND</code>, blank-safe)</td><td><code>=AND($C2=&quot;Open&quot;,$D2&lt;&gt;&quot;&quot;,$D2&lt;TODAY())</code></td><td>Ignores blank due dates in column <code>D</code></td></tr><tr><td>Due within next 30 days</td><td><code>=AND($D2&lt;&gt;&quot;&quot;,$D2&gt;=TODAY(),$D2&lt;=TODAY()+30)</code></td><td>Includes today through day 30</td></tr><tr><td>Current month and year dates</td><td><code>=AND(ISNUMBER($D2),MONTH($D2)=MONTH(TODAY()),YEAR($D2)=YEAR(TODAY()))</code></td><td>Skips text cells and prior years</td></tr><tr><td>Weekend dates (Sat/Sun)</td><td><code>=AND(ISNUMBER($D2),WEEKDAY($D2,2)&gt;5)</code></td><td>Mode <code>2</code> sets Mon=1 through Sun=7</td></tr><tr><td>Duplicate IDs (single key column)</td><td><code>=AND($A2&lt;&gt;&quot;&quot;,COUNTIF($A$2:$A$100,$A2)&gt;1)</code></td><td>Ignores blank rows</td></tr><tr><td>Duplicate combinations (2 columns)</td><td><code>=AND($A2&lt;&gt;&quot;&quot;,COUNTIFS($A$2:$A$100,$A2,$B$2:$B$100,$B2)&gt;1)</code></td><td>Matches both column <code>A</code> and <code>B</code></td></tr><tr><td>Partial text match anywhere in cell</td><td><code>=ISNUMBER(SEARCH(&quot;urgent&quot;,$E2))</code></td><td><code>SEARCH</code> is case-insensitive</td></tr><tr><td>Empty cells inside active rows</td><td><code>=AND($A2&lt;&gt;&quot;&quot;,B2=&quot;&quot;)</code></td><td>Apply to <code>B2:F100</code>; catches <code>&quot;&quot;</code> too</td></tr><tr><td>Top 3 values (with ties)</td><td><code>=$F2&gt;=LARGE($F$2:$F$100,3)</code></td><td>Locks full lookup range <code>$F$2:$F$100</code></td></tr><tr><td>Flag column mismatches</td><td><code>=$C2&lt;&gt;$D2</code></td><td>Highlights row when columns differ</td></tr><tr><td>Highlight formula error cells only</td><td><code>=ISERROR(A2)</code></td><td>Relative ref checks each cell itself</td></tr><tr><td>Alternating row shading</td><td><code>=MOD(ROW(),2)=0</code></td><td>Simple zebra stripes on unfiltered lists</td></tr></tbody></table></div>
+<h2 id="dollar-sign-anchoring-cheat-sheet">Dollar-Sign Anchoring Cheat Sheet</h2>
+<p>Excel evaluates your formula relative to the <strong>active cell</strong> (the top-left white cell of your selection). One misplaced <code>$</code> sign is the most common reason a rule shades only a single column or shifts rows unexpectedly.</p>
+<div class="table-wrap"><table><thead><tr><th>Reference</th><th>Locked Axis</th><th>Behavior Across <code>A2:F100</code></th></tr></thead><tbody><tr><td><code>$C2</code></td><td>Column only</td><td>Tests column <code>C</code> for every cell in the same row (highlights full rows)</td></tr><tr><td><code>C$2</code></td><td>Row only</td><td>Tests row <code>2</code> header or threshold for every cell in the same column</td></tr><tr><td><code>$C$2</code></td><td>Both locked</td><td>Tests one fixed global cell (like a target threshold or search box)</td></tr><tr><td><code>A2</code></td><td>Fully relative</td><td>Tests each individual cell independently inside the selected range</td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-build-dynamic-conditional-formatting-rules">Step-by-Step: Build Dynamic Conditional Formatting Rules</h2>
+<p>Follow this workflow to apply row-level alerts, duplicate checks, and deadline trackers without breaking cell references.</p>
+<ol><li><strong>Select your data range without headers.</strong> Click cell <code>A2</code> and drag (or press <code>Ctrl + Shift + Arrow</code>) to select <code>A2:F100</code>. Verify that the Name Box shows <code>A2</code>—your formula must reference that exact starting row.</li></ol>
+<ol><li><strong>Open the New Formatting Rule dialog.</strong> Go to <strong>Home &gt; Conditional Formatting &gt; New Rule</strong> (Windows shortcut: <code>Alt + H + L + N</code>), then select <strong>Use a formula to determine which cells to format</strong>.</li></ol>
+<ol><li><strong>Paste a row-highlighting or deadline rule.</strong> For example, to highlight any row in <code>A2:F100</code> whose task is open and due within the next 14 days (Status in column <code>C</code>, Due Date in column <code>D</code>), enter:</li></ol>
+<pre><code class="language-excel">=AND($C2=&quot;Open&quot;,$D2&lt;&gt;&quot;&quot;,$D2&gt;=TODAY(),$D2&lt;=TODAY()+14)</code></pre>
+<ol><li><strong>Prevent duplicate entries across two key fields.</strong> If an invoice can only appear once per vendor (Vendor in column <code>A</code>, Invoice # in column <code>B</code>), add a second rule with:</li></ol>
+<pre><code class="language-excel">=AND($A2&lt;&gt;&quot;&quot;,$B2&lt;&gt;&quot;&quot;,COUNTIFS($A$2:$A$100,$A2,$B$2:$B$100,$B2)&gt;1)</code></pre>
+<ol><li><strong>Highlight cells that contain a keyword or dynamic search box.</strong> Point your rule at an input cell (say <code>$H$1</code>) so teammates can filter visually without editing formulas:</li></ol>
+<pre><code class="language-excel">=AND($H$1&lt;&gt;&quot;&quot;,ISNUMBER(SEARCH($H$1,$E2)))</code></pre>
+<ol><li><strong>Set readable formatting and manage rule order.</strong> Click <strong>Format</strong>, pick a soft Fill color (light red, amber, or green) with dark contrasting font, and click <strong>OK</strong>. Open <strong>Home &gt; Conditional Formatting &gt; Manage Rules</strong> (<code>Alt + H + L + R</code>), switch the dropdown to <strong>This Worksheet</strong>, and drag your highest-priority rule (such as <em>Overdue</em>) to the top. Check <strong>Stop If True</strong> whenever a higher rule should block lower rules from overriding it.</li></ol>
+<ol><li><strong>Switch zebra striping for filtered tables (optional).</strong> Standard <code>MOD(ROW(),2)=0</code> breaks when filters hide rows. Use <code>SUBTOTAL</code> instead so alternating stripes recalculate across visible rows only (assuming column <code>A</code> has no blank active rows):</li></ol>
+<pre><code class="language-excel">=MOD(SUBTOTAL(3,$A$2:$A2),2)=0</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> Before pasting a complex formula into <strong>New Rule</strong>, test it inside an empty helper column on row 2 and fill down. When every target row displays <code>TRUE</code> and every other row displays <code>FALSE</code>, paste the formula into Conditional Formatting and delete the helper column. Convert your dataset into an Excel Table (<code>Ctrl + T</code>) so rules auto-expand for new rows, and always use <strong>Paste Special &gt; Values</strong> (<code>Ctrl + Alt + V</code>, then <code>V</code>) when copying data in to stop <code>Applies to</code> ranges from fragmenting.</p></blockquote>
+<h2 id="common-conditional-formatting-fixes">Common Conditional Formatting Fixes</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Wrong rows highlighted (shifted up/down by 1)</td><td>Formula row doesn&#x27;t match top row of <code>Applies to</code></td><td>Open <strong>Manage Rules</strong> and align formula row (e.g., <code>$C2</code>) with start row (<code>$A$2:$F$100</code>)</td></tr><tr><td>Blank cells shaded as overdue</td><td>Excel evaluates blank cells as <code>0</code>, which is <code>&lt;TODAY()</code></td><td>Add <code>$D2&lt;&gt;&quot;&quot;</code> or <code>ISNUMBER($D2)</code> inside <code>AND(...)</code></td></tr><tr><td>Only one column highlights</td><td>Missing <code>$</code> before the column letter (<code>C2</code> instead of <code>$C2</code>)</td><td>Lock the tested column with <code>$C2</code> and leave row relative</td></tr><tr><td>Rule returns no color even when text matches</td><td>Trailing spaces, numbers stored as text, or conflicting higher rule</td><td>Run <code>TRIM()</code>, convert text numbers to values, and check rule order in <strong>Manage Rules</strong></td></tr><tr><td><code>Applies to</code> splits into dozens of fragments</td><td>Cut-and-paste operations over formatted rows</td><td>Clear rules from selected cells, reapply once to <code>$A$2:$F$100</code>, and paste values only going forward</td></tr><tr><td>Workbook lags during scrolling</td><td>Rules reference entire columns (<code>$A:$F</code>) with <code>COUNTIF</code> or <code>SUBTOTAL</code></td><td>Bound ranges tightly (e.g., <code>$A$2:$F$5000</code>) or use an Excel Table</td></tr></tbody></table></div>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-is-my-conditional-formatting-highlighting-the-wrong-row">Why is my conditional formatting highlighting the wrong row?</h3>
+<p>Your formula row reference does not match the first row in the <strong>Applies to</strong> box. For example, if <strong>Applies to</strong> starts at <code>$A$2:$F$100</code> but the formula tests <code>$C1=&quot;Overdue&quot;</code>, Excel shifts every highlight down by one row. Open <strong>Manage Rules</strong>, confirm both start on row <code>2</code>, and click <strong>Apply</strong>.</p>
+<h3 id="why-do-blank-cells-get-highlighted-as-overdue-dates">Why do blank cells get highlighted as overdue dates?</h3>
+<p>Excel stores dates as serial numbers starting from January 1, 1900, and treats an empty cell as <code>0</code> in numeric comparisons. Because <code>0</code> is always less than <code>TODAY()</code>, a rule like <code>=$D2&lt;TODAY()</code> highlights blank rows. Wrap the check in <code>=AND($D2&lt;&gt;&quot;&quot;,$D2&lt;TODAY())</code> or <code>=AND(ISNUMBER($D2),$D2&lt;TODAY())</code> to skip blanks and header text.</p>
+<h3 id="should-i-use-isblanka2-or-a2-to-highlight-empty-cells">Should I use ISBLANK(A2) or A2=&quot;&quot; to highlight empty cells?</h3>
+<p>Use <code>A2=&quot;&quot;</code> for most office trackers. <code>ISBLANK(A2)</code> returns <code>TRUE</code> only when a cell is completely empty, so it misses cells containing formulas that output an empty string (<code>&quot;&quot;</code>). <code>A2=&quot;&quot;</code> catches both truly blank cells and empty formula results.</p>
+<h3 id="why-do-my-rules-stop-working-or-slow-down-excel-on-large-spreadsheets">Why do my rules stop working or slow down Excel on large spreadsheets?</h3>
+<p>Rules containing <code>COUNTIF</code>, <code>COUNTIFS</code>, <code>SEARCH</code>, or <code>TODAY()</code> recalculate frequently, so applying them to full columns (<code>A:F</code>, over 1 million rows each) quickly stalls Excel. Limit <strong>Applies to</strong> and lookup ranges to your real dataset bounds—or convert the range into an Excel Table (<code>Ctrl + T</code>) so formatting expands automatically row by row without wasted cells.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>
