@@ -102,14 +102,21 @@ Set-ItemProperty -Path $path -Name "EnableClipboardHistory" -Value 1 -Type DWord
 2. **Create a custom global app hotkey (`Ctrl + Alt + T`).** Use this snippet to place a shortcut on your Desktop that launches Windows Terminal instantly; keep the `.lnk` file on your Desktop (or Start Menu Programs folder) so the hotkey stays active:
 
 ```powershell
+$desktop = [Environment]::GetFolderPath("Desktop")
 $ws = New-Object -ComObject WScript.Shell
-$s = $ws.CreateShortcut("$env:USERPROFILE\Desktop\QuickTerminal.lnk")
-$s.TargetPath = "wt.exe"
+$s = $ws.CreateShortcut((Join-Path $desktop "QuickTerminal.lnk"))
+$s.TargetPath = (Get-Command wt.exe).Source
 $s.Hotkey = "CTRL+ALT+T"
 $s.Save()
 ```
 
-3. **Restart Windows Explorer if `Win + Z`, `Win + D`, or `Win + X` stops working.** Open Command Prompt (`Win + R` > `cmd`) and run this single line to refresh the Windows shell without rebooting:
+3. **Restart Windows Explorer if `Win + Z`, `Win + D`, or `Win + X` stops working.** In **PowerShell** (default tab in Windows Terminal), Explorer respawns automatically after running:
+
+```powershell
+Stop-Process -Name explorer -Force
+```
+
+Or in classic **Command Prompt** (`Win + R` > `cmd`):
 
 ```cmd
 taskkill /f /im explorer.exe && start explorer.exe
@@ -127,7 +134,7 @@ ms-settings:easeofaccess-keyboard
 
 ### Why did my Windows key shortcuts suddenly stop working?
 
-On many laptops and mechanical keyboards, pressing **`Fn + Win`** (or a dedicated Game Mode key) locks the Windows key to prevent accidental presses. Toggle it back off first; if shortcuts still fail, restart Windows Explorer with `taskkill /f /im explorer.exe && start explorer.exe`.
+On many laptops and mechanical keyboards, pressing **`Fn + Win`** (or a dedicated Game Mode key) locks the Windows key to prevent accidental presses. Toggle it back off first; if shortcuts still fail, restart Windows Explorer with `Stop-Process -Name explorer -Force` in PowerShell or `taskkill /f /im explorer.exe && start explorer.exe` in Command Prompt (`cmd`).
 
 ### How do I make Win + V Clipboard History sync across PCs?
 

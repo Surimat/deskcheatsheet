@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "description": "Curated queue of 30 narrow, non-overlapping DeskCheatSheet topics (10 Excel Formulas, 10 Windows 11 Fixes, 10 AI Prompts) consumed strictly by cloud_daily.py.",
+  "topics": [
+    {
+      "id": "excel-01",
+      "category": "excel",
+      "slug": "excel-filter-sort-unique-dynamic-arrays",
+      "title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas",
+      "search_query": "excel filter sort unique formula multiple criteria",
+      "required_items": [
+        "=FILTER(",
+        "=SORT(",
+        "=UNIQUE(",
+        "=SORTBY(",
+        "if_empty"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-02",
+      "category": "excel",
+      "slug": "excel-date-difference-working-days-formulas",
+      "title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines",
+      "search_query": "excel calculate business days and months between two dates",
+      "required_items": [
+        "=DATEDIF(",
+        "=NETWORKDAYS.INTL(",
+        "=WORKDAY.INTL(",
+        "=EOMONTH(",
+        "=EDATE("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-03",
+      "category": "excel",
+      "slug": "excel-sumproduct-weighted-average-conditional-math",
+      "title": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math",
+      "search_query": "excel sumproduct weighted average multiple criteria formula",
+      "required_items": [
+        "=SUMPRODUCT(",
+        "--(",
+        "SUMPRODUCT(A2:A10,B2:B10)/SUM(B2:B10)",
+        "ISNUMBER(SEARCH("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-04",
+      "category": "excel",
+      "slug": "excel-fix-spill-ref-value-name-div0-errors",
+      "title": "Fix Excel #SPILL!, #VALUE!, #REF!, #NAME? & #DIV/0! Errors",
+      "search_query": "how to fix #spill #value #ref #name #div/0 errors in excel",
+      "required_items": [
+        "=IFERROR(",
+        "=IFNA(",
+        "#SPILL!",
+        "#VALUE!",
+        "#REF!",
+        "#DIV/0!"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-05",
+      "category": "excel",
+      "slug": "excel-compare-two-lists-find-missing-values",
+      "title": "Compare Two Lists in Excel: Find Missing & Matching Records Fast",
+      "search_query": "excel compare two lists find missing values formula",
+      "required_items": [
+        "=COUNTIF(",
+        "=XMATCH(",
+        "=FILTER(",
+        "ISNA("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-06",
+      "category": "excel",
+      "slug": "excel-let-lambda-reusable-formulas-cheat-sheet",
+      "title": "Excel LET & LAMBDA Cheat Sheet: Clean Reusable Custom Formulas",
+      "search_query": "excel let and lambda function examples cheat sheet",
+      "required_items": [
+        "=LET(",
+        "=LAMBDA(",
+        "=MAP(",
+        "=BYROW(",
+        "Name Manager"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-07",
+      "category": "excel",
+      "slug": "excel-vstack-hstack-chooserows-combine-tables",
+      "title": "Excel VSTACK, HSTACK & TOCOL Cheat Sheet: Combine Multiple Tables",
+      "search_query": "excel combine multiple sheets with vstack and tocol formula",
+      "required_items": [
+        "=VSTACK(",
+        "=HSTACK(",
+        "=CHOOSEROWS(",
+        "=CHOOSECOLS(",
+        "=TOCOL("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-08",
+      "category": "excel",
+      "slug": "excel-subtotal-aggregate-filtered-list-formulas",
+      "title": "Excel SUBTOTAL & AGGREGATE Cheat Sheet: Sum Only Visible Rows",
+      "search_query": "excel sum and count only visible filtered rows formula",
+      "required_items": [
+        "=SUBTOTAL(109,",
+        "=SUBTOTAL(103,",
+        "=AGGREGATE(9,7,",
+        "=AGGREGATE(14,6,"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-09",
+      "category": "excel",
+      "slug": "excel-pivot-table-calculated-fields-getpivotdata",
+      "title": "Excel PivotTable Cheat Sheet: Calculated Fields & GETPIVOTDATA",
+      "search_query": "excel pivot table calculated field and getpivotdata formula",
+      "required_items": [
+        "=GETPIVOTDATA(",
+        "Calculated Field",
+        "Show Values As",
+        "Slicer"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-10",
+      "category": "excel",
+      "slug": "excel-data-validation-dependent-dropdown-lists",
+      "title": "Excel Dependent Drop-Down Lists Cheat Sheet: Data Validation & INDIRECT",
+      "search_query": "excel dependent drop down list formula indirect and unique",
+      "required_items": [
+        "=INDIRECT(",
+        "=UNIQUE(",
+        "=FILTER(",
+        "Data Validation",
+        "Ctrl + T"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-01",
+      "category": "windows-11",
+      "slug": "windows-11-bluetooth-not-working-missing-fix",
+      "title": "Fix Bluetooth Missing or Not Connecting in Windows 11",
+      "search_query": "windows 11 bluetooth disappeared or not connecting fix",
+      "required_items": [
+        "services.msc",
+        "bthserv",
+        "devmgmt.msc",
+        "Get-PnpDevice -Class Bluetooth",
+        "Restart-Service bthserv"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-02",
+      "category": "windows-11",
+      "slug": "windows-11-printer-offline-print-spooler-fix",
+      "title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)",
+      "search_query": "windows 11 printer offline or stuck in queue fix",
+      "required_items": [
+        "net stop spooler",
+        "net start spooler",
+        "C:\\Windows\\System32\\spool\\PRINTERS",
+        "Get-PrintJob",
+        "services.msc"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-03",
+      "category": "windows-11",
+      "slug": "windows-11-sfc-dism-corrupted-system-files-fix",
+      "title": "Windows 11 SFC & DISM Repair Cheat Sheet: Fix Corrupted System Files",
+      "search_query": "windows 11 sfc scannow and dism restorehealth commands",
+      "required_items": [
+        "DISM /Online /Cleanup-Image /RestoreHealth",
+        "sfc /scannow",
+        "DISM /Online /Cleanup-Image /CheckHealth",
+        "chkdsk C: /f /r",
+        "CBS.log"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-04",
+      "category": "windows-11",
+      "slug": "windows-11-black-screen-cursor-after-login-fix",
+      "title": "Fix Windows 11 Black Screen with Cursor After Sign-In",
+      "search_query": "windows 11 black screen with cursor after login fix",
+      "required_items": [
+        "Win + Ctrl + Shift + B",
+        "Ctrl + Shift + Esc",
+        "explorer.exe",
+        "msconfig",
+        "sfc /scannow"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-05",
+      "category": "windows-11",
+      "slug": "windows-11-file-explorer-slow-crashing-fix",
+      "title": "Fix Slow, Freezing, or Crashing File Explorer in Windows 11",
+      "search_query": "windows 11 file explorer slow freezing or crashing fix",
+      "required_items": [
+        "Stop-Process -Name explorer -Force",
+        "ie4uinit.exe -show",
+        "shell:Recent",
+        "sfc /scannow",
+        "Folder Options"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-06",
+      "category": "windows-11",
+      "slug": "windows-11-usb-device-not-recognized-code-43-fix",
+      "title": "Fix USB Device Not Recognized (Code 43) in Windows 11",
+      "search_query": "windows 11 usb device not recognized code 43 fix",
+      "required_items": [
+        "devmgmt.msc",
+        "powercfg.cpl",
+        "USB selective suspend",
+        "Get-PnpDevice -Class USB",
+        "pnputil /scan-devices"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-07",
+      "category": "windows-11",
+      "slug": "windows-11-microsoft-store-apps-not-downloading-fix",
+      "title": "Fix Microsoft Store Not Opening or Apps Stuck Downloading in Windows 11",
+      "search_query": "windows 11 microsoft store not opening or stuck downloading fix",
+      "required_items": [
+        "wsreset.exe",
+        "Get-AppxPackage",
+        "Add-AppxPackage",
+        "winget",
+        "ms-settings:appsfeatures"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-08",
+      "category": "windows-11",
+      "slug": "windows-11-battery-drain-sleep-modern-standby-fix",
+      "title": "Fix Windows 11 Laptop Battery Drain in Sleep Mode (Modern Standby)",
+      "search_query": "windows 11 laptop battery draining fast in sleep mode fix",
+      "required_items": [
+        "powercfg /batteryreport",
+        "powercfg /sleepstudy",
+        "powercfg /requests",
+        "powercfg /energy",
+        "Modern Standby"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-09",
+      "category": "windows-11",
+      "slug": "windows-11-dns-flush-network-reset-lag-fix",
+      "title": "Windows 11 Network Reset Cheat Sheet: Flush DNS & Fix High Ping",
+      "search_query": "windows 11 flush dns reset tcp ip fix slow internet",
+      "required_items": [
+        "ipconfig /flushdns",
+        "netsh winsock reset",
+        "netsh int ip reset",
+        "Clear-DnsClientCache",
+        "Test-NetConnection"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-10",
+      "category": "windows-11",
+      "slug": "windows-11-second-monitor-not-detected-fix",
+      "title": "Fix Second Monitor Not Detected on HDMI or USB-C in Windows 11",
+      "search_query": "windows 11 second monitor not detected hdmi usb-c fix",
+      "required_items": [
+        "Win + P",
+        "Win + Ctrl + Shift + B",
+        "ms-settings:display",
+        "DisplaySwitch.exe",
+        "devmgmt.msc"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-01",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-resume-tailoring-cover-letters",
+      "title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters",
+      "search_query": "ai prompts to tailor resume to job description ats",
+      "required_items": [
+        "[JOB DESCRIPTION]",
+        "[RESUME BULLETS]",
+        "STAR",
+        "ATS",
+        "Do not invent"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-02",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-sql-queries-debugging-optimization",
+      "title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning",
+      "search_query": "ai prompts for writing and debugging sql queries",
+      "required_items": [
+        "[SQL DIALECT]",
+        "[TABLE SCHEMA]",
+        "CTE",
+        "EXPLAIN",
+        "edge cases"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-03",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-client-proposals-scope-of-work",
+      "title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers",
+      "search_query": "ai prompts for writing client proposals and scope of work",
+      "required_items": [
+        "[CLIENT GOAL]",
+        "[DELIVERABLES]",
+        "Out of Scope",
+        "milestones",
+        "assumptions"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-04",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-customer-support-deescalation-replies",
+      "title": "AI Prompts for Customer Support Replies & Angry Ticket De-Escalation",
+      "search_query": "ai prompts for customer support replies and angry customer de-escalation",
+      "required_items": [
+        "[TICKET TEXT]",
+        "[POLICY CONSTRAINT]",
+        "next step",
+        "SLA",
+        "Do not promise"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-05",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-contract-policy-redline-review",
+      "title": "AI Prompts for Contract, NDA & Vendor Clause Risk Reviews",
+      "search_query": "ai prompts to review contracts nda and highlight risks",
+      "required_items": [
+        "[CONTRACT CLAUSE]",
+        "[YOUR ROLE]",
+        "risk severity",
+        "redline",
+        "not legal advice"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-06",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-performance-reviews-self-evaluations",
+      "title": "AI Prompts for Performance Reviews, Self-Evaluations & Manager Feedback",
+      "search_query": "ai prompts for employee performance review and self evaluation",
+      "required_items": [
+        "[ACCOMPLISHMENTS]",
+        "[ROLE LEVEL]",
+        "SBI",
+        "measurable impact",
+        "growth goals"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-07",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-job-interview-prep-behavioral-answers",
+      "title": "AI Prompts for Job Interview Prep, STAR Stories & Mock Drills",
+      "search_query": "ai prompts for job interview preparation and star answers",
+      "required_items": [
+        "[TARGET ROLE]",
+        "[COMPANY CONTEXT]",
+        "STAR",
+        "mock interviewer",
+        "follow-up"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-08",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-technical-documentation-runbooks",
+      "title": "AI Prompts for Technical Docs, API Guides & Incident Runbooks",
+      "search_query": "ai prompts for writing technical documentation and incident runbooks",
+      "required_items": [
+        "[SYSTEM ARCHITECTURE]",
+        "[FAILURE SYMPTOM]",
+        "Prerequisites",
+        "Rollback",
+        "Verification"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-09",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-marketing-copy-landing-pages-ab-tests",
+      "title": "AI Prompts for Landing Page Copy, Value Props & A/B Headline Tests",
+      "search_query": "ai prompts for landing page copy value proposition and ab testing",
+      "required_items": [
+        "[TARGET ICP]",
+        "[CORE OBJECTION]",
+        "PAS",
+        "headline variants",
+        "CTA"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-10",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-sales-discovery-cold-outreach-followups",
+      "title": "AI Prompts for B2B Sales Discovery, Cold Outreach & Follow-Ups",
+      "search_query": "ai prompts for b2b sales discovery questions and cold email follow up",
+      "required_items": [
+        "[PROSPECT ROLE]",
+        "[TRIGGER EVENT]",
+        "90 words",
+        "discovery questions",
+        "objection"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    }
+  ]
+}

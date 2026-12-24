@@ -34,10 +34,10 @@ Copy any formula directly into **New Rule > Use a formula to determine which cel
 | Current month and year dates | `=AND(ISNUMBER($D2),MONTH($D2)=MONTH(TODAY()),YEAR($D2)=YEAR(TODAY()))` | Skips text cells and prior years |
 | Weekend dates (Sat/Sun) | `=AND(ISNUMBER($D2),WEEKDAY($D2,2)>5)` | Mode `2` sets Mon=1 through Sun=7 |
 | Duplicate IDs (single key column) | `=AND($A2<>"",COUNTIF($A$2:$A$100,$A2)>1)` | Ignores blank rows |
-| Duplicate combinations (2 columns) | `=AND($A2<>"",COUNTIFS($A$2:$A$100,$A2,$B$2:$B$100,$B2)>1)` | Matches both column `A` and `B` |
+| Duplicate combinations (2 columns) | `=AND($A2<>"",$B2<>"",COUNTIFS($A$2:$A$100,$A2,$B$2:$B$100,$B2)>1)` | Matches both column `A` and `B`, skips incomplete rows |
 | Partial text match anywhere in cell | `=ISNUMBER(SEARCH("urgent",$E2))` | `SEARCH` is case-insensitive |
-| Empty cells inside active rows | `=AND($A2<>"",B2="")` | Apply to `B2:F100`; catches `""` too |
-| Top 3 values (with ties) | `=$F2>=LARGE($F$2:$F$100,3)` | Locks full lookup range `$F$2:$F$100` |
+| Empty cells inside active rows | `=AND($A2<>"",A2="")` | Works on `A2:F100` without column shift; catches `""` too |
+| Top 3 values (with ties) | `=AND(ISNUMBER($F2),$F2>=LARGE($F$2:$F$100,3))` | Locks `$F$2:$F$100`, skips text (needs 3+ numeric cells) |
 | Flag column mismatches | `=$C2<>$D2` | Highlights row when columns differ |
 | Highlight formula error cells only | `=ISERROR(A2)` | Relative ref checks each cell itself |
 | Alternating row shading | `=MOD(ROW(),2)=0` | Simple zebra stripes on unfiltered lists |
@@ -59,7 +59,7 @@ Follow this workflow to apply row-level alerts, duplicate checks, and deadline t
 
 1. **Select your data range without headers.** Click cell `A2` and drag (or press `Ctrl + Shift + Arrow`) to select `A2:F100`. Verify that the Name Box shows `A2`—your formula must reference that exact starting row.
 
-2. **Open the New Formatting Rule dialog.** Go to **Home > Conditional Formatting > New Rule** (Windows shortcut: `Alt + H + L + N`), then select **Use a formula to determine which cells to format**.
+2. **Open the New Formatting Rule dialog.** Go to **Home > Conditional Formatting > New Rule** (Windows KeyTip sequence: press `Alt`, then `H`, `L`, `N`), then select **Use a formula to determine which cells to format**.
 
 3. **Paste a row-highlighting or deadline rule.** For example, to highlight any row in `A2:F100` whose task is open and due within the next 14 days (Status in column `C`, Due Date in column `D`), enter:
 
@@ -79,12 +79,12 @@ Follow this workflow to apply row-level alerts, duplicate checks, and deadline t
 =AND($H$1<>"",ISNUMBER(SEARCH($H$1,$E2)))
 ```
 
-6. **Set readable formatting and manage rule order.** Click **Format**, pick a soft Fill color (light red, amber, or green) with dark contrasting font, and click **OK**. Open **Home > Conditional Formatting > Manage Rules** (`Alt + H + L + R`), switch the dropdown to **This Worksheet**, and drag your highest-priority rule (such as *Overdue*) to the top. Check **Stop If True** whenever a higher rule should block lower rules from overriding it.
+6. **Set readable formatting and manage rule order.** Click **Format**, pick a soft Fill color (light red, amber, or green) with dark contrasting font, and click **OK**. Open **Home > Conditional Formatting > Manage Rules** (KeyTip sequence: `Alt`, `H`, `L`, `R`), switch the dropdown to **This Worksheet**, and drag your highest-priority rule (such as *Overdue*) to the top. Check **Stop If True** whenever a higher rule should block lower rules from overriding it.
 
-7. **Switch zebra striping for filtered tables (optional).** Standard `MOD(ROW(),2)=0` breaks when filters hide rows. Use `SUBTOTAL` instead so alternating stripes recalculate across visible rows only (assuming column `A` has no blank active rows):
+7. **Switch zebra striping for filtered tables (optional).** Standard `MOD(ROW(),2)=0` breaks when filters or manual hiding conceal rows. Use `SUBTOTAL(103, ...)` with a non-blank check instead so alternating stripes recalculate across visible active rows only (assuming column `A` has no blank active rows):
 
 ```excel
-=MOD(SUBTOTAL(3,$A$2:$A2),2)=0
+=AND($A2<>"",MOD(SUBTOTAL(103,$A$2:$A2),2)=0)
 ```
 
 > **Pro Tip:** Before pasting a complex formula into **New Rule**, test it inside an empty helper column on row 2 and fill down. When every target row displays `TRUE` and every other row displays `FALSE`, paste the formula into Conditional Formatting and delete the helper column. Convert your dataset into an Excel Table (`Ctrl + T`) so rules auto-expand for new rows, and always use **Paste Special > Values** (`Ctrl + Alt + V`, then `V`) when copying data in to stop `Applies to` ranges from fragmenting.

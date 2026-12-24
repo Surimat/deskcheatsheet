@@ -29,6 +29,7 @@ PINS_DIR = BASE_DIR / "pins"
 DIST_DIR = BASE_DIR / "dist"
 AD_CONFIG_PATH = BASE_DIR / "ad_config.json"
 PUBLISHED_PINS_PATH = BASE_DIR / "published_pins.json"
+RSS_MAX_ITEMS = 30
 
 RSS_FEEDS: Dict[str, Dict[str, str]] = {
     "excel": {
@@ -369,13 +370,16 @@ def markdown_to_html(md_text: str) -> Tuple[str, List[Tuple[str, str]], List[Tup
             continue
 
         # Ordered list
-        if re.match(r"^\d+\.\s+", stripped):
+        ol_match = re.match(r"^(\d+)\.\s+", stripped)
+        if ol_match:
+            start_num = int(ol_match.group(1))
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
                 items.append(f"<li>{render_inline(item_text)}</li>")
                 i += 1
-            out.append(f"<ol>{''.join(items)}</ol>")
+            start_attr = f' start="{start_num}"' if start_num != 1 else ""
+            out.append(f"<ol{start_attr}>{''.join(items)}</ol>")
             continue
 
         # Paragraph
@@ -581,6 +585,7 @@ def build_rss_feeds(site_url: str) -> Dict[str, int]:
     for feed_key, meta in RSS_FEEDS.items():
         items = buckets[feed_key]
         items.sort(key=lambda e: parse_utc_datetime(e.get("published_at")), reverse=True)
+        items = items[:RSS_MAX_ITEMS]
         counts[feed_key] = len(items)
 
         feed_url = f"{site_url}/rss/{meta['filename']}"
@@ -852,26 +857,29 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
 
         top_body, bottom_body = split_article_html_midpoint(article["html_body"])
 
+        # Deterministic rotating 3-link mesh within the same category
+        same_cat = [a for a in articles if a["category"] == article["category"]]
+        cur_idx = next((idx for idx, a in enumerate(same_cat) if a["slug"] == article["slug"]), 0)
+        ordered_peers = same_cat[cur_idx + 1 :] + same_cat[:cur_idx]
+        related = ordered_peers[:3]
+        related_html = ""
+        if related:
+            related_cards = "\n".join(build_card_html(r) for r in related)
+            related_html = (
+                '<section class="related-section" aria-labelledby="related-heading">'
+                '<h2 id="related-heading">Related Cheat Sheets</h2>'
+                f'<div class="card-grid">{related_cards}</div>'
+                "</section>"
+            )
+
         if bottom_body:
             content_top = f'<article class="prose-shell prose-shell--split-top prose">{toc_html}\n{top_body}</article>'
-            related = [a for a in articles if a["category"] == article["category"] and a["slug"] != article["slug"]][:3]
-            related_html = ""
-            if related:
-                related_cards = "\n".join(build_card_html(r) for r in related)
-                related_html = (
-                    '<section class="related-section" aria-labelledby="related-heading">'
-                    '<h2 id="related-heading">More in '
-                    + html.escape(article["category_label"])
-                    + "</h2>"
-                    f'<div class="card-grid">{related_cards}</div>'
-                    "</section>"
-                )
             content_bottom = (
                 f'<div class="prose-shell prose-shell--split-bottom prose">{bottom_body}</div>\n{related_html}'
             )
         else:
             content_top = f'<article class="prose-shell prose">{toc_html}\n{top_body}</article>'
-            content_bottom = ""
+            content_bottom = related_html
 
         ld_blocks = [
             json_ld_tag(

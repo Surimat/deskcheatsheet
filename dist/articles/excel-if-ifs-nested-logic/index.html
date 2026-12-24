@@ -138,11 +138,11 @@
 <h2 id="step-by-step-5-clean-conditional-formula-patterns">Step-by-Step: 5 Clean Conditional Formula Patterns</h2>
 <ol><li><strong>Standard IF Check (Status Flag)</strong>: Mark any order over <code>$500</code> as <code>&quot;Priority&quot;</code>, otherwise <code>&quot;Standard&quot;</code>.</li></ol>
 <pre><code class="language-excel">=IF(B2&gt;500, &quot;Priority&quot;, &quot;Standard&quot;)</code></pre>
-<ol><li><strong>IF with AND (All Conditions Must Pass)</strong>: Award a bonus only when Sales (<code>B2</code>) are at least <code>10000</code> <strong>and</strong> CSAT (<code>C2</code>) is at least <code>4.5</code>.</li></ol>
+<ol start="2"><li><strong>IF with AND (All Conditions Must Pass)</strong>: Award a bonus only when Sales (<code>B2</code>) are at least <code>10000</code> <strong>and</strong> CSAT (<code>C2</code>) is at least <code>4.5</code>.</li></ol>
 <pre><code class="language-excel">=IF(AND(B2&gt;=10000, C2&gt;=4.5), &quot;Bonus&quot;, &quot;No Bonus&quot;)</code></pre>
-<ol><li><strong>IF with OR (Any Condition Passes)</strong>: Flag an invoice for review if it is overdue <strong>or</strong> exceeds <code>$25,000</code>.</li></ol>
+<ol start="3"><li><strong>IF with OR (Any Condition Passes)</strong>: Flag an invoice for review if it is overdue <strong>or</strong> exceeds <code>$25,000</code>.</li></ol>
 <pre><code class="language-excel">=IF(OR(C2=&quot;Overdue&quot;, B2&gt;25000), &quot;Review&quot;, &quot;OK&quot;)</code></pre>
-<ol><li><strong>Replace Nested IFs with IFS (Always Put Highest Threshold First)</strong>: Order checks from strictest to broadest, and finish with <code>TRUE</code> as the default fallback so <code>IFS</code> never throws <code>#N/A</code>.</li></ol>
+<ol start="4"><li><strong>Replace Nested IFs with IFS (Always Put Highest Threshold First)</strong>: Order checks from strictest to broadest, and finish with <code>TRUE</code> as the default fallback so <code>IFS</code> never throws <code>#N/A</code>.</li></ol>
 <pre><code class="language-excel">=IFS(
   B2&gt;=90, &quot;A&quot;,
   B2&gt;=80, &quot;B&quot;,
@@ -150,7 +150,7 @@
   B2&gt;=60, &quot;D&quot;,
   TRUE,   &quot;F&quot;
 )</code></pre>
-<ol><li><strong>Map Exact Codes with SWITCH</strong>: Evaluate <code>A2</code> once instead of repeating <code>A2=&quot;...&quot;</code> five times.</li></ol>
+<ol start="5"><li><strong>Map Exact Codes with SWITCH</strong>: Evaluate <code>A2</code> once instead of repeating <code>A2=&quot;...&quot;</code> five times.</li></ol>
 <pre><code class="language-excel">=SWITCH(A2, &quot;P1&quot;, &quot;Critical&quot;, &quot;P2&quot;, &quot;High&quot;, &quot;P3&quot;, &quot;Normal&quot;, &quot;Low&quot;)</code></pre></article>
       <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
   <div class="ad-slot__inner">
@@ -174,9 +174,9 @@
 <p>Yes. Nest <code>OR</code> inside <code>AND</code> (or vice versa): <code>=IF(AND(A2=&quot;Active&quot;, OR(B2=&quot;US&quot;, B2=&quot;CA&quot;)), &quot;Eligible&quot;, &quot;Ineligible&quot;)</code>.</p>
 <h3 id="when-should-i-stop-using-ifs-and-switch-to-a-lookup-table">When should I stop using IFS and switch to a lookup table?</h3>
 <p>Once you have more than 4–5 numeric brackets (such as tax bands or shipping weights), put the thresholds in a small two-column table and use <code>XLOOKUP(..., -1)</code> or <code>INDEX/MATCH</code> so rate updates require editing cells instead of rewriting formulas.</p></div>
-<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-conditional-formatting-cheat-sheet/">Excel Conditional Formatting Cheat Sheet: Custom Formulas &amp; Rules</a></h3><p>Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.</p><a class="article-card__cta" href="/articles/excel-conditional-formatting-cheat-sheet/">Read Cheat Sheet &rarr;</a></article>
-<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
-<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article></div></section>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-sumifs-countifs-cheat-sheet/">SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</a></h3><p>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p><a class="article-card__cta" href="/articles/excel-sumifs-countifs-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
     </div>
   </main>
 

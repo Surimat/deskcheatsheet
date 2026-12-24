@@ -141,18 +141,18 @@
 net stop cryptsvc
 net stop bits
 net stop msiserver</code></pre>
-<ol><li><strong>Rename the corrupted cache folders</strong> (safer than deleting, and Windows recreates them fresh automatically):</li></ol>
+<ol start="4"><li><strong>Rename the corrupted cache folders</strong> (safer than deleting, and Windows recreates them fresh automatically):</li></ol>
 <pre><code class="language-cmd">ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
 ren C:\Windows\System32\catroot2 catroot2.old</code></pre>
-<ol><li><strong>Restart the services</strong>:</li></ol>
+<ol start="5"><li><strong>Restart the services</strong>:</li></ol>
 <pre><code class="language-cmd">net start wuauserv
 net start cryptsvc
 net start bits
 net start msiserver</code></pre>
-<ol><li><strong>Repair component store &amp; system integrity</strong> before retrying Windows Update:</li></ol>
+<ol start="6"><li><strong>Repair component store &amp; system integrity</strong> before retrying Windows Update:</li></ol>
 <pre><code class="language-cmd">DISM /Online /Cleanup-Image /RestoreHealth
 sfc /scannow</code></pre>
-<ol><li><strong>Restart your PC</strong>, then open <strong>Settings &amp;rarr; Windows Update &amp;rarr; Check for updates</strong>.</li></ol></article>
+<ol start="7"><li><strong>Restart your PC</strong>, then open <strong>Settings &amp;rarr; Windows Update &amp;rarr; Check for updates</strong>.</li></ol></article>
       <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
   <div class="ad-slot__inner">
     <span class="ad-slot__label">Advertisement</span>
@@ -176,9 +176,9 @@ sfc /scannow</code></pre>
 <p>During <code>DISM</code> or large cumulative updates (<code>.NET</code> + monthly patch), progress bars often pause at 20%, 62%, or 98% for 15–30 minutes while verifying signatures. Only intervene if disk and network activity in Task Manager remain at 0% for over 45 minutes.</p>
 <h3 id="can-third-party-antivirus-software-cause-error-0x8007000d">Can third-party antivirus software cause error 0x8007000d?</h3>
 <p>Yes. Aggressive file shields occasionally quarantine or lock extracted CAB/MSU update manifests. Temporarily pause third-party antivirus protection while installing the failed update, then re-enable it immediately after reboot.</p></div>
-<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Windows 11 Fixes</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-high-ram-cpu-usage-fix/">Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</a></h3><p>Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p><a class="article-card__cta" href="/articles/windows-11-high-ram-cpu-usage-fix/">Read Cheat Sheet &rarr;</a></article>
-<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article>
-<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-audio-no-sound-fix/">Fix No Sound or Audio Not Working in Windows 11</a></h3><p>Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.</p><a class="article-card__cta" href="/articles/windows-11-audio-no-sound-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-keyboard-shortcuts-cheat-sheet/">Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference</a></h3><p>Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.</p><a class="article-card__cta" href="/articles/windows-11-keyboard-shortcuts-cheat-sheet/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-high-ram-cpu-usage-fix/">Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</a></h3><p>Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p><a class="article-card__cta" href="/articles/windows-11-high-ram-cpu-usage-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
     </div>
   </main>
 

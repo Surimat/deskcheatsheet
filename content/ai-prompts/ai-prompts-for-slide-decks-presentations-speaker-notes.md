@@ -26,13 +26,20 @@ Building a sharp PowerPoint, Google Slides, or Keynote deck usually takes hours 
 | :--- | :--- | :--- | :--- |
 | Slide-by-slide outline | Raw notes, memo, or goal | Exact slide count & target decision | Table (Slide #, Title, Visual) |
 | Action titles | Topic headers + key data | 12-word max, complete takeaway sentence | Before / After list |
-| Text compression | Wordy draft slide copy | 40-word cap, 3–4 bullets max | Bullet block + layout note |
+| Text compression | Wordy draft slide copy | 45-word cap, 3–4 bullets max | Bullet block + layout note |
 | Visual layout ideas | Claim or metric comparison | No generic stock-photo clichés | Chart/diagram spec |
 | Speaker notes | Final slide titles & bullets | Conversational tone + seconds/slide | Time-stamped script |
 | Audience rewrite | Existing slide deck text | Role priorities (Exec, Client, Ops) | Revised outline + cuts |
 | Stakeholder Q&A | Draft deck + risk areas | Skeptical persona + concise answers | Q&A + backup slide list |
 
 ## Step-by-Step Workflow: From Notes to Finished Deck
+
+Run these prompts in order so you lock the storyline before polishing copy:
+
+1. Generate the slide-by-slide storyline with Prompt 1 and delete any weak slide.
+2. Sharpen headers with Prompt 2 and cut slide clutter with Prompt 3.
+3. Generate timed speaker notes with Prompt 4 (and optionally adapt the deck for a different stakeholder group with Prompt 5).
+4. Rehearse skeptical stakeholder questions and Appendix backup slides with Prompt 6.
 
 ### 1. Build a Storyline and Slide-by-Slide Outline
 
