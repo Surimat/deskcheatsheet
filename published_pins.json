@@ -1,4 +1,33 @@
 {
   "site_url": "https://deskcheatsheet.pages.dev",
-  "published": []
+  "pinterest_profile": "https://www.pinterest.com/deskcheatsheet/",
+  "domain_claimed": true,
+  "boards": {
+    "excel": {
+      "name": "Excel Cheat Sheets",
+      "url": "https://www.pinterest.com/deskcheatsheet/excel-cheat-sheets/"
+    },
+    "windows-11": {
+      "name": "Windows 11 Fixes",
+      "url": "https://www.pinterest.com/deskcheatsheet/windows-11-fixes/"
+    },
+    "ai-prompts": {
+      "name": "AI Prompts",
+      "url": "https://www.pinterest.com/deskcheatsheet/ai-prompts/"
+    }
+  },
+  "published": [
+    {
+      "slug": "excel-xlookup-cheat-sheet",
+      "category": "excel",
+      "article_title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples",
+      "pin_title": "Excel XLOOKUP Cheat Sheet: Formulas, Examples & #N/A Fixes",
+      "pin_description": "Stop struggling with VLOOKUP! Save this free Excel XLOOKUP formula cheat sheet with copy-ready syntax tables, left lookups, multi-criteria formulas, wildcard matching, and instant #N/A troubleshooting fixes. Perfect for daily spreadsheets, financial models, and office productivity. #Excel #ExcelFormulas #XLOOKUP #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/excel-xlookup-cheat-sheet/",
+      "pin_image": "pins/excel-xlookup-cheat-sheet.png",
+      "board": "Excel Cheat Sheets",
+      "pin_url": "https://www.pinterest.com/pin/726768458668133188/",
+      "published_at": "2026-12-24T11:59:00Z"
+    }
+  ]
 }
