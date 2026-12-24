@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "slots": {
+    "AD_SLOT_TOP": "<aside class=\"ad-slot ad-slot--top\" aria-label=\"Advertisement\" data-ad-slot=\"top\">\n  <div class=\"ad-slot__inner\">\n    <span class=\"ad-slot__label\">Advertisement</span>\n    <div class=\"ad-slot__box\">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>\n  </div>\n</aside>",
+    "AD_SLOT_MIDDLE": "<aside class=\"ad-slot ad-slot--middle\" aria-label=\"Advertisement\" data-ad-slot=\"middle\">\n  <div class=\"ad-slot__inner\">\n    <span class=\"ad-slot__label\">Advertisement</span>\n    <div class=\"ad-slot__box\">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>\n  </div>\n</aside>"
+  }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs | DeskCheatSheet</title>
+  <meta name="description" content="Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/ai-prompts-research-summarization/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs | DeskCheatSheet">
+  <meta property="og:description" content="Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/ai-prompts-research-summarization/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "description": "Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/ai-prompts-research-summarization/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do AI summaries sometimes invent statistics that aren't in my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "When a prompt asks broad questions without grounding rules, models blend pretrained knowledge with your document. Adding \"Use ONLY the provided text; write 'Not disclosed' whenever a detail is missing; cite page/section for every figure\" drastically cuts hallucinations."}}, {"@type": "Question", "name": "What is the best way to summarize a 150-page PDF?", "acceptedAnswer": {"@type": "Answer", "text": "First ask the AI to extract the Table of Contents and key section takeaways so you identify the 2–3 chapters that actually matter to your decision, then run Prompt #1 and Prompt #3 deeply on those high-value sections."}}, {"@type": "Question", "name": "Can I compare two conflicting articles or policies in one prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Label them clearly as SOURCE A and SOURCE B, then ask for a 3-column table: Topic | Source A Position | Source B Position | Practical Impact of Difference."}}, {"@type": "Question", "name": "How do I make AI output match my company's presentation style?", "acceptedAnswer": {"@type": "Answer", "text": "Include your target format limit (\"maximum 12 words per bullet, active verbs, no jargon\") and paste one past executive memo (anonymized) as a formatting reference."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link is-active" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link is-active" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ai-prompts/">Work AI Prompts</a>
+  </nav>
+  <span class="badge badge--ai-prompts">Work AI Prompts</span>
+  <h1>AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs</h1>
+  <p class="content-lead">Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#research-prompt-selection-table">Research Prompt Selection Table</a></li><li><a href="#step-by-step-reliable-document-synthesis-workflow">Step-by-Step: Reliable Document Synthesis Workflow</a></li><li><a href="#copy-paste-research-summarization-prompts">Copy-Paste Research &amp; Summarization Prompts</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Asking an AI to <em>&quot;summarize this 40-page PDF&quot;</em> gives you a vague high-level book report that drops the exact numbers, contractual exceptions, and trade-offs you actually need. Use these research and synthesis prompts to pull verifiable facts, surface fine-print risks, and produce executive-ready decision memos.</p>
+<h2 id="research-prompt-selection-table">Research Prompt Selection Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Best Prompt Pattern</th><th>Anti-Hallucination Control</th></tr></thead><tbody><tr><td>Read a long report or whitepaper</td><td>Prompt #1 (Cited Executive Brief)</td><td>Require section/page references + direct quotes for stats.</td></tr><tr><td>Compare 2–4 vendors, tools, or bids</td><td>Prompt #2 (Weighted Comparison Matrix)</td><td>Force <code>&quot;Not specified&quot;</code> for missing vendor specs instead of guessing.</td></tr><tr><td>Spot hidden traps in proposals/policies</td><td>Prompt #3 (Red-Team &amp; Fine-Print Audit)</td><td>Ask specifically for exclusions, limits, renewal clauses, and assumptions.</td></tr><tr><td>Pitch a decision to leadership</td><td>Prompt #4 (1-Page Decision Memo)</td><td>Require 3 options (including Do Nothing) with explicit trade-offs.</td></tr></tbody></table></div>
+<h2 id="step-by-step-reliable-document-synthesis-workflow">Step-by-Step: Reliable Document Synthesis Workflow</h2>
+<ol><li><strong>Upload or paste your source document(s)</strong> (PDF, DOCX, pasted report text, or notes).</li><li><strong>State your actual decision goal</strong> (<em>&quot;I need to decide whether to renew Vendor A or migrate to Vendor B&quot;</em>) — summaries improve dramatically when the AI knows what decision you are making.</li><li><strong>Enforce strict grounding</strong> using the <em>&quot;Not Mentioned&quot;</em> rule so the model never fills missing gaps from memory.</li><li><strong>Spot-check key figures directly against the cited section</strong> before pasting stats into a board deck or contract review.</li></ol></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="copy-paste-research-summarization-prompts">Copy-Paste Research &amp; Summarization Prompts</h2>
+<h3 id="1-grounded-executive-summary-with-section-citations">1. Grounded Executive Summary with Section Citations</h3>
+<pre><code class="language-text">Analyze the attached/pasted document for a [YOUR ROLE] who needs to decide [YOUR DECISION OR QUESTION].
+
+Strict grounding rules:
+- Rely ONLY on the provided source text.
+- Cite the exact section heading or page number in brackets after every statistic, date, or major claim (e.g., [Section 3.2, p. 14]).
+- If a metric or topic is absent from the source, explicitly state &quot;Not mentioned in source.&quot;
+
+Output format:
+1. **Bottom Line (3 sentences max):** Core thesis and practical takeaway.
+2. **Key Facts &amp; Metrics Table:** Metric/Claim | Exact Figure | Citation.
+3. **Actionable Implications:** 3–5 concrete bullets tailored to my role.
+4. **What&#x27;s Missing / Questions Left Unanswered:** 3 gaps the source fails to address.
+
+Source text:
+&quot;&quot;&quot;
+[PASTE TEXT OR REFER TO UPLOADED PDF]
+&quot;&quot;&quot;</code></pre>
+<h3 id="2-multi-source-vendor-tool-comparison-matrix">2. Multi-Source Vendor / Tool Comparison Matrix</h3>
+<pre><code class="language-text">Compare the [NUMBER] options described in the source materials below to help our team choose the best fit for [PRIMARY USE CASE].
+
+Evaluation Criteria (Rows):
+1. Pricing &amp; Billing Model
+2. Key Strengths
+3. Hard Limitations / Missing Features
+4. Security / Compliance / Data Ownership
+5. Setup Effort &amp; Ongoing Maintenance
+6. Best-Fit Scenario
+
+Rules:
+- Present the comparison as a clean Markdown table.
+- If a document does not mention a criterion, write &quot;Not disclosed (confirm with vendor)&quot; — do NOT guess from general knowledge.
+- Below the table, give a 3-bullet &quot;Which Should We Pick?&quot; guide based on different team priorities (lowest cost vs. fastest rollout vs. highest control).</code></pre>
+<h3 id="3-fine-print-contradiction-assumption-auditor">3. Fine-Print, Contradiction &amp; Assumption Auditor</h3>
+<pre><code class="language-text">Read the document below like a skeptical reviewer looking for hidden catches, vague promises, or internal contradictions.
+
+Extract:
+1. **Fine-Print Constraints &amp; Exclusions:** Caps, auto-renewals, rate-limit ceilings, or conditions buried in footnotes.
+2. **Unsupported Claims:** Assertions made without supporting data or methodology.
+3. **Contradictions or Ambiguities:** Places where two sections disagree or use unclear definitions.
+4. **5 Direct Questions** I should ask the author or vendor before signing off.
+
+Document:
+&quot;&quot;&quot;
+[PASTE DOCUMENT OR REFER TO UPLOADED FILE]
+&quot;&quot;&quot;</code></pre>
+<h3 id="4-one-page-decision-memo-generator">4. One-Page Decision Memo Generator</h3>
+<pre><code class="language-text">Draft a crisp 1-page Executive Decision Memo from the research notes below.
+
+Decision Required: [WHAT NEEDS APPROVAL]
+Decision Maker: [VP / CFO / TEAM LEAD]
+Deadline: [DATE]
+
+Structure:
+- **Recommendation (2 sentences):** What we should do and why now.
+- **Options Considered Table:** Option (include &quot;Status Quo / Do Nothing&quot;) | Pros | Cons | Est. Cost/Effort.
+- **Key Risks &amp; Mitigations:** Top 3 risks with concrete safeguards.
+- **30-Day Implementation Plan:** Immediate next steps if approved.
+
+Keep total length under 450 words so it fits cleanly on one page.
+
+Research notes:
+&quot;&quot;&quot;
+[PASTE NOTES]
+&quot;&quot;&quot;</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> When summarizing technical or financial PDFs, always run a two-pass check on critical numbers: <em>&quot;List every dollar figure, percentage, and date you included above alongside the exact verbatim sentence from the source that supports it.&quot;</em></p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-do-ai-summaries-sometimes-invent-statistics-that-arent-in-my-pdf">Why do AI summaries sometimes invent statistics that aren&#x27;t in my PDF?</h3>
+<p>When a prompt asks broad questions without grounding rules, models blend pretrained knowledge with your document. Adding <em>&quot;Use ONLY the provided text; write &#x27;Not disclosed&#x27; whenever a detail is missing; cite page/section for every figure&quot;</em> drastically cuts hallucinations.</p>
+<h3 id="what-is-the-best-way-to-summarize-a-150-page-pdf">What is the best way to summarize a 150-page PDF?</h3>
+<p>First ask the AI to extract the <strong>Table of Contents and key section takeaways</strong> so you identify the 2–3 chapters that actually matter to your decision, then run Prompt #1 and Prompt #3 deeply on those high-value sections.</p>
+<h3 id="can-i-compare-two-conflicting-articles-or-policies-in-one-prompt">Can I compare two conflicting articles or policies in one prompt?</h3>
+<p>Yes. Label them clearly as <code>SOURCE A</code> and <code>SOURCE B</code>, then ask for a 3-column table: <code>Topic | Source A Position | Source B Position | Practical Impact of Difference</code>.</p>
+<h3 id="how-do-i-make-ai-output-match-my-companys-presentation-style">How do I make AI output match my company&#x27;s presentation style?</h3>
+<p>Include your target format limit (<em>&quot;maximum 12 words per bullet, active verbs, no jargon&quot;</em>) and paste one past executive memo (anonymized) as a formatting reference.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Work AI Prompts</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-excel-data-analysis/">AI Prompts for Excel Formulas, Data Cleaning &amp; Pivot Analysis</a></h3><p>Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.</p><a class="article-card__cta" href="/articles/ai-prompts-excel-data-analysis/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/ai-prompts-meeting-notes-action-items/">AI Prompts for Meeting Notes, Summaries &amp; Action Item Trackers</a></h3><p>Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-meeting-notes-action-items/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-project-planning-sop/">AI Prompts for SOPs, Project Plans &amp; Weekly Status Reports</a></h3><p>Draft crystal-clear Standard Operating Procedures (SOPs), project milestone plans, RACI matrices, and RAG weekly status reports with ready-to-paste AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-project-planning-sop/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

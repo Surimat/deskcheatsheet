@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034) | DeskCheatSheet</title>
+  <meta name="description" content="Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034) | DeskCheatSheet">
+  <meta property="og:description" content="Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "description": "Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will renaming SoftwareDistribution delete my installed apps or personal files?", "acceptedAnswer": {"@type": "Answer", "text": "No. SoftwareDistribution only holds temporary update download caches and your local update history log. Renaming it has zero impact on user files, apps, or already-installed patches."}}, {"@type": "Question", "name": "What if `ren C:\\Windows\\System32\\catroot2 catroot2.old` says \"Access is denied\"?", "acceptedAnswer": {"@type": "Answer", "text": "That means cryptsvc restarted itself in the background. Run net stop cryptsvc again and immediately run the ren command, or perform the rename in Safe Mode."}}, {"@type": "Question", "name": "How long should I wait before deciding a Windows 11 update is truly stuck?", "acceptedAnswer": {"@type": "Answer", "text": "During DISM or large cumulative updates (.NET + monthly patch), progress bars often pause at 20%, 62%, or 98% for 15–30 minutes while verifying signatures. Only intervene if disk and network activity in Task Manager remain at 0% for over 45 minutes."}}, {"@type": "Question", "name": "Can third-party antivirus software cause error 0x8007000d?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Aggressive file shields occasionally quarantine or lock extracted CAB/MSU update manifests. Temporarily pause third-party antivirus protection while installing the failed update, then re-enable it immediately after reboot."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  <h1>Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)</h1>
+  <p class="content-lead">Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#windows-11-update-error-codes-table">Windows 11 Update Error Codes Table</a></li><li><a href="#step-by-step-reset-windows-update-components-cleanly">Step-by-Step: Reset Windows Update Components Cleanly</a></li><li><a href="#last-resort-non-destructive-fix-in-place-repair-update">Last-Resort Non-Destructive Fix: In-Place Repair Update</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Windows 11 cumulative updates occasionally freeze at <code>0%</code>, stall at <code>100%</code>, or fail with cryptic hex errors like <code>0x8007000d</code>, <code>0x800f081f</code>, or <code>0x80240034</code>. Resetting the local update cache and repairing the servicing stack resolves nearly all of these failures safely without losing personal files.</p>
+<h2 id="windows-11-update-error-codes-table">Windows 11 Update Error Codes Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Error Code</th><th>What It Means</th><th>Primary Fix</th></tr></thead><tbody><tr><td><code>0x8007000d</code></td><td><code>ERROR_INVALID_DATA</code> — corrupted update file or missing manifest</td><td>Reset <code>SoftwareDistribution</code> + run <code>DISM /RestoreHealth</code> and <code>sfc /scannow</code>.</td></tr><tr><td><code>0x800f081f</code></td><td>Source component files missing from WinSxS store</td><td>Run <code>DISM /RestoreHealth</code>, then try Settings &amp;rarr; Recovery &amp;rarr; Reinstall now (in-place repair).</td></tr><tr><td><code>0x80240034</code></td><td>Download stalled or interrupted mid-transfer</td><td>Restart <code>wuauserv</code> and <code>bits</code>, clear <code>SoftwareDistribution</code>, temporarily disable VPN/proxy.</td></tr><tr><td><code>0x80070070</code></td><td>Insufficient free disk space on <code>C:</code></td><td>Free at least <strong>20 GB</strong> on <code>C:</code> via Storage Sense / Disk Cleanup.</td></tr><tr><td><code>0x80070643</code></td><td>WinRE recovery partition too small (common on security updates)</td><td>Check Recovery partition free space or install the latest servicing stack update.</td></tr></tbody></table></div>
+<h2 id="step-by-step-reset-windows-update-components-cleanly">Step-by-Step: Reset Windows Update Components Cleanly</h2>
+<ol><li><strong>Confirm disk space and network</strong>: Verify drive <code>C:</code> has at least 20 GB free, disconnect any active VPN, and unplug non-essential USB drives.</li><li><strong>Open Terminal / Command Prompt as Administrator</strong>: Right-click the Start button and choose <strong>Terminal (Admin)</strong> (switch to Command Prompt tab or run directly in cmd).</li><li><strong>Stop Windows Update services</strong> so cache folders are unlocked:</li></ol>
+<pre><code class="language-cmd">net stop wuauserv
+net stop cryptsvc
+net stop bits
+net stop msiserver</code></pre>
+<ol><li><strong>Rename the corrupted cache folders</strong> (safer than deleting, and Windows recreates them fresh automatically):</li></ol>
+<pre><code class="language-cmd">ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
+ren C:\Windows\System32\catroot2 catroot2.old</code></pre>
+<ol><li><strong>Restart the services</strong>:</li></ol>
+<pre><code class="language-cmd">net start wuauserv
+net start cryptsvc
+net start bits
+net start msiserver</code></pre>
+<ol><li><strong>Repair component store &amp; system integrity</strong> before retrying Windows Update:</li></ol>
+<pre><code class="language-cmd">DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre>
+<ol><li><strong>Restart your PC</strong>, then open <strong>Settings &amp;rarr; Windows Update &amp;rarr; Check for updates</strong>.</li></ol></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="last-resort-non-destructive-fix-in-place-repair-update">Last-Resort Non-Destructive Fix: In-Place Repair Update</h2>
+<p>If <code>0x800f081f</code> or <code>0x8007000d</code> still returns after resetting the cache, Windows 11 24H2+ includes a built-in repair reinstall that keeps <strong>all files, installed apps, and settings intact</strong>:</p>
+<ol><li>Open <strong>Settings &amp;rarr; System &amp;rarr; Recovery</strong>.</li><li>Next to <strong>Fix problems using Windows Update</strong>, click <strong>Reinstall now</strong>.</li><li>Let Windows download the clean repair version of your current build and reboot automatically.</li></ol>
+<blockquote><p><strong>Safe Cleanup:</strong> After your update succeeds and the PC runs normally for a couple of days, you can delete <code>C:\Windows\SoftwareDistribution.old</code> and <code>C:\Windows\System32\catroot2.old</code> to reclaim disk space.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="will-renaming-softwaredistribution-delete-my-installed-apps-or-personal-files">Will renaming SoftwareDistribution delete my installed apps or personal files?</h3>
+<p>No. <code>SoftwareDistribution</code> only holds temporary update download caches and your local update history log. Renaming it has zero impact on user files, apps, or already-installed patches.</p>
+<h3 id="what-if-ren-cwindowssystem32catroot2-catroot2old-says-access-is-denied">What if <code>ren C:\Windows\System32\catroot2 catroot2.old</code> says &quot;Access is denied&quot;?</h3>
+<p>That means <code>cryptsvc</code> restarted itself in the background. Run <code>net stop cryptsvc</code> again and immediately run the <code>ren</code> command, or perform the rename in Safe Mode.</p>
+<h3 id="how-long-should-i-wait-before-deciding-a-windows-11-update-is-truly-stuck">How long should I wait before deciding a Windows 11 update is truly stuck?</h3>
+<p>During <code>DISM</code> or large cumulative updates (<code>.NET</code> + monthly patch), progress bars often pause at 20%, 62%, or 98% for 15–30 minutes while verifying signatures. Only intervene if disk and network activity in Task Manager remain at 0% for over 45 minutes.</p>
+<h3 id="can-third-party-antivirus-software-cause-error-0x8007000d">Can third-party antivirus software cause error 0x8007000d?</h3>
+<p>Yes. Aggressive file shields occasionally quarantine or lock extracted CAB/MSU update manifests. Temporarily pause third-party antivirus protection while installing the failed update, then re-enable it immediately after reboot.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Windows 11 Fixes</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-high-ram-cpu-usage-fix/">Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</a></h3><p>Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p><a class="article-card__cta" href="/articles/windows-11-high-ram-cpu-usage-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-audio-no-sound-fix/">Fix No Sound or Audio Not Working in Windows 11</a></h3><p>Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.</p><a class="article-card__cta" href="/articles/windows-11-audio-no-sound-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

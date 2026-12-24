@@ -1,0 +1,57 @@
+<article class="prose-shell prose">
+  <h2>Percentage Formula Quick Reference Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Goal</th>
+          <th>Math Formula</th>
+          <th>Excel Formula</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Find X% of Y</td>
+          <td>(X / 100) &times; Y</td>
+          <td><code>=B2*A2</code> (with A2 formatted as %)</td>
+          <td>15% of 240 = 36</td>
+        </tr>
+        <tr>
+          <td>Share of total</td>
+          <td>(Part / Total) &times; 100</td>
+          <td><code>=A2/B2</code> (format cell as %)</td>
+          <td>45 / 200 = 22.5%</td>
+        </tr>
+        <tr>
+          <td>Percentage change</td>
+          <td>((New &minus; Old) / |Old|) &times; 100</td>
+          <td><code>=(B2-A2)/ABS(A2)</code></td>
+          <td>120 &rarr; 156 = +30%</td>
+        </tr>
+        <tr>
+          <td>Apply discount</td>
+          <td>Price &times; (1 &minus; Rate)</td>
+          <td><code>=A2*(1-B2)</code></td>
+          <td>$120 minus 20% = $96</td>
+        </tr>
+        <tr>
+          <td>Remove included VAT/tax</td>
+          <td>Total / (1 + Rate)</td>
+          <td><code>=A2/(1+B2)</code></td>
+          <td>$120 incl. 20% tax = $100 net</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why is a 20% increase followed by a 20% decrease not back to the original number?</h3>
+  <p>Because the second percentage applies to the larger intermediate value. Increasing 100 by 20% gives 120; decreasing 120 by 20% subtracts 24, landing on 96 instead of 100.</p>
+
+  <h3>How do I remove VAT or sales tax from a final price?</h3>
+  <p>Do not subtract the tax percentage directly. Divide the gross total by <code>1 + tax rate</code>. For example, to remove 20% VAT from $120, calculate <code>120 / 1.20 = $100</code>. Use Mode 4 (&ldquo;Reverse&rdquo;) above.</p>
+
+  <h3>What is the difference between percentage points and percent change?</h3>
+  <p>Moving from 10% to 15% is a <strong>+5 percentage point</strong> jump, but a <strong>+50% relative percentage increase</strong> because 5 is half of 10.</p>
+</article>

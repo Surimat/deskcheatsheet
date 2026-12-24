@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards | DeskCheatSheet</title>
+  <meta name="description" content="Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards | DeskCheatSheet">
+  <meta property="og:description" content="Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "description": "Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (<>), partial text wildcards, and OR logic workarounds.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can SUMIFS use criteria from a closed workbook?", "acceptedAnswer": {"@type": "Answer", "text": "No. SUMIFS and COUNTIFS return #VALUE! if they reference ranges in a closed external workbook. Use SUMPRODUCT instead when you must summarize closed external files."}}, {"@type": "Question", "name": "How do I count non-blank cells that are not empty formula strings (`\"\"`)?", "acceptedAnswer": {"@type": "Answer", "text": "\"<>\" counts cells containing a formula that outputs \"\" as non-blank! To exclude formula blanks in text columns, use \"?\" (at least one text character): =COUNTIFS($A$2:$A$500, \"?\")."}}, {"@type": "Question", "name": "Are SUMIFS and COUNTIFS case-sensitive?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both treat \"east\" and \"EAST\" as identical. For case-sensitive conditional sums, use =SUMPRODUCT(--EXACT($A$2:$A$500, F2), $D$2:$D$500)."}}, {"@type": "Question", "name": "How do I match a literal asterisk `*` or question mark `?`?", "acceptedAnswer": {"@type": "Answer", "text": "Prefix the wildcard character with a tilde ~. For example, \"~\" matches any cell containing an actual  character."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</h1>
+  <p class="content-lead">Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#syntax-argument-order-reference">Syntax &amp; Argument Order Reference</a></li><li><a href="#criteria-operators-cheat-sheet-table">Criteria Operators Cheat Sheet Table</a></li><li><a href="#step-by-step-4-real-world-sumifs-countifs-formulas">Step-by-Step: 4 Real-World SUMIFS &amp; COUNTIFS Formulas</a></li><li><a href="#common-pitfalls-fast-fixes">Common Pitfalls &amp; Fast Fixes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p><code>SUMIFS</code> and <code>COUNTIFS</code> are the fastest way to build KPI dashboards and summary tables in Excel without PivotTables. Once you learn the quotation rules for comparison operators, dates, and wildcards, you can slice massive tables cleanly in a single line.</p>
+<h2 id="syntax-argument-order-reference">Syntax &amp; Argument Order Reference</h2>
+<pre><code class="language-excel">=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)
+=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code></pre>
+<blockquote><p><strong>Watch Out:</strong> In legacy <code>SUMIF</code> (singular), <code>sum_range</code> comes <strong>last</strong>. In <code>SUMIFS</code> (plural), <code>sum_range</code> always comes <strong>first</strong>. Standardize on <code>SUMIFS</code> even for a single condition so you never mix up argument order.</p></blockquote>
+<h2 id="criteria-operators-cheat-sheet-table">Criteria Operators Cheat Sheet Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Hard-Coded Criteria</th><th>Dynamic Cell Reference (<code>F2</code>)</th></tr></thead><tbody><tr><td>Equals exact text/number</td><td><code>&quot;West&quot;</code> or <code>100</code></td><td><code>F2</code></td></tr><tr><td>Not equal to</td><td><code>&quot;&lt;&gt;Canceled&quot;</code></td><td><code>&quot;&lt;&gt;&quot; &amp; F2</code></td></tr><tr><td>Greater than or equal</td><td><code>&quot;&gt;=500&quot;</code></td><td><code>&quot;&gt;=&quot; &amp; F2</code></td></tr><tr><td>Less than</td><td><code>&quot;&lt;1000&quot;</code></td><td><code>&quot;&lt;&quot; &amp; F2</code></td></tr><tr><td>Blank cells only</td><td><code>&quot;&quot;</code></td><td><code>&quot;&quot;</code></td></tr><tr><td>Non-blank cells only</td><td><code>&quot;&lt;&gt;&quot;</code></td><td><code>&quot;&lt;&gt;&quot;</code></td></tr><tr><td>Contains substring</td><td><code>&quot;*Laptop*&quot;</code></td><td><code>&quot;*&quot; &amp; F2 &amp; &quot;*&quot;</code></td></tr><tr><td>Starts with text</td><td><code>&quot;INV-*&quot;</code></td><td><code>F2 &amp; &quot;*&quot;</code></td></tr><tr><td>Exactly 5 characters</td><td><code>&quot;?????&quot;</code></td><td><code>REPT(&quot;?&quot;, 5)</code></td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-4-real-world-sumifs-countifs-formulas">Step-by-Step: 4 Real-World SUMIFS &amp; COUNTIFS Formulas</h2>
+<ol><li><strong>Sum Sales Between Two Dates</strong>: Point two criteria pairs at the same Date column (<code>$A$2:$A$1000</code>) using start date in <code>F2</code> and end date in <code>G2</code>.</li></ol>
+<pre><code class="language-excel">=SUMIFS($D$2:$D$1000, $A$2:$A$1000, &quot;&gt;=&quot; &amp; F2, $A$2:$A$1000, &quot;&lt;=&quot; &amp; G2)</code></pre>
+<ol><li><strong>Count Active Deals Above $10,000 (Excluding Closed-Lost)</strong>: Combine numeric threshold and <code>&lt;&gt;</code> exclusion in one <code>COUNTIFS</code>.</li></ol>
+<pre><code class="language-excel">=COUNTIFS($C$2:$C$1000, &quot;&gt;10000&quot;, $B$2:$B$1000, &quot;&lt;&gt;Closed-Lost&quot;)</code></pre>
+<ol><li><strong>Sum Partial Product Matches Across a Region</strong>: Wrap a cell reference with <code>&quot;*&quot; &amp;</code> and <code>&amp; &quot;*&quot;</code> to match any SKU description containing <code>&quot;Pro&quot;</code>.</li></ol>
+<pre><code class="language-excel">=SUMIFS($D$2:$D$1000, $B$2:$B$1000, &quot;*&quot; &amp; F2 &amp; &quot;*&quot;, $C$2:$C$1000, &quot;North&quot;)</code></pre>
+<ol><li><strong>Handle OR Logic on the Same Column</strong>: By default, <code>SUMIFS</code> combines criteria with <strong>AND</strong>. To sum rows where Status is <code>&quot;Paid&quot;</code> <strong>OR</strong> <code>&quot;Pending&quot;</code>, pass an array constant inside <code>SUM(...)</code>:</li></ol>
+<pre><code class="language-excel">=SUM(SUMIFS($D$2:$D$1000, $B$2:$B$1000, {&quot;Paid&quot;,&quot;Pending&quot;}))</code></pre>
+<h2 id="common-pitfalls-fast-fixes">Common Pitfalls &amp; Fast Fixes</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Why It Happens</th><th>Solution</th></tr></thead><tbody><tr><td><code>#VALUE!</code> error</td><td>One criteria range has a different row count than <code>sum_range</code></td><td>Lock every range to the exact same start/end rows (e.g., <code>$2:$1000</code>).</td></tr><tr><td>Returns <code>0</code> on date filter</td><td>Dates in column A are stored as text strings</td><td>Select the date column &amp;rarr; Data &amp;rarr; Text to Columns &amp;rarr; Finish, or use <code>DATE(2026,1,1)</code>.</td></tr><tr><td><code>&quot;&gt;F2&quot;</code> returns <code>0</code></td><td>Excel checks for literal text <code>&quot;F2&quot;</code> instead of cell value</td><td>Move cell reference outside quotes: <code>&quot;&gt;&quot; &amp; F2</code>.</td></tr><tr><td>Numbers &gt; 15 digits collide</td><td><code>SUMIFS</code>/<code>COUNTIFS</code> coerces numeric strings to 15-digit floats</td><td>Use <code>SUMPRODUCT((Range=Key)*SumRange)</code> for 16+ digit IDs or credit card numbers.</td></tr></tbody></table></div>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="can-sumifs-use-criteria-from-a-closed-workbook">Can SUMIFS use criteria from a closed workbook?</h3>
+<p>No. <code>SUMIFS</code> and <code>COUNTIFS</code> return <code>#VALUE!</code> if they reference ranges in a closed external workbook. Use <code>SUMPRODUCT</code> instead when you must summarize closed external files.</p>
+<h3 id="how-do-i-count-non-blank-cells-that-are-not-empty-formula-strings">How do I count non-blank cells that are not empty formula strings (<code>&quot;&quot;</code>)?</h3>
+<p><code>&quot;&lt;&gt;&quot;</code> counts cells containing a formula that outputs <code>&quot;&quot;</code> as non-blank! To exclude formula blanks in text columns, use <code>&quot;?*&quot;</code> (at least one text character): <code>=COUNTIFS($A$2:$A$500, &quot;?*&quot;)</code>.</p>
+<h3 id="are-sumifs-and-countifs-case-sensitive">Are SUMIFS and COUNTIFS case-sensitive?</h3>
+<p>No. Both treat <code>&quot;east&quot;</code> and <code>&quot;EAST&quot;</code> as identical. For case-sensitive conditional sums, use <code>=SUMPRODUCT(--EXACT($A$2:$A$500, F2), $D$2:$D$500)</code>.</p>
+<h3 id="how-do-i-match-a-literal-asterisk-or-question-mark">How do I match a literal asterisk <code>*</code> or question mark <code>?</code>?</h3>
+<p>Prefix the wildcard character with a tilde <code>~</code>. For example, <code>&quot;*~**&quot;</code> matches any cell containing an actual <code>*</code> character.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

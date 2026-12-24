@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="{{PAGE_TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL_URL}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  {{STRUCTURED_DATA}}
+</head>
+<body class="page-type-{{PAGE_TYPE}}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link{{NAV_EXCEL}}" href="/excel/">Excel</a>
+        <a class="nav-link{{NAV_WIN11}}" href="/windows-11/">Windows 11</a>
+        <a class="nav-link{{NAV_AI}}" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link{{NAV_CALC}}" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link{{NAV_EXCEL}}" href="/excel/">Excel Formulas</a>
+        <a class="nav-link{{NAV_WIN11}}" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link{{NAV_AI}}" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link{{NAV_CALC}}" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      {{PAGE_HEADER}}
+      {{AD_SLOT_TOP}}
+      {{CONTENT_TOP}}
+      {{AD_SLOT_MIDDLE}}
+      {{CONTENT_BOTTOM}}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; {{CURRENT_YEAR}} DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">{{SEARCH_INDEX_JSON}}</script>
+  <script src="/assets/js/app.js" defer></script>
+  {{EXTRA_SCRIPTS}}
+</body>
+</html>

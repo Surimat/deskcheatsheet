@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH | DeskCheatSheet</title>
+  <meta name="description" content="Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH | DeskCheatSheet">
+  <meta property="og:description" content="Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "description": "Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why didn't TRIM remove the space at the end of my cell?", "acceptedAnswer": {"@type": "Answer", "text": "TRIM only removes ASCII space character 32. Text copied from websites, Slack, or PDFs frequently contains Unicode non-breaking spaces (CHAR(160)). Always wrap SUBSTITUTE(A2, CHAR(160), \" \") inside TRIM()."}}, {"@type": "Question", "name": "How do I remove line breaks inside a cell without jamming two words together?", "acceptedAnswer": {"@type": "Answer", "text": "CLEAN deletes line breaks completely, which turns \"Line1\\nLine2\" into \"Line1Line2\". Instead, replace line breaks with a space first: =TRIM(SUBSTITUTE(A2, CHAR(10), \" \"))."}}, {"@type": "Question", "name": "What is the difference between FIND and SEARCH?", "acceptedAnswer": {"@type": "Answer", "text": "FIND is case-sensitive and does not allow wildcards. SEARCH is case-insensitive and supports  and ? wildcards. Use SEARCH unless letter casing matters."}}, {"@type": "Question", "name": "How do I pad short IDs with leading zeros (e.g., `42` to `00042`)?", "acceptedAnswer": {"@type": "Answer", "text": "Use TEXT(A2, \"00000\"). This turns any integer into a fixed 5-character text code while preserving leading zeros for CSV exports."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</h1>
+  <p class="content-lead">Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#essential-excel-text-functions-reference-table">Essential Excel Text Functions Reference Table</a></li><li><a href="#step-by-step-the-universal-text-sanitizing-pipeline">Step-by-Step: The Universal Text-Sanitizing Pipeline</a></li><li><a href="#copy-ready-extraction-recipes">Copy-Ready Extraction Recipes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Dirty text imported from CRMs, PDFs, or web portals is the #1 reason <code>XLOOKUP</code>, <code>SUMIFS</code>, and PivotTables fail to match identical-looking names. Use this formula cheat sheet to clean whitespace, invisible characters, casing, and delimited fields in seconds.</p>
+<h2 id="essential-excel-text-functions-reference-table">Essential Excel Text Functions Reference Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Syntax</th><th>What It Does</th></tr></thead><tbody><tr><td><code>TRIM</code></td><td><code>=TRIM(A2)</code></td><td>Strips leading, trailing, and repeated internal standard spaces (ASCII 32).</td></tr><tr><td><code>CLEAN</code></td><td><code>=CLEAN(A2)</code></td><td>Removes non-printable control characters (ASCII 0–31, including line breaks <code>CHAR(10)</code>).</td></tr><tr><td><code>SUBSTITUTE</code></td><td><code>=SUBSTITUTE(A2, old, new)</code></td><td>Replaces specific characters, such as non-breaking HTML spaces <code>CHAR(160)</code>.</td></tr><tr><td><code>TEXTBEFORE</code></td><td><code>=TEXTBEFORE(A2, &quot;@&quot;)</code></td><td>Returns everything before a delimiter (Microsoft 365 / Excel 2024).</td></tr><tr><td><code>TEXTAFTER</code></td><td><code>=TEXTAFTER(A2, &quot;@&quot;)</code></td><td>Returns everything after a delimiter.</td></tr><tr><td><code>TEXTSPLIT</code></td><td><code>=TEXTSPLIT(A2, &quot;,&quot;)</code></td><td>Splits one cell into multiple columns or rows dynamically.</td></tr><tr><td><code>PROPER</code></td><td><code>=PROPER(A2)</code></td><td>Capitalizes the first letter of each word (<code>&quot;john doe&quot;</code> &amp;rarr; <code>&quot;John Doe&quot;</code>).</td></tr><tr><td><code>VALUE</code></td><td><code>=VALUE(A2)</code></td><td>Converts cleaned numeric text (<code>&quot;$1,250.50&quot;</code>) back into a real number.</td></tr></tbody></table></div>
+<h2 id="step-by-step-the-universal-text-sanitizing-pipeline">Step-by-Step: The Universal Text-Sanitizing Pipeline</h2>
+<p>When a lookup still returns <code>#N/A</code> even after <code>TRIM</code>, the culprit is almost always an invisible non-breaking space (<code>CHAR(160)</code>, copied from web pages or Outlook) or embedded line break.</p>
+<ol><li><strong>Replace <code>CHAR(160)</code> with regular spaces</strong> using <code>SUBSTITUTE</code>.</li><li><strong>Strip hidden control characters</strong> with <code>CLEAN</code>.</li><li><strong>Collapse extra spaces</strong> with <code>TRIM</code> (and optionally standardize casing with <code>PROPER</code> or <code>LOWER</code> for emails):</li></ol>
+<pre><code class="language-excel">=TRIM(CLEAN(SUBSTITUTE(A2, CHAR(160), &quot; &quot;)))</code></pre>
+<ol><li><strong>Convert cleaned cells to static values</strong>: Copy the helper column &amp;rarr; right-click &amp;rarr; <strong>Paste Values</strong> (<code>Ctrl + Shift + V</code> in Microsoft 365, or <code>Alt + E, S, V</code>).</li><li><strong>Verify exact character length</strong> with <code>=LEN(B2)</code> to confirm hidden padding is gone.</li></ol></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="copy-ready-extraction-recipes">Copy-Ready Extraction Recipes</h2>
+<h3 id="extract-first-name-last-name-modern-excel">Extract First Name &amp; Last Name (Modern Excel)</h3>
+<pre><code class="language-excel">=TEXTBEFORE(TRIM(A2), &quot; &quot;)
+=TEXTAFTER(TRIM(A2), &quot; &quot;, -1)</code></pre>
+<p><em>(Setting <code>instance_num</code> to <code>-1</code> grabs the final word cleanly even when someone has a middle name.)</em></p>
+<h3 id="extract-first-name-last-name-all-excel-versions">Extract First Name &amp; Last Name (All Excel Versions)</h3>
+<pre><code class="language-excel">=LEFT(TRIM(A2), FIND(&quot; &quot;, TRIM(A2)) - 1)
+=RIGHT(TRIM(A2), LEN(TRIM(A2)) - FIND(&quot; &quot;, TRIM(A2)))</code></pre>
+<h3 id="extract-email-domain-and-normalize-to-lowercase">Extract Email Domain and Normalize to Lowercase</h3>
+<pre><code class="language-excel">=LOWER(TEXTAFTER(TRIM(A2), &quot;@&quot;))</code></pre>
+<h3 id="split-comma-separated-tags-into-columns">Split Comma-Separated Tags into Columns</h3>
+<pre><code class="language-excel">=TRIM(TEXTSPLIT(A2, &quot;,&quot;))</code></pre>
+<h3 id="strip-currency-symbols-convert-text-to-numbers">Strip Currency Symbols &amp; Convert Text to Numbers</h3>
+<pre><code class="language-excel">=VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(A2, &quot;$&quot;, &quot;&quot;), CHAR(160), &quot;&quot;)))</code></pre>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-didnt-trim-remove-the-space-at-the-end-of-my-cell">Why didn&#x27;t TRIM remove the space at the end of my cell?</h3>
+<p><code>TRIM</code> only removes ASCII space character <code>32</code>. Text copied from websites, Slack, or PDFs frequently contains Unicode non-breaking spaces (<code>CHAR(160)</code>). Always wrap <code>SUBSTITUTE(A2, CHAR(160), &quot; &quot;)</code> inside <code>TRIM()</code>.</p>
+<h3 id="how-do-i-remove-line-breaks-inside-a-cell-without-jamming-two-words-together">How do I remove line breaks inside a cell without jamming two words together?</h3>
+<p><code>CLEAN</code> deletes line breaks completely, which turns <code>&quot;Line1\nLine2&quot;</code> into <code>&quot;Line1Line2&quot;</code>. Instead, replace line breaks with a space first: <code>=TRIM(SUBSTITUTE(A2, CHAR(10), &quot; &quot;))</code>.</p>
+<h3 id="what-is-the-difference-between-find-and-search">What is the difference between FIND and SEARCH?</h3>
+<p><code>FIND</code> is <strong>case-sensitive</strong> and does not allow wildcards. <code>SEARCH</code> is <strong>case-insensitive</strong> and supports <code>*</code> and <code>?</code> wildcards. Use <code>SEARCH</code> unless letter casing matters.</p>
+<h3 id="how-do-i-pad-short-ids-with-leading-zeros-eg-42-to-00042">How do I pad short IDs with leading zeros (e.g., <code>42</code> to <code>00042</code>)?</h3>
+<p>Use <code>TEXT(A2, &quot;00000&quot;)</code>. This turns any integer into a fixed 5-character text code while preserving leading zeros for CSV exports.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-sumifs-countifs-cheat-sheet/">SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</a></h3><p>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p><a class="article-card__cta" href="/articles/excel-sumifs-countifs-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

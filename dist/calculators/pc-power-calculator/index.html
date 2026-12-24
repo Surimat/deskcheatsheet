@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Power Consumption &amp; Electricity Cost Calculator | DeskCheatSheet</title>
+  <meta name="description" content="Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="PC Power Consumption &amp; Electricity Cost Calculator | DeskCheatSheet">
+  <meta property="og:description" content="Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PC Power Consumption & Electricity Cost Calculator", "url": "https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "description": "Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage."}</script>
+</head>
+<body class="page-type-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/calculators/">Calculators</a>
+  </nav>
+  <span class="badge badge--calculators">Interactive Calculator</span>
+  <h1>PC Power Consumption &amp; Electricity Cost Calculator</h1>
+  <p class="content-lead">Estimate daily, monthly, and annual electricity bills for your desktop PC, gaming rig, workstation, or home server — including PSU efficiency loss and monitor draw.</p>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <section class="calc-card" id="pc-power-calc" aria-label="PC Electricity Calculator">
+  <div class="preset-row" role="group" aria-label="Quick PC presets">
+    <button type="button" class="preset-btn" data-preset="laptop">Office Laptop (45W)</button>
+    <button type="button" class="preset-btn" data-preset="office">Office Desktop (150W)</button>
+    <button type="button" class="preset-btn is-active" data-preset="gaming">Gaming PC (380W)</button>
+    <button type="button" class="preset-btn" data-preset="workstation">RTX Workstation (620W)</button>
+    <button type="button" class="preset-btn" data-preset="server">24/7 Home Server (65W)</button>
+  </div>
+
+  <div class="calc-grid">
+    <div class="field">
+      <label for="pc-active-watts">Active / Load Power (Watts)</label>
+      <input type="number" id="pc-active-watts" value="380" min="0" max="3000" step="5">
+      <small>Average component load while gaming, rendering, or heavy work.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-active-hours">Active Hours per Day</label>
+      <input type="number" id="pc-active-hours" value="4" min="0" max="24" step="0.5">
+      <small>Hours spent under load each day (0–24).</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-idle-watts">Idle / Light Use Power (Watts)</label>
+      <input type="number" id="pc-idle-watts" value="75" min="0" max="1500" step="5">
+      <small>Browsing, email, or desktop idle power draw.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-idle-hours">Idle / Light Hours per Day</label>
+      <input type="number" id="pc-idle-hours" value="4" min="0" max="24" step="0.5">
+      <small>Additional hours powered on outside heavy load.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-monitor-watts">Monitor &amp; Peripherals (Watts)</label>
+      <input type="number" id="pc-monitor-watts" value="40" min="0" max="500" step="1">
+      <small>Typical 27&Prime; IPS monitor draws 25–45W; dual monitors 60–90W.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-psu-eff">PSU Efficiency Rating</label>
+      <select id="pc-psu-eff">
+        <option value="80">80 PLUS White (~80%)</option>
+        <option value="85">80 PLUS Bronze (~85%)</option>
+        <option value="90" selected>80 PLUS Gold (~90%)</option>
+        <option value="92">80 PLUS Platinum (~92%)</option>
+        <option value="94">80 PLUS Titanium (~94%)</option>
+        <option value="100">Wall Meter Reading (100% — already includes PSU loss)</option>
+      </select>
+      <small>Converts internal DC wattage into actual wall outlet draw.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-kwh-rate">Electricity Rate (per kWh)</label>
+      <input type="number" id="pc-kwh-rate" value="0.17" min="0" max="5" step="0.01">
+      <small>US avg ~$0.17/kWh, UK ~£0.25/kWh, EU ~€0.29/kWh.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-currency">Currency &amp; Billing Days</label>
+      <div class="field-row-pair">
+        <select id="pc-currency" aria-label="Currency symbol">
+          <option value="$" selected>USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+        <input type="number" id="pc-days-month" value="30" min="1" max="31" step="1" aria-label="Days per month">
+      </div>
+      <small>Choose display currency and days per billing month.</small>
+    </div>
+  </div>
+
+  <div class="results-grid" aria-live="polite">
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Monthly Cost</div>
+      <div class="result-tile__value" id="res-monthly-cost">$0.00</div>
+      <div class="result-tile__sub" id="res-monthly-kwh">0 kWh / mo</div>
+    </div>
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Yearly Cost</div>
+      <div class="result-tile__value" id="res-yearly-cost">$0.00</div>
+      <div class="result-tile__sub" id="res-yearly-kwh">0 kWh / yr</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Daily Energy</div>
+      <div class="result-tile__value" id="res-daily-kwh">0.00 kWh</div>
+      <div class="result-tile__sub" id="res-daily-cost">$0.00 / day</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Peak Wall Draw</div>
+      <div class="result-tile__value" id="res-wall-watts">0 W</div>
+      <div class="result-tile__sub" id="res-yearly-co2">0 kg CO₂ / yr</div>
+    </div>
+  </div>
+
+  <div class="breakdown-bar">
+    <div class="bar-track" aria-hidden="true">
+      <div class="bar-seg--active" id="bar-active" style="width:60%"></div>
+      <div class="bar-seg--idle" id="bar-idle" style="width:20%"></div>
+      <div class="bar-seg--monitor" id="bar-monitor" style="width:20%"></div>
+    </div>
+    <div class="bar-legend">
+      <span><span class="legend-dot" style="background:#0f766e"></span><span id="legend-active">Active PC</span></span>
+      <span><span class="legend-dot" style="background:#38bdf8"></span><span id="legend-idle">Idle PC</span></span>
+      <span><span class="legend-dot" style="background:#f59e0b"></span><span id="legend-monitor">Monitor</span></span>
+    </div>
+  </div>
+</section>
+
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose">
+  <h2>How PC Electricity Cost Is Calculated</h2>
+  <p>Electricity utilities bill you in <strong>kilowatt-hours (kWh)</strong>. Because a desktop power supply (PSU) loses a small percentage of energy as heat when converting AC wall power to DC power, your true wall draw equals component load divided by PSU efficiency.</p>
+  <pre><code>Wall Watts = Component Watts / PSU Efficiency
+Daily kWh  = ((Active Wall W × Active Hours) + (Idle Wall W × Idle Hours) + (Monitor W × Total Hours)) / 1000
+Monthly Cost = Daily kWh × Days per Month × Rate per kWh</code></pre>
+
+  <h2>Typical PC &amp; Component Power Draw Reference Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>System Type</th>
+          <th>Idle Draw</th>
+          <th>Typical Load</th>
+          <th>Est. Monthly Cost (8h/day @ $0.17/kWh)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ultrabook / Office Laptop</td>
+          <td>6–12 W</td>
+          <td>35–65 W</td>
+          <td>$0.95 – $1.80</td>
+        </tr>
+        <tr>
+          <td>Standard Office Desktop + 24&Prime; Monitor</td>
+          <td>40–55 W</td>
+          <td>110–180 W</td>
+          <td>$4.20 – $6.90</td>
+        </tr>
+        <tr>
+          <td>Mid-Range Gaming PC (RTX 4060/4070)</td>
+          <td>60–85 W</td>
+          <td>300–420 W</td>
+          <td>$9.80 – $14.50</td>
+        </tr>
+        <tr>
+          <td>High-End Gaming / 3D Rig (RTX 4090/5090)</td>
+          <td>90–130 W</td>
+          <td>550–750 W</td>
+          <td>$17.50 – $26.00</td>
+        </tr>
+        <tr>
+          <td>Mini-PC / Home NAS (24/7)</td>
+          <td>12–25 W</td>
+          <td>35–65 W</td>
+          <td>$3.10 – $7.90</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5 Quick Ways to Lower Your PC Power Bill</h2>
+  <ol>
+    <li><strong>Enable Balanced Power Plan &amp; Sleep</strong>: Set display turn-off to 10 minutes and system sleep to 20–30 minutes in Windows 11 Settings &rarr; System &rarr; Power.</li>
+    <li><strong>Cap Frame Rates in Games</strong>: Limiting FPS to your monitor refresh rate stops your GPU from running at 100% wattage unnecessarily.</li>
+    <li><strong>Undervolt Your GPU</strong>: A mild GPU undervolt frequently cuts 40–80W of power draw with zero noticeable FPS loss.</li>
+    <li><strong>Lower Monitor Brightness</strong>: Dropping an HDR/IPS monitor from 100% to 50% brightness can save 15–25W continuously.</li>
+    <li><strong>Measure True Wall Draw</strong>: Use a $15 smart plug watt meter, then choose <em>Wall Meter Reading (100%)</em> above for exact numbers.</li>
+  </ol>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does a 1000W PSU always draw 1000W from the wall?</h3>
+  <p>No. A PSU rating is its maximum safe output capacity, not constant consumption. A PC drawing 180W of component power on a 1000W Gold PSU pulls only ~200W from the wall.</p>
+
+  <h3>How much power does a PC use in Sleep mode?</h3>
+  <p>Modern Windows 11 desktops use roughly 2 to 5 watts in Sleep (S3/Modern Standby), costing less than $0.25 per month even if left sleeping overnight.</p>
+
+  <h3>Is leaving my PC on 24/7 expensive?</h3>
+  <p>If an idle desktop draws 75W (plus 25W monitor if not sleeping) for 16 extra idle hours per day at $0.17/kWh, that adds roughly $8–$10/month ($100+/year) in wasted electricity.</p>
+</article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/calc-pc-power.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<section class="calc-card" id="percentage-calc" aria-label="Percentage Calculator">
+  <div class="pct-modes">
+    <div class="pct-panel">
+      <h2>1. What is X% of Y?</h2>
+      <div class="pct-inline">
+        <span>What is</span>
+        <input type="number" id="p1-percent" value="15" step="any" aria-label="Percentage X">
+        <span>% of</span>
+        <input type="number" id="p1-base" value="240" step="any" aria-label="Base number Y">
+        <span>?</span>
+      </div>
+      <div class="pct-result-bar" aria-live="polite">
+        <span class="pct-answer" id="p1-result">36</span>
+        <span class="pct-formula" id="p1-formula">Excel: =240*(15/100)</span>
+      </div>
+    </div>
+
+    <div class="pct-panel">
+      <h2>2. X is what percent of Y?</h2>
+      <div class="pct-inline">
+        <input type="number" id="p2-part" value="45" step="any" aria-label="Part value X">
+        <span>is what % of</span>
+        <input type="number" id="p2-whole" value="200" step="any" aria-label="Whole value Y">
+        <span>?</span>
+      </div>
+      <div class="pct-result-bar" aria-live="polite">
+        <span class="pct-answer" id="p2-result">22.5%</span>
+        <span class="pct-formula" id="p2-formula">Excel: =(45/200)*100</span>
+      </div>
+    </div>
+
+    <div class="pct-panel">
+      <h2>3. Percentage Change (Increase / Decrease)</h2>
+      <div class="pct-inline">
+        <span>From</span>
+        <input type="number" id="p3-from" value="120" step="any" aria-label="Original value">
+        <span>to</span>
+        <input type="number" id="p3-to" value="156" step="any" aria-label="New value">
+      </div>
+      <div class="pct-result-bar" aria-live="polite">
+        <span class="pct-answer" id="p3-result">+30%</span>
+        <span class="pct-formula" id="p3-formula">Excel: =(156-120)/ABS(120)</span>
+      </div>
+    </div>
+
+    <div class="pct-panel">
+      <h2>4. Add / Subtract Percentage or Reverse Tax/Markup</h2>
+      <div class="pct-inline">
+        <input type="number" id="p4-value" value="120" step="any" aria-label="Base value">
+        <select id="p4-op" aria-label="Operation mode" style="width:185px;">
+          <option value="add" selected>Add (+) markup/tax</option>
+          <option value="sub">Subtract (−) discount</option>
+          <option value="rev">Reverse (+% already included)</option>
+        </select>
+        <input type="number" id="p4-percent" value="20" step="any" aria-label="Percent rate">
+        <span>%</span>
+      </div>
+      <div class="pct-result-bar" aria-live="polite">
+        <span class="pct-answer" id="p4-result">144</span>
+        <span class="pct-formula" id="p4-formula">Excel: =120*(1+20/100)</span>
+      </div>
+    </div>
+  </div>
+</section>

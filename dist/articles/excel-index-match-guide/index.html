@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas | DeskCheatSheet</title>
+  <meta name="description" content="Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas | DeskCheatSheet">
+  <meta property="og:description" content="Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "description": "Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my INDEX MATCH return the wrong row?", "acceptedAnswer": {"@type": "Answer", "text": "Nine times out of ten, the starting row of your INDEX range and MATCH range do not align (for example, INDEX(A1:A100, ...) paired with MATCH(E2, B2:B100, 0) shifts every answer up by one row). Always match starting and ending row numbers."}}, {"@type": "Question", "name": "When should I still choose INDEX MATCH over XLOOKUP?", "acceptedAnswer": {"@type": "Answer", "text": "Choose INDEX MATCH when workbooks must open cleanly in Excel 2016/2019, when doing a single-formula 2D row-and-column intersection lookup, or when referencing closed external workbooks (unlike XLOOKUP, basic INDEX MATCH evaluates against closed workbooks)."}}, {"@type": "Question", "name": "Why do I get #REF! with INDEX MATCH?", "acceptedAnswer": {"@type": "Answer", "text": "#REF! appears when MATCH returns a row or column index larger than the dimensions of the INDEX array. Double-check that you didn't reference an entire column A:A in MATCH while restricting INDEX to B2:B50."}}, {"@type": "Question", "name": "Can INDEX MATCH use wildcards like * and ?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With match_type set to 0, MATCH automatically supports  (any characters) and ? (single character): =INDEX($B$2:$B$200, MATCH(\"\"&F2&\"\", $A$2:$A$200, 0))."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</h1>
+  <p class="content-lead">Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#how-index-and-match-work-together">How INDEX and MATCH Work Together</a></li><li><a href="#copy-ready-index-match-pattern-table">Copy-Ready INDEX MATCH Pattern Table</a></li><li><a href="#step-by-step-build-a-two-way-matrix-lookup">Step-by-Step: Build a Two-Way Matrix Lookup</a></li><li><a href="#step-by-step-multi-criteria-index-match-without-helper-columns">Step-by-Step: Multi-Criteria INDEX MATCH Without Helper Columns</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p><code>INDEX</code> and <code>MATCH</code> remain the gold-standard lookup pair whenever you need universal compatibility across every Excel version (including Excel 2016, 2019, Google Sheets, and LibreOffice) or fast two-dimensional row-and-column matrix lookups.</p>
+<h2 id="how-index-and-match-work-together">How INDEX and MATCH Work Together</h2>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Syntax</th><th>Job in the Formula</th></tr></thead><tbody><tr><td><code>MATCH</code></td><td><code>MATCH(lookup_value, lookup_array, 0)</code></td><td>Finds the <strong>position number</strong> (row or column index) of your target value. Always pass <code>0</code> for exact match.</td></tr><tr><td><code>INDEX</code></td><td><code>INDEX(return_array, row_num, [col_num])</code></td><td>Fetches the <strong>actual cell value</strong> sitting at that row (and optional column) inside the return range.</td></tr></tbody></table></div>
+<p>Think of <code>MATCH</code> as finding the apartment number on a building directory, and <code>INDEX</code> as walking straight to that door to fetch the package.</p>
+<h2 id="copy-ready-index-match-pattern-table">Copy-Ready INDEX MATCH Pattern Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Use Case</th><th>Copy-Paste Formula</th></tr></thead><tbody><tr><td>Exact vertical lookup (left or right)</td><td><code>=INDEX($A$2:$A$500, MATCH(E2, $C$2:$C$500, 0))</code></td></tr><tr><td>Exact lookup with clean fallback</td><td><code>=IFERROR(INDEX($D$2:$D$500, MATCH(E2, $A$2:$A$500, 0)), &quot;Missing&quot;)</code></td></tr><tr><td>Two-way lookup (Row + Column header)</td><td><code>=INDEX($B$2:$M$50, MATCH(P2, $A$2:$A$50, 0), MATCH(Q2, $B$1:$M$1, 0))</code></td></tr><tr><td>Multi-criteria exact lookup</td><td><code>=INDEX($D$2:$D$500, MATCH(1, ($A$2:$A$500=F2)*($B$2:$B$500=G2), 0))</code></td></tr><tr><td>Case-sensitive lookup</td><td><code>=INDEX($B$2:$B$500, MATCH(TRUE, EXACT(F2, $A$2:$A$500), 0))</code></td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-build-a-two-way-matrix-lookup">Step-by-Step: Build a Two-Way Matrix Lookup</h2>
+<p>Suppose <code>A2:A20</code> lists Product Names, <code>B1:M1</code> lists Months (<code>Jan</code> through <code>Dec</code>), and <code>B2:M20</code> holds monthly revenue. You want to pull the exact revenue for the Product in <code>P2</code> and Month in <code>Q2</code>.</p>
+<ol><li><strong>Select the data grid only (no headers)</strong> as the first argument of <code>INDEX</code>: <code>$B$2:$M$20</code>.</li><li><strong>Find the matching row number</strong> using the first <code>MATCH</code>: <code>MATCH(P2, $A$2:$A$20, 0)</code>.</li><li><strong>Find the matching column number</strong> using the second <code>MATCH</code>: <code>MATCH(Q2, $B$1:$M$1, 0)</code>.</li><li><strong>Combine them and wrap in <code>IFERROR</code></strong> so missing headers display a readable label:</li></ol>
+<pre><code class="language-excel">=IFERROR(
+  INDEX($B$2:$M$20, MATCH(P2, $A$2:$A$20, 0), MATCH(Q2, $B$1:$M$1, 0)),
+  &quot;Not Found&quot;
+)</code></pre>
+<ol><li><strong>Verify alignment</strong>: Confirm that <code>$A$2:$A$20</code> has the exact same number of rows as <code>$B$2:$M$20</code>, and <code>$B$1:$M$1</code> has the exact same number of columns.</li></ol>
+<h2 id="step-by-step-multi-criteria-index-match-without-helper-columns">Step-by-Step: Multi-Criteria INDEX MATCH Without Helper Columns</h2>
+<p>When a single ID is not unique — for example, finding a salary by both <strong>Department</strong> (<code>F2</code>) and <strong>Job Title</strong> (<code>G2</code>) — multiply Boolean tests inside <code>MATCH(1, ..., 0)</code>:</p>
+<ol><li>Build each condition inside parentheses: <code>($A$2:$A$500=F2)</code> and <code>($B$2:$B$500=G2)</code>.</li><li>Multiply them together: <code>TRUE * TRUE</code> becomes <code>1</code>; any mismatch becomes <code>0</code>.</li><li>Ask <code>MATCH</code> to find the first <code>1</code> with exact match <code>0</code>:</li></ol>
+<pre><code class="language-excel">=IFERROR(
+  INDEX($D$2:$D$500, MATCH(1, ($A$2:$A$500=F2)*($B$2:$B$500=G2), 0)),
+  &quot;No Match&quot;
+)</code></pre>
+<blockquote><p><strong>Legacy Excel Note:</strong> In Microsoft 365 and Excel 2021+, press <strong>Enter</strong> normally. In Excel 2019 or earlier, confirm multi-criteria <code>INDEX MATCH</code> with <strong>Ctrl + Shift + Enter</strong> so Excel wraps it as an array formula <code>{...}</code>.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-my-index-match-return-the-wrong-row">Why does my INDEX MATCH return the wrong row?</h3>
+<p>Nine times out of ten, the starting row of your <code>INDEX</code> range and <code>MATCH</code> range do not align (for example, <code>INDEX(A1:A100, ...)</code> paired with <code>MATCH(E2, B2:B100, 0)</code> shifts every answer up by one row). Always match starting and ending row numbers.</p>
+<h3 id="when-should-i-still-choose-index-match-over-xlookup">When should I still choose INDEX MATCH over XLOOKUP?</h3>
+<p>Choose <code>INDEX MATCH</code> when workbooks must open cleanly in Excel 2016/2019, when doing a single-formula 2D row-and-column intersection lookup, or when referencing closed external workbooks (unlike <code>XLOOKUP</code>, basic <code>INDEX MATCH</code> evaluates against closed workbooks).</p>
+<h3 id="why-do-i-get-ref-with-index-match">Why do I get #REF! with INDEX MATCH?</h3>
+<p><code>#REF!</code> appears when <code>MATCH</code> returns a row or column index larger than the dimensions of the <code>INDEX</code> array. Double-check that you didn&#x27;t reference an entire column <code>A:A</code> in <code>MATCH</code> while restricting <code>INDEX</code> to <code>B2:B50</code>.</p>
+<h3 id="can-index-match-use-wildcards-like-and">Can INDEX MATCH use wildcards like * and ?</h3>
+<p>Yes. With <code>match_type</code> set to <code>0</code>, <code>MATCH</code> automatically supports <code>*</code> (any characters) and <code>?</code> (single character): <code>=INDEX($B$2:$B$200, MATCH(&quot;*&quot;&amp;F2&amp;&quot;*&quot;, $A$2:$A$200, 0))</code>.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-sumifs-countifs-cheat-sheet/">SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</a></h3><p>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p><a class="article-card__cta" href="/articles/excel-sumifs-countifs-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

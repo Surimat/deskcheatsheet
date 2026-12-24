@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix No Sound or Audio Not Working in Windows 11 | DeskCheatSheet</title>
+  <meta name="description" content="Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Fix No Sound or Audio Not Working in Windows 11 | DeskCheatSheet">
+  <meta property="og:description" content="Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix No Sound or Audio Not Working in Windows 11", "description": "Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my sound disappear after updating NVIDIA or AMD graphics drivers?", "acceptedAnswer": {"@type": "Answer", "text": "GPU installers include an HDMI/DisplayPort audio driver and often switch Windows' default playback device to your monitor — even if your monitor has no built-in speakers. Press Win + A and switch the output back to your speakers or headphones."}}, {"@type": "Question", "name": "Why do my Bluetooth headphones sound terrible when I join a Discord or Teams call?", "acceptedAnswer": {"@type": "Answer", "text": "Bluetooth cannot simultaneously run high-bitrate stereo output and a microphone input over classic HFP profiles, so Windows switches the headset into low-bandwidth mono \"Hands-Free\" mode. Set your Input device to a separate desk/laptop mic so your headphones stay in crisp Stereo mode."}}, {"@type": "Question", "name": "What if the Windows Audio service refuses to start with Error 0x80070005 (Access Denied)?", "acceptedAnswer": {"@type": "Answer", "text": "Open Services (services.msc), double-click Windows Audio, open the Log On tab, ensure Local Service is selected (or re-enter blank password), click Apply, and run sfc /scannow in an Administrator terminal."}}, {"@type": "Question", "name": "How can I quickly test whether the problem is Windows or my headphones?", "acceptedAnswer": {"@type": "Answer", "text": "Plug the headphones into a smartphone or test a different pair of USB/3.5mm headphones on your PC. If the green volume bar bounces in mmsys.cpl while you hear nothing, the issue is the physical jack, cable mute switch, or speaker volume knob."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  <h1>Fix No Sound or Audio Not Working in Windows 11</h1>
+  <p class="content-lead">Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>5 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-audio-symptom-to-fix-table">Quick Audio Symptom-to-Fix Table</a></li><li><a href="#step-by-step-windows-11-audio-fix">Step-by-Step Windows 11 Audio Fix</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Silent speakers, missing headphones, or audio disappearing after a Windows 11 update or monitor switch almost always comes down to a swapped default output (like an HDMI monitor stealing sound), a stalled Windows Audio service, or broken audio enhancement filters.</p>
+<h2 id="quick-audio-symptom-to-fix-table">Quick Audio Symptom-to-Fix Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Common Culprit</th><th>Instant Fix</th></tr></thead><tbody><tr><td>Zero sound everywhere after plugging in monitor</td><td>GPU HDMI/DisplayPort audio hijacked default output</td><td>Press <strong>Win + A</strong> &amp;rarr; click sound output arrow &amp;rarr; pick Speakers/Headphones.</td></tr><tr><td>Sound works in Chrome, silent in one app/game</td><td>Per-app Volume Mixer muted or routed to wrong device</td><td>Open <strong>Settings &amp;rarr; System &amp;rarr; Sound &amp;rarr; Volume mixer</strong> &amp;rarr; click <strong>Reset</strong>.</td></tr><tr><td>Red X on speaker icon (&quot;No audio output device&quot;)</td><td>Stopped <code>Audiosrv</code> or broken Realtek/Intel SST driver</td><td>Restart audio services &amp; reinstall audio controller in Device Manager.</td></tr><tr><td>Crackling, robotic, or dead sound after update</td><td>Corrupted Audio Enhancements or Exclusive Mode lock</td><td>Disable <strong>Audio enhancements</strong> and set format to <code>24-bit, 48000 Hz</code>.</td></tr><tr><td>Bluetooth headphones connected but silent</td><td>Connected to &quot;Hands-Free AG Audio&quot; instead of Stereo</td><td>Switch output to <strong>Headphones (Stereo)</strong> and check input microphone assignment.</td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-windows-11-audio-fix">Step-by-Step Windows 11 Audio Fix</h2>
+<h3 id="step-1-verify-output-device-reset-volume-mixer">Step 1: Verify Output Device &amp; Reset Volume Mixer</h3>
+<ol><li>Press <strong>Win + A</strong> to open Quick Settings, click the <strong>output selector icon</strong> next to the volume slider, and choose your actual speakers or headset.</li><li>Open <strong>Settings &amp;rarr; System &amp;rarr; Sound &amp;rarr; Volume mixer</strong>.</li><li>Confirm <strong>System sounds</strong> and your app aren&#x27;t muted, or click <strong>Reset sound devices and volumes for all apps to the recommended defaults</strong>.</li></ol>
+<h3 id="step-2-restart-windows-audio-services-via-powershell">Step 2: Restart Windows Audio Services via PowerShell</h3>
+<p>When the Windows audio engine crashes silently, restarting both core services brings sound back immediately without rebooting:</p>
+<ol><li>Right-click Start &amp;rarr; <strong>Terminal (Admin)</strong>.</li><li>Run:</li></ol>
+<pre><code class="language-powershell">Restart-Service -Name &quot;AudioEndpointBuilder&quot; -Force
+Restart-Service -Name &quot;Audiosrv&quot; -Force</code></pre>
+<ol><li>Play a test sound under <strong>Settings &amp;rarr; System &amp;rarr; Sound &amp;rarr; [Your Device] &amp;rarr; Test</strong>.</li></ol>
+<h3 id="step-3-disable-audio-enhancements-fix-sample-rate">Step 3: Disable Audio Enhancements &amp; Fix Sample Rate</h3>
+<p>Broken vendor DSP effects (Dolby, DTS, Nahimic, Realtek enhancements) frequently mute Windows 11 output after cumulative updates.</p>
+<ol><li>Go to <strong>Settings &amp;rarr; System &amp;rarr; Sound</strong> and click your active output device.</li><li>Set <strong>Audio enhancements</strong> to <strong>Off</strong>.</li><li>Set <strong>Spatial audio</strong> to <strong>Off</strong>.</li><li>Under <strong>Format</strong>, choose <strong>24 bit, 48000 Hz (Studio Quality)</strong> and click <strong>Test</strong>.</li></ol>
+<h3 id="step-4-turn-off-exclusive-mode-lock">Step 4: Turn Off Exclusive Mode Lock</h3>
+<p>If sound dies whenever you open Zoom, Discord, or a DAW:</p>
+<ol><li>Press <strong>Win + R</strong>, type <code>mmsys.cpl</code>, and press <strong>Enter</strong> to open the classic Sound panel.</li><li>Double-click your playback device &amp;rarr; open the <strong>Advanced</strong> tab.</li><li>Uncheck <strong>Allow applications to take exclusive control of this device</strong>.</li><li>Click <strong>Apply &amp;rarr; OK</strong>.</li></ol>
+<h3 id="step-5-reinstall-the-audio-driver-cleanly">Step 5: Reinstall the Audio Driver Cleanly</h3>
+<ol><li>Press <strong>Win + X</strong> &amp;rarr; <strong>Device Manager</strong>.</li><li>Expand <strong>Sound, video and game controllers</strong>.</li><li>Right-click your audio device (e.g., <strong>Realtek(R) Audio</strong> or <strong>USB Audio Device</strong>) &amp;rarr; <strong>Uninstall device</strong> (leave &quot;Attempt to remove the driver&quot; <em>unchecked</em> first so Windows reloads its verified inbox driver cleanly).</li><li><strong>Restart your PC</strong> — Windows 11 automatically reinstalls the audio stack on boot.</li></ol>
+<blockquote><p><strong>Laptop Tip (Intel 11th–14th Gen):</strong> If your built-in speakers completely vanished with a yellow triangle next to <strong>Intel Smart Sound Technology (Intel SST)</strong> under System Devices, install the latest chipset + audio driver pack directly from your laptop manufacturer&#x27;s support page.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-did-my-sound-disappear-after-updating-nvidia-or-amd-graphics-drivers">Why did my sound disappear after updating NVIDIA or AMD graphics drivers?</h3>
+<p>GPU installers include an HDMI/DisplayPort audio driver and often switch Windows&#x27; default playback device to your monitor — even if your monitor has no built-in speakers. Press <strong>Win + A</strong> and switch the output back to your speakers or headphones.</p>
+<h3 id="why-do-my-bluetooth-headphones-sound-terrible-when-i-join-a-discord-or-teams-call">Why do my Bluetooth headphones sound terrible when I join a Discord or Teams call?</h3>
+<p>Bluetooth cannot simultaneously run high-bitrate stereo output and a microphone input over classic HFP profiles, so Windows switches the headset into low-bandwidth mono &quot;Hands-Free&quot; mode. Set your <strong>Input</strong> device to a separate desk/laptop mic so your headphones stay in crisp Stereo mode.</p>
+<h3 id="what-if-the-windows-audio-service-refuses-to-start-with-error-0x80070005-access-denied">What if the Windows Audio service refuses to start with Error 0x80070005 (Access Denied)?</h3>
+<p>Open <strong>Services</strong> (<code>services.msc</code>), double-click <strong>Windows Audio</strong>, open the <strong>Log On</strong> tab, ensure <strong>Local Service</strong> is selected (or re-enter blank password), click <strong>Apply</strong>, and run <code>sfc /scannow</code> in an Administrator terminal.</p>
+<h3 id="how-can-i-quickly-test-whether-the-problem-is-windows-or-my-headphones">How can I quickly test whether the problem is Windows or my headphones?</h3>
+<p>Plug the headphones into a smartphone or test a different pair of USB/3.5mm headphones on your PC. If the green volume bar bounces in <code>mmsys.cpl</code> while you hear nothing, the issue is the physical jack, cable mute switch, or speaker volume knob.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Windows 11 Fixes</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-high-ram-cpu-usage-fix/">Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</a></h3><p>Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p><a class="article-card__cta" href="/articles/windows-11-high-ram-cpu-usage-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-wifi-connected-no-internet-fix/">Fix Wi-Fi Connected But No Internet in Windows 11</a></h3><p>Fix Windows 11 &#x27;Connected, no internet&#x27; Wi-Fi errors fast using ipconfig, Winsock reset, custom DNS (1.1.1.1 / 8.8.8.8), and wireless adapter power fixes.</p><a class="article-card__cta" href="/articles/windows-11-wifi-connected-no-internet-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

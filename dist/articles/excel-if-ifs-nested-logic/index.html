@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas | DeskCheatSheet</title>
+  <meta name="description" content="Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas | DeskCheatSheet">
+  <meta property="og:description" content="Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "description": "Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my IFS formula return #N/A?", "acceptedAnswer": {"@type": "Answer", "text": "IFS throws #N/A whenever none of the logical conditions evaluate to TRUE. Always append a final catch-all pair TRUE, \"Other\" (or TRUE, 0) at the very end of every IFS formula."}}, {"@type": "Question", "name": "Why does Excel treat a blank cell as greater than a number or equal to zero?", "acceptedAnswer": {"@type": "Answer", "text": "In Excel, a blank cell evaluates to 0 in numeric comparisons, while text strings (including \"\") are always considered greater than any number. Check IF(A2=\"\", \"\", ...) first before running A2>100."}}, {"@type": "Question", "name": "Can I combine AND and OR inside the same IF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Nest OR inside AND (or vice versa): =IF(AND(A2=\"Active\", OR(B2=\"US\", B2=\"CA\")), \"Eligible\", \"Ineligible\")."}}, {"@type": "Question", "name": "When should I stop using IFS and switch to a lookup table?", "acceptedAnswer": {"@type": "Answer", "text": "Once you have more than 4–5 numeric brackets (such as tax bands or shipping weights), put the thresholds in a small two-column table and use XLOOKUP(..., -1) or INDEX/MATCH so rate updates require editing cells instead of rewriting formulas."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</h1>
+  <p class="content-lead">Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>5 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#choosing-the-right-conditional-function">Choosing the Right Conditional Function</a></li><li><a href="#step-by-step-5-clean-conditional-formula-patterns">Step-by-Step: 5 Clean Conditional Formula Patterns</a></li><li><a href="#handling-blank-cells-safely">Handling Blank Cells Safely</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Nested <code>IF</code> statements turn unreadable fast once you pass three branches. Modern Excel gives you <code>IFS</code>, <code>SWITCH</code>, <code>AND</code>, and <code>OR</code> so your business rules stay clean, auditable, and easy for coworkers to edit.</p>
+<h2 id="choosing-the-right-conditional-function">Choosing the Right Conditional Function</h2>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Best Used For</th><th>Compatibility</th></tr></thead><tbody><tr><td><code>IF</code></td><td>Simple binary Pass/Fail or Yes/No checks</td><td>All Excel versions</td></tr><tr><td><code>IF</code> + <code>AND</code> / <code>OR</code></td><td>Multi-condition checks that produce 2 outcomes</td><td>All Excel versions</td></tr><tr><td><code>IFS</code></td><td>Tiered thresholds (grades, discounts, SLA buckets)</td><td>Excel 2019+, Microsoft 365</td></tr><tr><td><code>SWITCH</code></td><td>Exact 1-to-1 code mapping (e.g., <code>&quot;US&quot;</code> &amp;rarr; <code>&quot;North America&quot;</code>)</td><td>Excel 2019+, Microsoft 365</td></tr><tr><td><code>XLOOKUP(..., -1)</code></td><td>5+ numeric tiers stored in a maintainable lookup table</td><td>Excel 2021+, Microsoft 365</td></tr></tbody></table></div>
+<h2 id="step-by-step-5-clean-conditional-formula-patterns">Step-by-Step: 5 Clean Conditional Formula Patterns</h2>
+<ol><li><strong>Standard IF Check (Status Flag)</strong>: Mark any order over <code>$500</code> as <code>&quot;Priority&quot;</code>, otherwise <code>&quot;Standard&quot;</code>.</li></ol>
+<pre><code class="language-excel">=IF(B2&gt;500, &quot;Priority&quot;, &quot;Standard&quot;)</code></pre>
+<ol><li><strong>IF with AND (All Conditions Must Pass)</strong>: Award a bonus only when Sales (<code>B2</code>) are at least <code>10000</code> <strong>and</strong> CSAT (<code>C2</code>) is at least <code>4.5</code>.</li></ol>
+<pre><code class="language-excel">=IF(AND(B2&gt;=10000, C2&gt;=4.5), &quot;Bonus&quot;, &quot;No Bonus&quot;)</code></pre>
+<ol><li><strong>IF with OR (Any Condition Passes)</strong>: Flag an invoice for review if it is overdue <strong>or</strong> exceeds <code>$25,000</code>.</li></ol>
+<pre><code class="language-excel">=IF(OR(C2=&quot;Overdue&quot;, B2&gt;25000), &quot;Review&quot;, &quot;OK&quot;)</code></pre>
+<ol><li><strong>Replace Nested IFs with IFS (Always Put Highest Threshold First)</strong>: Order checks from strictest to broadest, and finish with <code>TRUE</code> as the default fallback so <code>IFS</code> never throws <code>#N/A</code>.</li></ol>
+<pre><code class="language-excel">=IFS(
+  B2&gt;=90, &quot;A&quot;,
+  B2&gt;=80, &quot;B&quot;,
+  B2&gt;=70, &quot;C&quot;,
+  B2&gt;=60, &quot;D&quot;,
+  TRUE,   &quot;F&quot;
+)</code></pre>
+<ol><li><strong>Map Exact Codes with SWITCH</strong>: Evaluate <code>A2</code> once instead of repeating <code>A2=&quot;...&quot;</code> five times.</li></ol>
+<pre><code class="language-excel">=SWITCH(A2, &quot;P1&quot;, &quot;Critical&quot;, &quot;P2&quot;, &quot;High&quot;, &quot;P3&quot;, &quot;Normal&quot;, &quot;Low&quot;)</code></pre></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="handling-blank-cells-safely">Handling Blank Cells Safely</h2>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Formula</th><th>Behavior</th></tr></thead><tbody><tr><td>True empty cell only</td><td><code>=IF(ISBLANK(A2), &quot;&quot;, B2*0.1)</code></td><td>Returns empty string if <code>A2</code> has nothing at all.</td></tr><tr><td>Empty OR formula returning <code>&quot;&quot;</code></td><td><code>=IF(A2=&quot;&quot;, &quot;&quot;, B2*0.1)</code></td><td>Catches both truly blank cells and empty formula strings (recommended).</td></tr><tr><td>Non-empty check</td><td><code>=IF(A2&lt;&gt;&quot;&quot;, &quot;Filled&quot;, &quot;Missing&quot;)</code></td><td>Ideal for progress trackers and required form fields.</td></tr></tbody></table></div>
+<blockquote><p><strong>Pro Tip:</strong> Never wrap numbers in quotes (<code>&quot;100&quot;</code>) inside an <code>IF</code> result if downstream formulas need to <code>SUM</code> or <code>AVERAGE</code> that column. Write <code>100</code>, not <code>&quot;100&quot;</code>.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-my-ifs-formula-return-na">Why does my IFS formula return #N/A?</h3>
+<p><code>IFS</code> throws <code>#N/A</code> whenever none of the logical conditions evaluate to <code>TRUE</code>. Always append a final catch-all pair <code>TRUE, &quot;Other&quot;</code> (or <code>TRUE, 0</code>) at the very end of every <code>IFS</code> formula.</p>
+<h3 id="why-does-excel-treat-a-blank-cell-as-greater-than-a-number-or-equal-to-zero">Why does Excel treat a blank cell as greater than a number or equal to zero?</h3>
+<p>In Excel, a blank cell evaluates to <code>0</code> in numeric comparisons, while text strings (including <code>&quot;&quot;</code>) are always considered <strong>greater than any number</strong>. Check <code>IF(A2=&quot;&quot;, &quot;&quot;, ...)</code> first before running <code>A2&gt;100</code>.</p>
+<h3 id="can-i-combine-and-and-or-inside-the-same-if">Can I combine AND and OR inside the same IF?</h3>
+<p>Yes. Nest <code>OR</code> inside <code>AND</code> (or vice versa): <code>=IF(AND(A2=&quot;Active&quot;, OR(B2=&quot;US&quot;, B2=&quot;CA&quot;)), &quot;Eligible&quot;, &quot;Ineligible&quot;)</code>.</p>
+<h3 id="when-should-i-stop-using-ifs-and-switch-to-a-lookup-table">When should I stop using IFS and switch to a lookup table?</h3>
+<p>Once you have more than 4–5 numeric brackets (such as tax bands or shipping weights), put the thresholds in a small two-column table and use <code>XLOOKUP(..., -1)</code> or <code>INDEX/MATCH</code> so rate updates require editing cells instead of rewriting formulas.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Excel Formulas</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-sumifs-countifs-cheat-sheet/">SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</a></h3><p>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p><a class="article-card__cta" href="/articles/excel-sumifs-countifs-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

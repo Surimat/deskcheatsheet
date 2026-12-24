@@ -1,0 +1,72 @@
+<article class="prose-shell prose">
+  <h2>How PC Electricity Cost Is Calculated</h2>
+  <p>Electricity utilities bill you in <strong>kilowatt-hours (kWh)</strong>. Because a desktop power supply (PSU) loses a small percentage of energy as heat when converting AC wall power to DC power, your true wall draw equals component load divided by PSU efficiency.</p>
+  <pre><code>Wall Watts = Component Watts / PSU Efficiency
+Daily kWh  = ((Active Wall W × Active Hours) + (Idle Wall W × Idle Hours) + (Monitor W × Total Hours)) / 1000
+Monthly Cost = Daily kWh × Days per Month × Rate per kWh</code></pre>
+
+  <h2>Typical PC &amp; Component Power Draw Reference Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>System Type</th>
+          <th>Idle Draw</th>
+          <th>Typical Load</th>
+          <th>Est. Monthly Cost (8h/day @ $0.17/kWh)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ultrabook / Office Laptop</td>
+          <td>6–12 W</td>
+          <td>35–65 W</td>
+          <td>$0.95 – $1.80</td>
+        </tr>
+        <tr>
+          <td>Standard Office Desktop + 24&Prime; Monitor</td>
+          <td>40–55 W</td>
+          <td>110–180 W</td>
+          <td>$4.20 – $6.90</td>
+        </tr>
+        <tr>
+          <td>Mid-Range Gaming PC (RTX 4060/4070)</td>
+          <td>60–85 W</td>
+          <td>300–420 W</td>
+          <td>$9.80 – $14.50</td>
+        </tr>
+        <tr>
+          <td>High-End Gaming / 3D Rig (RTX 4090/5090)</td>
+          <td>90–130 W</td>
+          <td>550–750 W</td>
+          <td>$17.50 – $26.00</td>
+        </tr>
+        <tr>
+          <td>Mini-PC / Home NAS (24/7)</td>
+          <td>12–25 W</td>
+          <td>35–65 W</td>
+          <td>$3.10 – $7.90</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5 Quick Ways to Lower Your PC Power Bill</h2>
+  <ol>
+    <li><strong>Enable Balanced Power Plan &amp; Sleep</strong>: Set display turn-off to 10 minutes and system sleep to 20–30 minutes in Windows 11 Settings &rarr; System &rarr; Power.</li>
+    <li><strong>Cap Frame Rates in Games</strong>: Limiting FPS to your monitor refresh rate stops your GPU from running at 100% wattage unnecessarily.</li>
+    <li><strong>Undervolt Your GPU</strong>: A mild GPU undervolt frequently cuts 40–80W of power draw with zero noticeable FPS loss.</li>
+    <li><strong>Lower Monitor Brightness</strong>: Dropping an HDR/IPS monitor from 100% to 50% brightness can save 15–25W continuously.</li>
+    <li><strong>Measure True Wall Draw</strong>: Use a $15 smart plug watt meter, then choose <em>Wall Meter Reading (100%)</em> above for exact numbers.</li>
+  </ol>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does a 1000W PSU always draw 1000W from the wall?</h3>
+  <p>No. A PSU rating is its maximum safe output capacity, not constant consumption. A PC drawing 180W of component power on a 1000W Gold PSU pulls only ~200W from the wall.</p>
+
+  <h3>How much power does a PC use in Sleep mode?</h3>
+  <p>Modern Windows 11 desktops use roughly 2 to 5 watts in Sleep (S3/Modern Standby), costing less than $0.25 per month even if left sleeping overnight.</p>
+
+  <h3>Is leaving my PC on 24/7 expensive?</h3>
+  <p>If an idle desktop draws 75W (plus 25W monitor if not sleeping) for 16 extra idle hours per day at $0.17/kWh, that adds roughly $8–$10/month ($100+/year) in wasted electricity.</p>
+</article>

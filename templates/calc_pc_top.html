@@ -1,0 +1,109 @@
+<section class="calc-card" id="pc-power-calc" aria-label="PC Electricity Calculator">
+  <div class="preset-row" role="group" aria-label="Quick PC presets">
+    <button type="button" class="preset-btn" data-preset="laptop">Office Laptop (45W)</button>
+    <button type="button" class="preset-btn" data-preset="office">Office Desktop (150W)</button>
+    <button type="button" class="preset-btn is-active" data-preset="gaming">Gaming PC (380W)</button>
+    <button type="button" class="preset-btn" data-preset="workstation">RTX Workstation (620W)</button>
+    <button type="button" class="preset-btn" data-preset="server">24/7 Home Server (65W)</button>
+  </div>
+
+  <div class="calc-grid">
+    <div class="field">
+      <label for="pc-active-watts">Active / Load Power (Watts)</label>
+      <input type="number" id="pc-active-watts" value="380" min="0" max="3000" step="5">
+      <small>Average component load while gaming, rendering, or heavy work.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-active-hours">Active Hours per Day</label>
+      <input type="number" id="pc-active-hours" value="4" min="0" max="24" step="0.5">
+      <small>Hours spent under load each day (0–24).</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-idle-watts">Idle / Light Use Power (Watts)</label>
+      <input type="number" id="pc-idle-watts" value="75" min="0" max="1500" step="5">
+      <small>Browsing, email, or desktop idle power draw.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-idle-hours">Idle / Light Hours per Day</label>
+      <input type="number" id="pc-idle-hours" value="4" min="0" max="24" step="0.5">
+      <small>Additional hours powered on outside heavy load.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-monitor-watts">Monitor &amp; Peripherals (Watts)</label>
+      <input type="number" id="pc-monitor-watts" value="40" min="0" max="500" step="1">
+      <small>Typical 27&Prime; IPS monitor draws 25–45W; dual monitors 60–90W.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-psu-eff">PSU Efficiency Rating</label>
+      <select id="pc-psu-eff">
+        <option value="80">80 PLUS White (~80%)</option>
+        <option value="85">80 PLUS Bronze (~85%)</option>
+        <option value="90" selected>80 PLUS Gold (~90%)</option>
+        <option value="92">80 PLUS Platinum (~92%)</option>
+        <option value="94">80 PLUS Titanium (~94%)</option>
+        <option value="100">Wall Meter Reading (100% — already includes PSU loss)</option>
+      </select>
+      <small>Converts internal DC wattage into actual wall outlet draw.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-kwh-rate">Electricity Rate (per kWh)</label>
+      <input type="number" id="pc-kwh-rate" value="0.17" min="0" max="5" step="0.01">
+      <small>US avg ~$0.17/kWh, UK ~£0.25/kWh, EU ~€0.29/kWh.</small>
+    </div>
+
+    <div class="field">
+      <label for="pc-currency">Currency &amp; Billing Days</label>
+      <div class="field-row-pair">
+        <select id="pc-currency" aria-label="Currency symbol">
+          <option value="$" selected>USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+        </select>
+        <input type="number" id="pc-days-month" value="30" min="1" max="31" step="1" aria-label="Days per month">
+      </div>
+      <small>Choose display currency and days per billing month.</small>
+    </div>
+  </div>
+
+  <div class="results-grid" aria-live="polite">
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Monthly Cost</div>
+      <div class="result-tile__value" id="res-monthly-cost">$0.00</div>
+      <div class="result-tile__sub" id="res-monthly-kwh">0 kWh / mo</div>
+    </div>
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Yearly Cost</div>
+      <div class="result-tile__value" id="res-yearly-cost">$0.00</div>
+      <div class="result-tile__sub" id="res-yearly-kwh">0 kWh / yr</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Daily Energy</div>
+      <div class="result-tile__value" id="res-daily-kwh">0.00 kWh</div>
+      <div class="result-tile__sub" id="res-daily-cost">$0.00 / day</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Peak Wall Draw</div>
+      <div class="result-tile__value" id="res-wall-watts">0 W</div>
+      <div class="result-tile__sub" id="res-yearly-co2">0 kg CO₂ / yr</div>
+    </div>
+  </div>
+
+  <div class="breakdown-bar">
+    <div class="bar-track" aria-hidden="true">
+      <div class="bar-seg--active" id="bar-active" style="width:60%"></div>
+      <div class="bar-seg--idle" id="bar-idle" style="width:20%"></div>
+      <div class="bar-seg--monitor" id="bar-monitor" style="width:20%"></div>
+    </div>
+    <div class="bar-legend">
+      <span><span class="legend-dot" style="background:#0f766e"></span><span id="legend-active">Active PC</span></span>
+      <span><span class="legend-dot" style="background:#38bdf8"></span><span id="legend-idle">Idle PC</span></span>
+      <span><span class="legend-dot" style="background:#f59e0b"></span><span id="legend-monitor">Monitor</span></span>
+    </div>
+  </div>
+</section>

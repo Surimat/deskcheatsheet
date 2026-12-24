@@ -1,0 +1,16 @@
+<section aria-labelledby="directory-heading">
+  <div class="section-heading">
+    <h2 id="directory-heading">All Cheat Sheets &amp; Tools</h2>
+    <div class="filter-bar" role="group" aria-label="Filter by category">
+      <button type="button" class="filter-btn is-active" data-category-filter="all">All</button>
+      <button type="button" class="filter-btn" data-category-filter="excel">Excel</button>
+      <button type="button" class="filter-btn" data-category-filter="windows-11">Windows 11</button>
+      <button type="button" class="filter-btn" data-category-filter="ai-prompts">AI Prompts</button>
+      <button type="button" class="filter-btn" data-category-filter="calculators">Calculators</button>
+    </div>
+  </div>
+  <div class="card-grid" id="directory-grid">
+    {{ALL_CARDS}}
+  </div>
+  <p id="directory-empty" class="search-empty" style="display:none;">No matching cheat sheets found. Try another keyword or switch category.</p>
+</section>

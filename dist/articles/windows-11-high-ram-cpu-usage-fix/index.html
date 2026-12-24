@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11 | DeskCheatSheet</title>
+  <meta name="description" content="Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11 | DeskCheatSheet">
+  <meta property="og:description" content="Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "description": "Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to disable Windows Defender (`MsMpEng.exe`) to lower CPU usage?", "acceptedAnswer": {"@type": "Answer", "text": "No — never permanently disable antivirus protection. Instead, open Windows Security &rarr; Virus & threat protection &rarr; Manage settings &rarr; Exclusions and exclude only trusted local developer build folders (such as node_modules or build caches) if Defender scans them repeatedly during compiles."}}, {"@type": "Question", "name": "Why does Task Manager show 50% RAM used when the Processes list adds up to much less?", "acceptedAnswer": {"@type": "Answer", "text": "The Processes tab shows private working sets, excluding kernel paged/non-paged pools, hardware-reserved GPU memory, and WSL2/Hyper-V VM allocations. Check Performance &rarr; Memory or Resource Monitor &rarr; Memory for the complete breakdown."}}, {"@type": "Question", "name": "Does disabling Fast Startup help with weird RAM and uptime bugs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With Fast Startup enabled, clicking Shut Down hibernates the Windows kernel instead of doing a clean boot, letting driver leaks accumulate for weeks. Click Restart once a week, or disable Fast Startup under Control Panel &rarr; Power Options &rarr; Choose what the power buttons do."}}, {"@type": "Question", "name": "Should I use third-party \"RAM Cleaner\" utilities?", "acceptedAnswer": {"@type": "Answer", "text": "No. RAM cleaners force Windows to flush useful Standby file caches to disk, which briefly lowers the percentage meter in Task Manager while making your PC noticeably slower as apps re-read data from disk."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  <h1>Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</h1>
+  <p class="content-lead">Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#top-windows-11-cpu-ram-disk-culprits-table">Top Windows 11 CPU, RAM &amp; Disk Culprits Table</a></li><li><a href="#step-by-step-performance-rescue-plan">Step-by-Step Performance Rescue Plan</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>When Windows 11 feels sluggish, fans spin loudly at idle, or RAM sits above 85% with only a few tabs open, guessing blindly wastes time. Identify the exact offending process first, then apply the targeted fix below.</p>
+<h2 id="top-windows-11-cpu-ram-disk-culprits-table">Top Windows 11 CPU, RAM &amp; Disk Culprits Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Process Name</th><th>Resource Spiked</th><th>What It Is</th><th>Safe Fix</th></tr></thead><tbody><tr><td><code>MsMpEng.exe</code></td><td>CPU &amp; Disk</td><td>Windows Defender Antimalware Service</td><td>Let active scan finish; add folder exclusions for trusted code/build directories; reschedule Defender scans.</td></tr><tr><td><code>SysMain</code> (<code>svchost.exe</code>)</td><td>Disk (esp. HDD)</td><td>App prefetcher service</td><td>Keep enabled on SSDs if quiet; disable if an older HDD stays pegged at 100%.</td></tr><tr><td><code>SearchIndexer.exe</code></td><td>CPU &amp; Disk</td><td>Windows Search file indexing</td><td>Rebuild the search index or exclude massive archive/backup drives.</td></tr><tr><td><code>TiWorker.exe</code></td><td>CPU &amp; Disk</td><td>Windows Modules Installer (Updates)</td><td>Normal right after updates; wait 10–15 minutes and reboot so pending updates complete.</td></tr><tr><td><code>dwm.exe</code></td><td>RAM &amp; GPU</td><td>Desktop Window Manager</td><td>Update GPU drivers (Intel/AMD/NVIDIA) to fix known memory leaks.</td></tr><tr><td><code>wsappx</code></td><td>CPU &amp; Disk</td><td>Microsoft Store background app updates</td><td>Disable auto app updates in Microsoft Store settings if on a low-end PC.</td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-performance-rescue-plan">Step-by-Step Performance Rescue Plan</h2>
+<h3 id="step-1-trim-startup-apps-background-bloat">Step 1: Trim Startup Apps &amp; Background Bloat</h3>
+<ol><li>Press <strong>Ctrl + Shift + Esc</strong> &amp;rarr; open <strong>Startup apps</strong> in the left sidebar.</li><li>Sort by <strong>Startup impact</strong> (High first).</li><li>Right-click non-essential launchers (Teams, Spotify, Adobe updater, Steam, OneDrive if unused, RGB utilities) and select <strong>Disable</strong>.</li><li>Open <strong>Settings &amp;rarr; Apps &amp;rarr; Installed apps</strong> and remove duplicate utilities or preinstalled bloatware you never open.</li></ol>
+<h3 id="step-2-inspect-exact-disk-activity-with-resource-monitor">Step 2: Inspect Exact Disk Activity with Resource Monitor</h3>
+<p>Task Manager only shows process totals; <strong>Resource Monitor</strong> shows the exact file path hammering your drive.</p>
+<ol><li>Press <strong>Win + R</strong>, type <code>resmon</code>, and press <strong>Enter</strong>.</li><li>Click the <strong>Disk</strong> tab and expand <strong>Disk Activity</strong>.</li><li>Click the <strong>Total (B/sec)</strong> column header to sort highest first and verify which file or service is saturating I/O.</li></ol>
+<h3 id="step-3-check-power-plan-minimum-processor-state">Step 3: Check Power Plan &amp; Minimum Processor State</h3>
+<p>Sometimes a misconfigured power plan locks the CPU at low clocks (causing 100% CPU on simple tasks) or max voltage continuously.</p>
+<ol><li>Open <strong>Terminal (Admin)</strong> and inspect active power schemes:</li></ol>
+<pre><code class="language-powershell">powercfg /list</code></pre>
+<ol><li>Switch to <strong>Balanced</strong> (best for modern Intel/AMD boost clocks on Windows 11):</li></ol>
+<pre><code class="language-powershell">powercfg /setactive SCHEME_BALANCED</code></pre>
+<h3 id="step-4-fix-search-indexer-loops-sysmain-on-hdds">Step 4: Fix Search Indexer Loops &amp; SysMain on HDDs</h3>
+<p>If <code>SearchIndexer.exe</code> runs nonstop for hours, rebuild the index cleanly:</p>
+<ol><li>Open <strong>Settings &amp;rarr; Privacy &amp; security &amp;rarr; Searching Windows</strong>.</li><li>Click <strong>Advanced indexing options &amp;rarr; Advanced &amp;rarr; Rebuild</strong>.</li></ol>
+<p>If you still run Windows 11 on a spinning hard drive (HDD) and <code>SysMain</code> locks disk usage at 100%, test disabling it from <strong>Terminal (Admin)</strong>:</p>
+<pre><code class="language-powershell">Stop-Service -Name &quot;SysMain&quot; -Force
+Set-Service -Name &quot;SysMain&quot; -StartupType Disabled</code></pre>
+<p><em>(On NVMe/SATA SSDs, you can re-enable it anytime with <code>Set-Service -Name &quot;SysMain&quot; -StartupType Automatic</code>.)</em></p>
+<h3 id="step-5-verify-pagefile-check-for-non-paged-pool-memory-leaks">Step 5: Verify Pagefile &amp; Check for Non-Paged Pool Memory Leaks</h3>
+<ol><li>Open <strong>Task Manager &amp;rarr; Performance &amp;rarr; Memory</strong> and inspect <strong>Non-paged pool</strong> at the bottom.</li><li>Healthy systems sit between <code>300 MB</code> and <code>1.5 GB</code>. If Non-paged pool climbs above <code>3–4 GB</code>, a network or killer Wi-Fi/Ethernet driver has a kernel memory leak — update your motherboard NIC/Wi-Fi and GPU drivers directly from the manufacturer.</li><li>Press <strong>Win + R</strong> &amp;rarr; <code>sysdm.cpl</code> &amp;rarr; <strong>Advanced</strong> &amp;rarr; <strong>Performance Settings</strong> &amp;rarr; <strong>Advanced</strong> &amp;rarr; <strong>Virtual memory Change</strong> and verify <strong>Automatically manage paging file size for all drives</strong> is checked.</li></ol>
+<blockquote><p><strong>Important:</strong> High RAM usage by itself (e.g., 55–70% cached) is normal in Windows 11 because Windows caches frequently used files in <strong>Standby</strong> memory and releases it instantly when apps need RAM. Worry only when <strong>Available</strong> memory approaches zero and disk paging spikes.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="is-it-safe-to-disable-windows-defender-msmpengexe-to-lower-cpu-usage">Is it safe to disable Windows Defender (<code>MsMpEng.exe</code>) to lower CPU usage?</h3>
+<p>No — never permanently disable antivirus protection. Instead, open <strong>Windows Security &amp;rarr; Virus &amp; threat protection &amp;rarr; Manage settings &amp;rarr; Exclusions</strong> and exclude only trusted local developer build folders (such as <code>node_modules</code> or build caches) if Defender scans them repeatedly during compiles.</p>
+<h3 id="why-does-task-manager-show-50-ram-used-when-the-processes-list-adds-up-to-much-less">Why does Task Manager show 50% RAM used when the Processes list adds up to much less?</h3>
+<p>The Processes tab shows private working sets, excluding kernel paged/non-paged pools, hardware-reserved GPU memory, and WSL2/Hyper-V VM allocations. Check <strong>Performance &amp;rarr; Memory</strong> or <strong>Resource Monitor &amp;rarr; Memory</strong> for the complete breakdown.</p>
+<h3 id="does-disabling-fast-startup-help-with-weird-ram-and-uptime-bugs">Does disabling Fast Startup help with weird RAM and uptime bugs?</h3>
+<p>Yes. With Fast Startup enabled, clicking Shut Down hibernates the Windows kernel instead of doing a clean boot, letting driver leaks accumulate for weeks. Click <strong>Restart</strong> once a week, or disable Fast Startup under <strong>Control Panel &amp;rarr; Power Options &amp;rarr; Choose what the power buttons do</strong>.</p>
+<h3 id="should-i-use-third-party-ram-cleaner-utilities">Should I use third-party &quot;RAM Cleaner&quot; utilities?</h3>
+<p>No. RAM cleaners force Windows to flush useful Standby file caches to disk, which briefly lowers the percentage meter in Task Manager while making your PC noticeably <em>slower</em> as apps re-read data from disk.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Windows 11 Fixes</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-taskbar-frozen-fix/">Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)</a></h3><p>Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.</p><a class="article-card__cta" href="/articles/windows-11-taskbar-frozen-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-audio-no-sound-fix/">Fix No Sound or Audio Not Working in Windows 11</a></h3><p>Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.</p><a class="article-card__cta" href="/articles/windows-11-audio-no-sound-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-wifi-connected-no-internet-fix/">Fix Wi-Fi Connected But No Internet in Windows 11</a></h3><p>Fix Windows 11 &#x27;Connected, no internet&#x27; Wi-Fi errors fast using ipconfig, Winsock reset, custom DNS (1.1.1.1 / 8.8.8.8), and wireless adapter power fixes.</p><a class="article-card__cta" href="/articles/windows-11-wifi-connected-no-internet-fix/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>

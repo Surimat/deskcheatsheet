@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompts for Meeting Notes, Summaries &amp; Action Item Trackers | DeskCheatSheet</title>
+  <meta name="description" content="Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.">
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="AI Prompts for Meeting Notes, Summaries &amp; Action Item Trackers | DeskCheatSheet">
+  <meta property="og:description" content="Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "description": "Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if my meeting transcript is over an hour long?", "acceptedAnswer": {"@type": "Answer", "text": "Modern long-context models easily process a 60–90 minute transcript (roughly 10,000–15,000 words) in a single prompt. If your tool truncates long text, split the transcript by agenda topic into two halves, summarize each with Prompt #1, and merge the two action tables."}}, {"@type": "Question", "name": "How do I prevent AI from treating brainstormed ideas as final decisions?", "acceptedAnswer": {"@type": "Answer", "text": "Add this line to your prompt: \"Distinguish clearly between Confirmed Decisions (explicit agreement) and Discussed Options (not yet approved). Do not place brainstormed ideas under Key Decisions.\""}}, {"@type": "Question", "name": "Can I paste auto-transcribed text with misspelled names?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — list the correct attendee names and product acronyms in the Attendees: header of Prompt #1 (e.g., Attendees: Priya Shah (PM), Dan Kowalski (Eng); Product: DeskPulse). The model will automatically normalize garbled speech-to-text spellings."}}, {"@type": "Question", "name": "Should I record or transcribe confidential meetings with third-party AI tools?", "acceptedAnswer": {"@type": "Answer", "text": "Always confirm attendee consent and check your company's data-handling policy before uploading transcripts. Use approved enterprise accounts with zero-data-retention / training-off settings for proprietary discussions."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link is-active" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Calculators</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link is-active" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Mini-Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ai-prompts/">Work AI Prompts</a>
+  </nav>
+  <span class="badge badge--ai-prompts">Work AI Prompts</span>
+  <h1>AI Prompts for Meeting Notes, Summaries &amp; Action Item Trackers</h1>
+  <p class="content-lead">Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-24">2026-12-24</time></span>
+    <span>&middot;</span>
+    <span>5 min read</span>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">Top Banner Slot (728&times;90 Desktop / 320&times;100 Mobile) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#meeting-output-format-selector-table">Meeting Output Format Selector Table</a></li><li><a href="#step-by-step-transcript-cleanup-workflow">Step-by-Step Transcript Cleanup Workflow</a></li><li><a href="#copy-paste-meeting-prompts">Copy-Paste Meeting Prompts</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Raw meeting transcripts from Teams, Zoom, or Meet are full of small talk, tangents, and half-finished sentences. These prompts turn any transcript or rough notepad dump into an accurate decision log and owner-assigned action tracker without hallucinated commitments.</p>
+<h2 id="meeting-output-format-selector-table">Meeting Output Format Selector Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Audience</th><th>Best Output Format</th><th>Ideal Prompt Below</th></tr></thead><tbody><tr><td>Project team (Jira / Notion / Slack)</td><td>Decisions + Action Item Table + Risks</td><td>Prompt #1 (Full Action Tracker)</td></tr><tr><td>Leadership / Busy VP</td><td>5-bullet Executive Recap (&lt; 150 words)</td><td>Prompt #2 (Executive Brief)</td></tr><tr><td>External Client</td><td>Polished recap email omitting internal debates</td><td>Prompt #3 (Client-Safe Recap)</td></tr><tr><td>Recurring Weekly Sync</td><td>Delta vs. last week + unresolved blockers</td><td>Prompt #4 (Weekly Diff &amp; Blockers)</td></tr></tbody></table></div>
+<h2 id="step-by-step-transcript-cleanup-workflow">Step-by-Step Transcript Cleanup Workflow</h2>
+<ol><li><strong>Export your transcript</strong> (<code>.txt</code>, <code>.vtt</code>, or copied notes) and remove irrelevant pre-meeting chatter if it is huge.</li><li><strong>Paste the appropriate prompt below</strong> and specify today&#x27;s date (<code>[MEETING DATE]</code>) so the AI resolves relative dates like <em>&quot;next Tuesday&quot;</em> accurately.</li><li><strong>Audit every <code>[UNASSIGNED]</code> or <code>[TBD]</code> flag</strong> the prompt surfaces — those are the exact gaps that cause silent project delays.</li><li><strong>Share the recap within 2 hours</strong> while context is fresh so teammates can correct any misunderstood owner or due date.</li></ol></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <div class="ad-slot__box">In-Article Ad Slot (Responsive) &mdash; Replace HTML in <code>ad_config.json</code></div>
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="copy-paste-meeting-prompts">Copy-Paste Meeting Prompts</h2>
+<h3 id="1-action-item-table-decision-log-anti-hallucination">1. Action-Item Table &amp; Decision Log (Anti-Hallucination)</h3>
+<pre><code class="language-text">You are a senior technical project manager. Analyze the meeting transcript below and extract an accurate summary.
+
+Meeting title: [MEETING NAME]
+Meeting date: [YYYY-MM-DD]
+Attendees: [NAMES / ROLES]
+
+Strict accuracy rules:
+- Use ONLY facts explicitly stated in the transcript.
+- Never invent owners or deadlines. Write &quot;[UNASSIGNED]&quot; or &quot;[TBD]&quot; when missing.
+- Convert relative dates (e.g., &quot;by Friday&quot;) into exact dates using the meeting date above.
+
+Output in this exact Markdown format:
+## 1. Key Decisions Made
+(Bullet list of confirmed decisions only)
+
+## 2. Action Items
+| Action Item | Owner | Due Date | Dependencies / Notes |
+| --- | --- | --- | --- |
+
+## 3. Open Questions &amp; Unresolved Risks
+(Bullet list of items that still need follow-up)
+
+Transcript:
+&quot;&quot;&quot;
+[PASTE TRANSCRIPT OR NOTES HERE]
+&quot;&quot;&quot;</code></pre>
+<h3 id="2-60-second-executive-recap-for-slack-teams">2. 60-Second Executive Recap (For Slack / Teams)</h3>
+<pre><code class="language-text">Summarize the meeting notes below for executives who did not attend.
+
+Format:
+- **Outcome (1 sentence):** What changed or was decided.
+- **Top 3 Takeaways:** Maximum 1 line each.
+- **Decisions / Approvals Needed from Leadership:** Bullet list (or &quot;None&quot;).
+- **Next Checkpoint:** Date and goal.
+
+Keep total output under 140 words. Avoid filler and meeting play-by-play.
+
+Notes:
+&quot;&quot;&quot;
+[PASTE NOTES]
+&quot;&quot;&quot;</code></pre>
+<h3 id="3-client-safe-follow-up-email-from-internal-call-notes">3. Client-Safe Follow-Up Email from Internal Call Notes</h3>
+<pre><code class="language-text">Draft a concise client recap email based on the call transcript below.
+
+Rules:
+- Include agreed next steps, milestones, and client deliverables.
+- EXCLUDE any internal pricing debates, behind-the-scenes complaints, or tentative ideas that were rejected.
+- Group actions into &quot;Our Team&#x27;s Next Steps&quot; and &quot;Items Needed from [CLIENT NAME]&quot;.
+- Keep it polite, clear, and under 180 words.
+
+Transcript:
+&quot;&quot;&quot;
+[PASTE TRANSCRIPT]
+&quot;&quot;&quot;</code></pre>
+<h3 id="4-uncover-hidden-misalignments-ambiguous-commitments">4. Uncover Hidden Misalignments &amp; Ambiguous Commitments</h3>
+<pre><code class="language-text">Review this meeting transcript like a skeptical delivery lead. List:
+1. Commitments made without a named single owner.
+2. Deadlines that sound vague (&quot;soon&quot;, &quot;next week&quot;, &quot;when ready&quot;).
+3. Potential scope creep or conflicting assumptions between speakers.
+4. 3 sharp clarification questions I should post in chat right after the meeting.
+
+Transcript:
+&quot;&quot;&quot;
+[PASTE TRANSCRIPT]
+&quot;&quot;&quot;</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> Always include <code>Meeting date: YYYY-MM-DD</code> at the top of your prompt. Without an anchor date, AI tools leave <em>&quot;by Thursday&quot;</em> ambiguous or guess the wrong calendar date.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-if-my-meeting-transcript-is-over-an-hour-long">What if my meeting transcript is over an hour long?</h3>
+<p>Modern long-context models easily process a 60–90 minute transcript (roughly 10,000–15,000 words) in a single prompt. If your tool truncates long text, split the transcript by agenda topic into two halves, summarize each with Prompt #1, and merge the two action tables.</p>
+<h3 id="how-do-i-prevent-ai-from-treating-brainstormed-ideas-as-final-decisions">How do I prevent AI from treating brainstormed ideas as final decisions?</h3>
+<p>Add this line to your prompt: <em>&quot;Distinguish clearly between Confirmed Decisions (explicit agreement) and Discussed Options (not yet approved). Do not place brainstormed ideas under Key Decisions.&quot;</em></p>
+<h3 id="can-i-paste-auto-transcribed-text-with-misspelled-names">Can I paste auto-transcribed text with misspelled names?</h3>
+<p>Yes — list the correct attendee names and product acronyms in the <code>Attendees:</code> header of Prompt #1 (e.g., <code>Attendees: Priya Shah (PM), Dan Kowalski (Eng); Product: DeskPulse</code>). The model will automatically normalize garbled speech-to-text spellings.</p>
+<h3 id="should-i-record-or-transcribe-confidential-meetings-with-third-party-ai-tools">Should I record or transcribe confidential meetings with third-party AI tools?</h3>
+<p>Always confirm attendee consent and check your company&#x27;s data-handling policy before uploading transcripts. Use approved enterprise accounts with zero-data-retention / training-off settings for proprietary discussions.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">More in Work AI Prompts</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-excel-data-analysis/">AI Prompts for Excel Formulas, Data Cleaning &amp; Pivot Analysis</a></h3><p>Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.</p><a class="article-card__cta" href="/articles/ai-prompts-excel-data-analysis/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-research-summarization/">AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs</a></h3><p>Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-research-summarization/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-project-planning-sop/">AI Prompts for SOPs, Project Plans &amp; Weekly Status Reports</a></h3><p>Draft crystal-clear Standard Operating Procedures (SOPs), project milestone plans, RACI matrices, and RAG weekly status reports with ready-to-paste AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-project-planning-sop/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Calculators", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  
+</body>
+</html>
