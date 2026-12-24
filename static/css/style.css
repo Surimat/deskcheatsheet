@@ -478,6 +478,9 @@ svg {
 
 /* Ad Slots */
 .ad-slot {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   margin: 22px auto;
   max-width: var(--content-max);
 }
@@ -490,10 +493,15 @@ svg {
 
 .ad-slot__inner {
   background: var(--surface);
-  border: 1px dashed var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px 16px 16px;
+  padding: 10px 12px 14px;
   text-align: center;
+  overflow: hidden;
+}
+
+.ad-slot__inner iframe {
+  max-width: 100%;
 }
 
 .ad-slot__label {
@@ -503,7 +511,7 @@ svg {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .ad-slot__box {
