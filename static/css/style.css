@@ -100,8 +100,9 @@ svg {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
+  z-index: 100000;
+  transform: translateZ(0);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -228,7 +229,7 @@ svg {
   box-shadow: var(--shadow-lg);
   padding: 6px;
   display: none;
-  z-index: 200;
+  z-index: 100010;
 }
 
 .search-results.is-open {
@@ -307,6 +308,8 @@ svg {
 
 /* Main Content Wrapper */
 .site-main {
+  position: relative;
+  z-index: 0;
   flex: 1;
   padding: 28px 0 56px;
 }
@@ -498,6 +501,11 @@ svg {
   padding: 10px 12px 14px;
   text-align: center;
   overflow: hidden;
+  contain: layout paint;
+}
+
+.ad-slot__inner #frame {
+  z-index: 1 !important;
 }
 
 .ad-slot__inner iframe {
