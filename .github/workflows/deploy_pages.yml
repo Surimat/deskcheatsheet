@@ -7,6 +7,7 @@ on:
     paths:
       - 'dist/**'
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
   group: deploy-cloudflare-pages
@@ -18,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Deploy dist/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
@@ -25,3 +28,10 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=deskcheatsheet --branch=main
+
+      - name: Notify IndexNow after CDN propagation
+        env:
+          SITE_URL: https://deskcheatsheet.pages.dev
+        run: |
+          sleep 15
+          python3 submit_indexnow.py

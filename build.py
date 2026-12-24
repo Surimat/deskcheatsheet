@@ -650,6 +650,20 @@ def build_rss_feeds(site_url: str) -> Dict[str, int]:
     return counts
 
 
+INDEXNOW_KEY_PATTERN = re.compile(r"^[0-9a-fA-F]{32}\.txt$")
+
+
+def copy_indexnow_key_files() -> List[str]:
+    """Copy 32-char hex IndexNow key files from static/ into root dist/."""
+    copied: List[str] = []
+    if STATIC_DIR.exists():
+        for txt_path in sorted(STATIC_DIR.iterdir()):
+            if txt_path.is_file() and INDEXNOW_KEY_PATTERN.fullmatch(txt_path.name):
+                shutil.copy2(txt_path, DIST_DIR / txt_path.name)
+                copied.append(txt_path.name)
+    return copied
+
+
 def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     site_url = site_url.rstrip("/")
     today = datetime.date.today().isoformat()
@@ -659,12 +673,18 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     ads = load_ad_config()
     articles = load_articles()
 
-    # Clean dist/ and copy static assets
+    # Clean dist/ and copy static assets (excluding root-level IndexNow key .txt files)
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     if STATIC_DIR.exists():
-        shutil.copytree(STATIC_DIR, DIST_DIR / "assets")
+        def _ignore_indexnow_keys(src_dir: str, names: List[str]) -> List[str]:
+            if Path(src_dir).resolve() == STATIC_DIR.resolve():
+                return [n for n in names if INDEXNOW_KEY_PATTERN.fullmatch(n)]
+            return []
+
+        shutil.copytree(STATIC_DIR, DIST_DIR / "assets", ignore=_ignore_indexnow_keys)
+    indexnow_keys = copy_indexnow_key_files()
 
     # Build unified search index (articles + calculators)
     search_items: List[Dict[str, str]] = []
@@ -1078,6 +1098,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         "sitemap_urls": len(sitemap_entries),
         "pins_copied": copied_pins,
         "rss_counts": rss_counts,
+        "indexnow_keys": indexnow_keys,
         "dist_dir": str(DIST_DIR),
         "site_url": site_url,
     }
