@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DeskCheatSheet — Windows 11 Fixes &amp; PC Tools</title>
+    <link>https://deskcheatsheet.pages.dev/windows-11/</link>
+    <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 12:35:33 GMT</lastBuildDate>
+    <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fix No Sound or Audio Not Working in Windows 11</title>
+      <link>https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/</link>
+      <description>Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers. Save this cheat sheet for fast desk reference! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/</guid>
+      <pubDate>Thu, 24 Dec 2026 12:35:33 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/windows-11-audio-no-sound-fix.png" length="102953" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/windows-11-audio-no-sound-fix.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>

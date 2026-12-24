@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import email.utils
 import html
 import json
 import os
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -23,8 +25,42 @@ BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
 TEMPLATES_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
+PINS_DIR = BASE_DIR / "pins"
 DIST_DIR = BASE_DIR / "dist"
 AD_CONFIG_PATH = BASE_DIR / "ad_config.json"
+PUBLISHED_PINS_PATH = BASE_DIR / "published_pins.json"
+
+RSS_FEEDS: Dict[str, Dict[str, str]] = {
+    "excel": {
+        "filename": "excel.xml",
+        "title": "DeskCheatSheet — Excel Cheat Sheets & Calculators",
+        "link_path": "/excel/",
+        "description": "Practical Excel formula cheat sheets, lookup reference tables, and instant spreadsheet calculators from DeskCheatSheet.",
+    },
+    "windows": {
+        "filename": "windows.xml",
+        "title": "DeskCheatSheet — Windows 11 Fixes & PC Tools",
+        "link_path": "/windows-11/",
+        "description": "Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.",
+    },
+    "ai": {
+        "filename": "ai.xml",
+        "title": "DeskCheatSheet — Work AI Prompts",
+        "link_path": "/ai-prompts/",
+        "description": "Copy-paste workplace AI prompt cheat sheets for emails, meeting notes, Excel analysis, SOPs, and research briefs.",
+    },
+}
+
+CATEGORY_TO_RSS_FEED: Dict[str, str] = {
+    "excel": "excel",
+    "windows-11": "windows",
+    "ai-prompts": "ai",
+}
+
+CALCULATOR_TO_RSS_FEED: Dict[str, str] = {
+    "percentage-calculator": "excel",
+    "pc-power-calculator": "windows",
+}
 
 DEFAULT_SITE_URL = os.environ.get("SITE_URL", "https://deskcheatsheet.pages.dev").rstrip("/")
 
@@ -466,6 +502,149 @@ def write_output(rel_path: str, content: str) -> None:
     target.write_text(content, encoding="utf-8")
 
 
+def xml_escape(text: str) -> str:
+    return (
+        str(text)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&apos;")
+    )
+
+
+def parse_utc_datetime(raw: Optional[str]) -> datetime.datetime:
+    if raw:
+        cleaned = str(raw).strip()
+        if cleaned.endswith("Z"):
+            cleaned = cleaned[:-1] + "+00:00"
+        try:
+            dt = datetime.datetime.fromisoformat(cleaned)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            return dt.astimezone(datetime.timezone.utc)
+        except ValueError:
+            pass
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def format_rfc822(dt: datetime.datetime) -> str:
+    return email.utils.format_datetime(dt.astimezone(datetime.timezone.utc), usegmt=True)
+
+
+def resolve_rss_feed_key(entry: Dict[str, Any]) -> str:
+    explicit = str(entry.get("rss_feed") or "").strip().lower()
+    if explicit in RSS_FEEDS:
+        return explicit
+    slug = str(entry.get("slug") or "").strip().lower()
+    if slug in CALCULATOR_TO_RSS_FEED:
+        return CALCULATOR_TO_RSS_FEED[slug]
+    cat = str(entry.get("category") or "").strip().lower()
+    return CATEGORY_TO_RSS_FEED.get(cat, "excel")
+
+
+def copy_pins_to_dist() -> int:
+    """Copy all generated PNG pin cards from pins/ into dist/pins/."""
+    out_pins_dir = DIST_DIR / "pins"
+    out_pins_dir.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    if PINS_DIR.exists():
+        for png_path in sorted(PINS_DIR.glob("*.png")):
+            if png_path.is_file():
+                shutil.copy2(png_path, out_pins_dir / png_path.name)
+                copied += 1
+    return copied
+
+
+def build_rss_feeds(site_url: str) -> Dict[str, int]:
+    """Generate dist/rss/excel.xml, dist/rss/windows.xml, and dist/rss/ai.xml from published_pins.json."""
+    entries: List[Dict[str, Any]] = []
+    if PUBLISHED_PINS_PATH.exists():
+        try:
+            payload = json.loads(PUBLISHED_PINS_PATH.read_text(encoding="utf-8"))
+            entries = [
+                e
+                for e in payload.get("published", [])
+                if str(e.get("status") or "").strip().lower() == "published_rss"
+            ]
+        except (OSError, json.JSONDecodeError):
+            entries = []
+
+    buckets: Dict[str, List[Dict[str, Any]]] = {k: [] for k in RSS_FEEDS}
+    for entry in entries:
+        feed_key = resolve_rss_feed_key(entry)
+        buckets[feed_key].append(entry)
+
+    now_rfc822 = format_rfc822(datetime.datetime.now(datetime.timezone.utc))
+    counts: Dict[str, int] = {}
+
+    for feed_key, meta in RSS_FEEDS.items():
+        items = buckets[feed_key]
+        items.sort(key=lambda e: parse_utc_datetime(e.get("published_at")), reverse=True)
+        counts[feed_key] = len(items)
+
+        feed_url = f"{site_url}/rss/{meta['filename']}"
+        channel_link = f"{site_url}{meta['link_path']}"
+        last_build = (
+            format_rfc822(parse_utc_datetime(items[0].get("published_at")))
+            if items
+            else now_rfc822
+        )
+
+        item_blocks: List[str] = []
+        for entry in items:
+            slug = str(entry.get("slug") or "")
+            title = str(entry.get("pin_title") or entry.get("article_title") or slug)
+            link = str(entry.get("article_url") or f"{site_url}/articles/{slug}/")
+            description = str(
+                entry.get("pin_description")
+                or entry.get("description")
+                or f"Practical cheat sheet: {title}"
+            )
+            pub_date = format_rfc822(parse_utc_datetime(entry.get("published_at")))
+
+            pin_rel = str(entry.get("pin_image") or f"pins/{slug}.png").replace("\\", "/").lstrip("/")
+            pin_filename = Path(pin_rel).name
+            pin_url = f"{site_url}/pins/{pin_filename}"
+            pin_disk_path = DIST_DIR / "pins" / pin_filename
+            if not pin_disk_path.exists():
+                pin_disk_path = PINS_DIR / pin_filename
+            pin_length = pin_disk_path.stat().st_size if pin_disk_path.exists() else 0
+
+            item_blocks.append(
+                "    <item>\n"
+                f"      <title>{xml_escape(title)}</title>\n"
+                f"      <link>{xml_escape(link)}</link>\n"
+                f"      <description>{xml_escape(description)}</description>\n"
+                f'      <guid isPermaLink="true">{xml_escape(link)}</guid>\n'
+                f"      <pubDate>{xml_escape(pub_date)}</pubDate>\n"
+                f'      <enclosure url="{xml_escape(pin_url)}" length="{pin_length}" type="image/png" />\n'
+                f'      <media:content url="{xml_escape(pin_url)}" medium="image" type="image/png" width="1000" height="1500" />\n'
+                "    </item>"
+            )
+
+        items_xml = ("\n" + "\n".join(item_blocks) + "\n") if item_blocks else "\n"
+        rss_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            "  <channel>\n"
+            f"    <title>{xml_escape(meta['title'])}</title>\n"
+            f"    <link>{xml_escape(channel_link)}</link>\n"
+            f"    <description>{xml_escape(meta['description'])}</description>\n"
+            "    <language>en-us</language>\n"
+            f"    <lastBuildDate>{xml_escape(last_build)}</lastBuildDate>\n"
+            f'    <atom:link href="{xml_escape(feed_url)}" rel="self" type="application/rss+xml" />'
+            f"{items_xml}"
+            "  </channel>\n"
+            "</rss>\n"
+        )
+        # Validate XML well-formedness during build
+        ET.fromstring(rss_xml.encode("utf-8"))
+        write_output(f"rss/{meta['filename']}", rss_xml)
+
+    return counts
+
+
 def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     site_url = site_url.rstrip("/")
     today = datetime.date.today().isoformat()
@@ -881,10 +1060,16 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     )
     write_output("robots.txt", robots_txt)
 
+    # 8. Copy pins/*.png -> dist/pins/ and build RSS 2.0 feeds
+    copied_pins = copy_pins_to_dist()
+    rss_counts = build_rss_feeds(site_url)
+
     summary = {
         "articles": len(articles),
         "calculators": len(CALCULATORS),
         "sitemap_urls": len(sitemap_entries),
+        "pins_copied": copied_pins,
+        "rss_counts": rss_counts,
         "dist_dir": str(DIST_DIR),
         "site_url": site_url,
     }
@@ -900,11 +1085,14 @@ def main() -> None:
     )
     args = parser.parse_args()
     result = build_site(site_url=args.site_url)
+    rss_str = ", ".join(f"{k}.xml={v}" for k, v in result["rss_counts"].items())
     print(
         f"Built DeskCheatSheet successfully -> {result['dist_dir']}\n"
         f"  Articles:    {result['articles']}\n"
         f"  Calculators: {result['calculators']}\n"
         f"  Sitemap URLs:{result['sitemap_urls']}\n"
+        f"  Pins copied: {result['pins_copied']}\n"
+        f"  RSS feeds:   {rss_str}\n"
         f"  Site URL:    {result['site_url']}"
     )
 

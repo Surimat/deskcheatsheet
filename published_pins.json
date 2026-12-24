@@ -20,6 +20,8 @@
     {
       "slug": "excel-xlookup-cheat-sheet",
       "category": "excel",
+      "rss_feed": "excel",
+      "status": "published_manual",
       "article_title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples",
       "pin_title": "Excel XLOOKUP Cheat Sheet: Formulas, Examples & #N/A Fixes",
       "pin_description": "Stop struggling with VLOOKUP! Save this free Excel XLOOKUP formula cheat sheet with copy-ready syntax tables, left lookups, multi-criteria formulas, wildcard matching, and instant #N/A troubleshooting fixes. Perfect for daily spreadsheets, financial models, and office productivity. #Excel #ExcelFormulas #XLOOKUP #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
@@ -28,6 +30,48 @@
       "board": "Excel Cheat Sheets",
       "pin_url": "https://www.pinterest.com/pin/726768458668133188/",
       "published_at": "2026-12-24T11:59:00Z"
+    },
+    {
+      "slug": "excel-if-ifs-nested-logic",
+      "category": "excel",
+      "rss_feed": "excel",
+      "status": "published_rss",
+      "article_title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas",
+      "pin_title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas",
+      "pin_description": "Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips. Save this cheat sheet for fast desk reference! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/",
+      "pin_image": "pins/excel-if-ifs-nested-logic.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/excel-if-ifs-nested-logic.png",
+      "board": "Excel Cheat Sheets",
+      "published_at": "2026-12-24T12:35:32Z"
+    },
+    {
+      "slug": "windows-11-audio-no-sound-fix",
+      "category": "windows-11",
+      "rss_feed": "windows",
+      "status": "published_rss",
+      "article_title": "Fix No Sound or Audio Not Working in Windows 11",
+      "pin_title": "Fix No Sound or Audio Not Working in Windows 11",
+      "pin_description": "Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers. Save this cheat sheet for fast desk reference! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/",
+      "pin_image": "pins/windows-11-audio-no-sound-fix.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/windows-11-audio-no-sound-fix.png",
+      "board": "Windows 11 Fixes",
+      "published_at": "2026-12-24T12:35:33Z"
+    },
+    {
+      "slug": "ai-prompts-excel-data-analysis",
+      "category": "ai-prompts",
+      "rss_feed": "ai",
+      "status": "published_rss",
+      "article_title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis",
+      "pin_title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis",
+      "pin_description": "Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases. Save this cheat sheet for fast desk reference! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/",
+      "pin_image": "pins/ai-prompts-excel-data-analysis.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-excel-data-analysis.png",
+      "board": "AI Prompts",
+      "published_at": "2026-12-24T12:35:34Z"
     }
   ]
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DeskCheatSheet — Work AI Prompts</title>
+    <link>https://deskcheatsheet.pages.dev/ai-prompts/</link>
+    <description>Copy-paste workplace AI prompt cheat sheets for emails, meeting notes, Excel analysis, SOPs, and research briefs.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 12:35:34 GMT</lastBuildDate>
+    <atom:link href="https://deskcheatsheet.pages.dev/rss/ai.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Prompts for Excel Formulas, Data Cleaning &amp; Pivot Analysis</title>
+      <link>https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/</link>
+      <description>Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases. Save this cheat sheet for fast desk reference! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/</guid>
+      <pubDate>Thu, 24 Dec 2026 12:35:34 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/ai-prompts-excel-data-analysis.png" length="108563" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/ai-prompts-excel-data-analysis.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
+  </channel>
+</rss>
