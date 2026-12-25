@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_tool_category_index": 0,
+  "next_tool_category_index": 1,
   "description": "Curated queue of 30 narrow, client-side vanilla JS tool ideas (10 excel, 10 windows-11, 10 ai-prompts) consumed in round-robin category rotation by cloud_daily.py.",
   "tools": [
     {
@@ -29,9 +29,9 @@
           "Copy-ready Excel formula"
         ]
       },
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-25T10:06:36Z",
+      "generated_slug": "excel-column-letter-number-converter"
     },
     {
       "id": "tool-excel-02",

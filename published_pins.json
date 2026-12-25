@@ -114,6 +114,48 @@
       "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-meeting-notes-action-items.png",
       "board": "AI Prompts",
       "published_at": "2026-12-24T12:42:29Z"
+    },
+    {
+      "slug": "excel-column-letter-number-converter",
+      "category": "calculators",
+      "rss_feed": "excel",
+      "status": "published_rss",
+      "article_title": "Excel Column Letter to Number & Range Width Calculator",
+      "pin_title": "Excel Column Letter to Number & VLOOKUP Index Tool",
+      "pin_description": "Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas. Try this free browser tool now — no sign-up required! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/",
+      "pin_image": "pins/excel-column-letter-number-converter.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/excel-column-letter-number-converter.png",
+      "board": "Excel Cheat Sheets",
+      "published_at": "2026-12-25T10:19:13Z"
+    },
+    {
+      "slug": "windows-11-repair-script-builder",
+      "category": "calculators",
+      "rss_feed": "windows",
+      "status": "published_rss",
+      "article_title": "Windows 11 Repair Script Builder (PowerShell & CMD)",
+      "pin_title": "Windows 11 Repair Script Builder (.ps1 & .bat)",
+      "pin_description": "Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/",
+      "pin_image": "pins/windows-11-repair-script-builder.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/windows-11-repair-script-builder.png",
+      "board": "Windows 11 Fixes",
+      "published_at": "2026-12-25T10:19:14Z"
+    },
+    {
+      "slug": "ai-token-cost-calculator",
+      "category": "calculators",
+      "rss_feed": "ai",
+      "status": "published_rss",
+      "article_title": "AI Token Counter & LLM API Cost Calculator",
+      "pin_title": "Free AI Token Counter & LLM API Cost Calculator",
+      "pin_description": "Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models. Try this free browser tool now — no sign-up required! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/",
+      "pin_image": "pins/ai-token-cost-calculator.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-token-cost-calculator.png",
+      "board": "AI Prompts",
+      "published_at": "2026-12-25T10:19:15Z"
     }
   ]
 }

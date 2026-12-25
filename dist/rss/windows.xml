@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/windows-11/</link>
     <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:42:28 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:19:14 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Windows 11 Repair Script Builder (.ps1 &amp; .bat)</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/</link>
+      <description>Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/</guid>
+      <pubDate>Fri, 25 Dec 2026 10:19:14 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/windows-11-repair-script-builder.png" length="109909" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/windows-11-repair-script-builder.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Fix 100% Disk, High CPU &amp; RAM Usage in Windows 11</title>
       <link>https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/</link>

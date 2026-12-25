@@ -56,6 +56,14 @@
     "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"
   },
   {
+    "title": "Fix Bluetooth Missing or Not Connecting in Windows 11",
+    "url": "/articles/windows-11-bluetooth-not-working-missing-fix/",
+    "category": "windows-11",
+    "category_label": "Windows 11 Fixes",
+    "reading_time": "6 min read",
+    "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"
+  },
+  {
     "title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)",
     "url": "/articles/windows-11-taskbar-frozen-fix/",
     "category": "windows-11",
@@ -120,6 +128,14 @@
     "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"
   },
   {
+    "title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters",
+    "url": "/articles/ai-prompts-resume-tailoring-cover-letters/",
+    "category": "ai-prompts",
+    "category_label": "Work AI Prompts",
+    "reading_time": "6 min read",
+    "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"
+  },
+  {
     "title": "AI Prompts for Slide Decks, Presentations & Speaker Notes",
     "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/",
     "category": "ai-prompts",
@@ -142,6 +158,14 @@
     "category_label": "Work AI Prompts",
     "reading_time": "6 min read",
     "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"
+  },
+  {
+    "title": "Excel Column Letter to Number & Range Width Calculator",
+    "url": "/calculators/excel-column-letter-number-converter/",
+    "category": "calculators",
+    "category_label": "Free Tool · Excel",
+    "reading_time": "Interactive Tool",
+    "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"
   },
   {
     "title": "VLOOKUP to XLOOKUP Formula Converter",

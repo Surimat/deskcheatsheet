@@ -182,9 +182,9 @@
         "Get-PnpDevice -Class Bluetooth",
         "Restart-Service bthserv"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-25T10:13:22Z",
+      "generated_slug": "windows-11-bluetooth-not-working-missing-fix"
     },
     {
       "id": "win11-02",
@@ -352,9 +352,9 @@
         "ATS",
         "Do not invent"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-25T10:19:13Z",
+      "generated_slug": "ai-prompts-resume-tailoring-cover-letters"
     },
     {
       "id": "ai-02",

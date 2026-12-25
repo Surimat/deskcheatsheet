@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "Excel Column Letter to Number & Range Width Calculator",
+      "slug": "excel-column-letter-number-converter",
+      "url": "/calculators/excel-column-letter-number-converter/",
+      "category": "calculators",
+      "category_label": "Free Tool · Excel",
+      "topic_category": "excel",
+      "rss_feed": "excel",
+      "description": "Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.",
+      "reading_time": "Interactive Tool",
+      "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula",
+      "source_dir": "tools/excel-column-letter-number-converter",
+      "script": "/assets/js/tools/excel-column-letter-number-converter.js",
+      "date": "2026-12-25",
+      "source": "gemini",
+      "pin_title": "Excel Column Letter to Number & VLOOKUP Index Tool",
+      "pin_subtitle": "Convert A-XFD bidirectionally, calculate col_index_num & copy Excel formulas.",
+      "pin_bullets": [
+        "Instant A-to-XFD (1-16384) bidirectional letter and number conversion",
+        "Calculate exact range width and VLOOKUP col_index_num between columns",
+        "Copy ready-to-use COLUMN, ADDRESS, and VLOOKUP formulas with one click"
+      ]
+    },
+    {
       "title": "VLOOKUP to XLOOKUP Formula Converter",
       "slug": "vlookup-to-xlookup-converter",
       "url": "/calculators/vlookup-to-xlookup-converter/",

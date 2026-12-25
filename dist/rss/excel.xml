@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/excel/</link>
     <description>Practical Excel formula cheat sheets, lookup reference tables, and instant spreadsheet calculators from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:42:27 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:19:13 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/excel.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Excel Column Letter to Number &amp; VLOOKUP Index Tool</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/</link>
+      <description>Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas. Try this free browser tool now — no sign-up required! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/</guid>
+      <pubDate>Fri, 25 Dec 2026 10:19:13 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/excel-column-letter-number-converter.png" length="113420" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/excel-column-letter-number-converter.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</title>
       <link>https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/</link>
