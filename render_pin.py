@@ -71,7 +71,7 @@ CATEGORY_THEMES: Dict[str, Dict[str, Any]] = {
         "card_tint": (245, 243, 255),
     },
     "calculators": {
-        "label": "FREE DESK CALCULATOR",
+        "label": "FREE ONLINE TOOL",
         "subtitle": "Instant browser tool with live formulas & reference tables",
         "header_top": (120, 53, 15),
         "header_bottom": (180, 83, 9),
@@ -80,6 +80,12 @@ CATEGORY_THEMES: Dict[str, Dict[str, Any]] = {
         "pill_fg": (146, 64, 14),
         "card_tint": (255, 251, 235),
     },
+}
+
+TOOL_DOMAIN_TAGS: Dict[str, str] = {
+    "excel": "EXCEL",
+    "windows-11": "WINDOWS 11",
+    "ai-prompts": "AI PROMPTS",
 }
 
 
@@ -180,12 +186,15 @@ def render_pin_card(
     subtitle: Optional[str] = None,
     site_domain: str = "deskcheatsheet.pages.dev",
     output_path: Optional[Path] = None,
+    is_tool: bool = False,
+    badge_label: Optional[str] = None,
 ) -> Path:
-    """Render a vertical 1000x1500 px PNG cheat-sheet card using Pillow."""
+    """Render a vertical 1000x1500 px PNG cheat-sheet or interactive tool card using Pillow."""
     norm_cat = category.strip().lower()
     if norm_cat not in CATEGORY_THEMES:
         norm_cat = "excel"
     theme = CATEGORY_THEMES[norm_cat]
+    tool_mode = bool(is_tool or norm_cat == "calculators")
 
     clean_slug = build.slugify(slug or title)
     clean_bullets = [str(b).strip() for b in bullets if str(b).strip()][:3]
@@ -219,13 +228,23 @@ def render_pin_card(
     font_footer = load_font(25, bold=False)
     font_cta = load_font(23, bold=True)
 
-    # Category Pill
-    pill_text = theme["label"]
+    # Category / Tool Pill
+    pill_text = badge_label or ("FREE ONLINE TOOL" if tool_mode else theme["label"])
+    pill_bg = (254, 243, 199) if tool_mode else theme["pill_bg"]
+    pill_fg = (146, 64, 14) if tool_mode else theme["pill_fg"]
     pb = draw.textbbox((0, 0), pill_text, font=font_pill)
     pill_w = (pb[2] - pb[0]) + 48
     pill_h = 52
-    draw.rounded_rectangle([(64, 58), (64 + pill_w, 58 + pill_h)], radius=26, fill=theme["pill_bg"])
-    draw.text((64 + pill_w // 2, 58 + pill_h // 2), pill_text, fill=theme["pill_fg"], font=font_pill, anchor="mm")
+    draw.rounded_rectangle([(64, 58), (64 + pill_w, 58 + pill_h)], radius=26, fill=pill_bg)
+    draw.text((64 + pill_w // 2, 58 + pill_h // 2), pill_text, fill=pill_fg, font=font_pill, anchor="mm")
+
+    if tool_mode and norm_cat in TOOL_DOMAIN_TAGS:
+        domain_tag = TOOL_DOMAIN_TAGS[norm_cat]
+        db = draw.textbbox((0, 0), domain_tag, font=font_pill)
+        dw = (db[2] - db[0]) + 40
+        dx1 = 64 + pill_w + 16
+        draw.rounded_rectangle([(dx1, 58), (dx1 + dw, 58 + pill_h)], radius=26, fill=theme["pill_bg"])
+        draw.text((dx1 + dw // 2, 58 + pill_h // 2), domain_tag, fill=theme["pill_fg"], font=font_pill, anchor="mm")
 
     # Main Title (up to 3 bold lines)
     title_lines = wrap_text(draw, title, font_title, max_width=872, max_lines=3)
@@ -306,7 +325,7 @@ def render_pin_card(
     draw.text((142, footer_mid_y + 20), site_domain, fill=(148, 163, 184), font=font_footer, anchor="lm")
 
     # CTA Pill on bottom right
-    cta_text = "SAVE CHEAT SHEET"
+    cta_text = "TRY FREE TOOL" if tool_mode else "SAVE CHEAT SHEET"
     cb = draw.textbbox((0, 0), cta_text, font=font_cta)
     cta_w = (cb[2] - cb[0]) + 44
     cta_h = 54
@@ -372,6 +391,11 @@ def main() -> None:
         action="store_true",
         help="Exit cleanly without overwriting if slug already exists in published_pins.json.",
     )
+    parser.add_argument(
+        "--tool",
+        action="store_true",
+        help="Render card with the 'FREE ONLINE TOOL' badge and 'TRY FREE TOOL' CTA.",
+    )
 
     args = parser.parse_args()
 
@@ -407,6 +431,7 @@ def main() -> None:
         subtitle=subtitle,
         site_domain=args.site_domain,
         output_path=args.out,
+        is_tool=args.tool,
     )
     print(f"Rendered 1000x1500 PNG pin -> {out_path}")
 

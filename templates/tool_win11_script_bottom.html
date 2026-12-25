@@ -1,0 +1,71 @@
+<article class="prose-shell prose">
+  <h2>How to Run Your Custom Windows 11 Repair Script Safely</h2>
+  <ol>
+    <li><strong>Pick only the repairs you need</strong> using the checkboxes above, or start from one of the 1-click troubleshooting presets.</li>
+    <li><strong>Choose PowerShell (<code>.ps1</code>) or CMD Batch (<code>.bat</code>):</strong> <code>.bat</code> files run via <em>Right-click &rarr; Run as administrator</em> with zero policy prompts. For <code>.ps1</code> files, open <strong>Windows Terminal (Admin)</strong> and run:</li>
+  </ol>
+  <pre><code>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\windows-11-repair.ps1"</code></pre>
+  <ol start="3">
+    <li><strong>Wait for DISM and SFC to reach 100%</strong> (usually 3–10 minutes on an SSD) without closing the terminal window.</li>
+    <li><strong>Restart Windows 11</strong> if you selected Network Reset, Windows Update Cache Reset, or if SFC reported repairing protected system files.</li>
+  </ol>
+
+  <h2>Included Repair Modules Reference Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Core Command(s)</th>
+          <th>Fixes</th>
+          <th>Data Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DISM Repair</td>
+          <td><code>DISM /Online /Cleanup-Image /RestoreHealth</code></td>
+          <td>Broken Windows component store &amp; update corruption</td>
+          <td>None (non-destructive)</td>
+        </tr>
+        <tr>
+          <td>SFC Scan</td>
+          <td><code>sfc /scannow</code></td>
+          <td>Corrupted DLLs, Start menu crashes, BSODs</td>
+          <td>None (restores system files)</td>
+        </tr>
+        <tr>
+          <td>Network Reset</td>
+          <td><code>ipconfig /flushdns</code>, <code>netsh winsock reset</code>, <code>netsh int ip reset</code></td>
+          <td>Connected with no internet, DNS errors, high ping</td>
+          <td>Low (resets TCP/IP stack; reboot needed)</td>
+        </tr>
+        <tr>
+          <td>Update Cache Reset</td>
+          <td>Stop <code>wuauserv</code>/<code>bits</code>, rename <code>SoftwareDistribution</code></td>
+          <td>Stuck updates (<code>0x8007000d</code>, <code>0x80240034</code>)</td>
+          <td>None (clears cached downloads only)</td>
+        </tr>
+        <tr>
+          <td>Restart Explorer</td>
+          <td><code>Stop-Process -Name explorer -Force</code></td>
+          <td>Frozen taskbar, unresponsive desktop &amp; tray icons</td>
+          <td>None (closes open Explorer windows)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why does the generated script run DISM before SFC?</h3>
+  <p>SFC repairs damaged Windows files by copying clean versions from the local component store (WinSxS). Running <code>DISM /RestoreHealth</code> first ensures that source store itself is healthy before <code>sfc /scannow</code> pulls from it.</p>
+
+  <h3>Will resetting SoftwareDistribution delete my personal files or installed apps?</h3>
+  <p>No. <code>C:\Windows\SoftwareDistribution</code> only stores temporary Windows Update downloads and update history logs. Renaming it with a timestamp backup lets Windows 11 rebuild a fresh folder cleanly.</p>
+
+  <h3>Why does Windows block double-clicking a downloaded .ps1 file?</h3>
+  <p>Windows sets the default PowerShell execution policy to <code>Restricted</code> for safety. Either launch it with <code>powershell -ExecutionPolicy Bypass -File ...</code> from an elevated Terminal, or switch this builder to <strong>CMD Batch (.bat)</strong> and right-click &rarr; <em>Run as administrator</em>.</p>
+
+  <h3>Do I need an internet connection to run these repairs?</h3>
+  <p><code>DISM /RestoreHealth</code> uses Windows Update online to download clean replacement files if corruption is found. SFC, Network Reset, Explorer Restart, and Update Cache Reset work completely offline.</p>
+</article>

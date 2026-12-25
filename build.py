@@ -59,8 +59,13 @@ CATEGORY_TO_RSS_FEED: Dict[str, str] = {
 }
 
 CALCULATOR_TO_RSS_FEED: Dict[str, str] = {
+    "vlookup-to-xlookup-converter": "excel",
+    "list-to-csv-cleaner": "excel",
     "percentage-calculator": "excel",
+    "windows-11-repair-script-builder": "windows",
+    "monitor-ppi-scaling-calculator": "windows",
     "pc-power-calculator": "windows",
+    "ai-token-cost-calculator": "ai",
 }
 
 DEFAULT_SITE_URL = os.environ.get("SITE_URL", "https://deskcheatsheet.pages.dev").rstrip("/")
@@ -92,44 +97,175 @@ CATEGORIES: Dict[str, Dict[str, str]] = {
     },
     "calculators": {
         "slug": "calculators",
-        "label": "Calculators",
+        "label": "Free Tools",
         "nav_key": "NAV_CALC",
-        "title": "Interactive Desk Calculators",
-        "short_desc": "Instant client-side calculators for PC electricity cost and multi-mode percentages with matching Excel formulas.",
-        "meta_desc": "Free browser-based calculators for PC power consumption cost and everyday percentage math.",
+        "title": "Free Interactive Desk Tools & Calculators",
+        "short_desc": "Instant browser utilities for VLOOKUP-to-XLOOKUP conversion, CSV list cleaning, Windows 11 repair scripts, monitor PPI scaling, AI token costs, percentages, and PC power.",
+        "meta_desc": "Free zero-bloat browser tools and calculators for Excel formulas, Windows 11 repair scripts, monitor scaling, AI API token costs, and everyday desk math.",
     },
 }
 
-CALCULATORS: List[Dict[str, str]] = [
+CALCULATORS: List[Dict[str, Any]] = [
+    {
+        "title": "VLOOKUP to XLOOKUP Formula Converter",
+        "slug": "vlookup-to-xlookup-converter",
+        "url": "/calculators/vlookup-to-xlookup-converter/",
+        "category": "calculators",
+        "category_label": "Free Tool · Excel",
+        "topic_category": "excel",
+        "rss_feed": "excel",
+        "description": "Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.",
+        "reading_time": "Interactive Tool",
+        "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror",
+        "top_tpl": "tool_vlookup_top.html",
+        "bottom_tpl": "tool_vlookup_bottom.html",
+        "script": "/assets/js/tool-vlookup-xlookup.js",
+        "date": "2026-12-25",
+        "pin_title": "Free VLOOKUP to XLOOKUP Formula Converter",
+        "pin_subtitle": "Paste any legacy VLOOKUP and get an instant modern XLOOKUP formula",
+        "pin_bullets": [
+          "Auto-calculates exact lookup and return column ranges",
+          "Unwraps IFERROR/IFNA into XLOOKUP's built-in fallback",
+          "Shows step-by-step argument mapping with 1-click Copy",
+        ],
+    },
+    {
+        "title": "List to CSV Cleaner & Delimiter Formatter",
+        "slug": "list-to-csv-cleaner",
+        "url": "/calculators/list-to-csv-cleaner/",
+        "category": "calculators",
+        "category_label": "Free Tool · Excel",
+        "topic_category": "excel",
+        "rss_feed": "excel",
+        "description": "Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.",
+        "reading_time": "Interactive Tool",
+        "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join",
+        "top_tpl": "tool_csv_top.html",
+        "bottom_tpl": "tool_csv_bottom.html",
+        "script": "/assets/js/tool-list-csv.js",
+        "date": "2026-12-25",
+        "pin_title": "Free List to CSV Cleaner & Deduplicator Tool",
+        "pin_subtitle": "Clean messy spreadsheets, remove duplicates & format CSV or SQL IN lists",
+        "pin_bullets": [
+          "Remove duplicates, empty rows & extra spaces in 1 click",
+          "Join with commas, semicolons, pipes, tabs, or custom text",
+          "Wrap items in single or double quotes for Excel & SQL",
+        ],
+    },
+    {
+        "title": "Windows 11 Repair Script Builder (PowerShell & CMD)",
+        "slug": "windows-11-repair-script-builder",
+        "url": "/calculators/windows-11-repair-script-builder/",
+        "category": "calculators",
+        "category_label": "Free Tool · Windows 11",
+        "topic_category": "windows-11",
+        "rss_feed": "windows",
+        "description": "Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.",
+        "reading_time": "Interactive Tool",
+        "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer",
+        "top_tpl": "tool_win11_script_top.html",
+        "bottom_tpl": "tool_win11_script_bottom.html",
+        "script": "/assets/js/tool-win11-repair.js",
+        "date": "2026-12-25",
+        "pin_title": "Windows 11 Repair Script Builder (.ps1 & .bat)",
+        "pin_subtitle": "Generate custom SFC, DISM, DNS & Update fix scripts by checkboxes",
+        "pin_bullets": [
+          "Toggle DISM, SFC, Network Reset, Update Cache & Explorer",
+          "Switch cleanly between PowerShell (.ps1) & CMD (.bat)",
+          "Built-in Admin check with 1-click Copy or script download",
+        ],
+    },
+    {
+        "title": "Monitor PPI & Windows 11 Scaling Calculator",
+        "slug": "monitor-ppi-scaling-calculator",
+        "url": "/calculators/monitor-ppi-scaling-calculator/",
+        "category": "calculators",
+        "category_label": "Free Tool · Windows 11",
+        "topic_category": "windows-11",
+        "rss_feed": "windows",
+        "description": "Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24\" 1080p, 27\" 1440p, 32\" 4K, and laptops.",
+        "reading_time": "Interactive Tool",
+        "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina",
+        "top_tpl": "tool_ppi_top.html",
+        "bottom_tpl": "tool_ppi_bottom.html",
+        "script": "/assets/js/tool-monitor-ppi.js",
+        "date": "2026-12-25",
+        "pin_title": "Monitor PPI & Windows 11 Display Scaling Calculator",
+        "pin_subtitle": "Find exact PPI and the sharpest Windows 11 DPI % for any screen",
+        "pin_bullets": [
+          "1-click presets for 24\" 1080p, 27\" 1440p, 32\" 4K & ultrawide",
+          "Recommends optimal Windows 11 scaling (100% to 250%)",
+          "Shows effective desktop workspace, dot pitch & Retina check",
+        ],
+    },
+    {
+        "title": "AI Token Counter & LLM API Cost Calculator",
+        "slug": "ai-token-cost-calculator",
+        "url": "/calculators/ai-token-cost-calculator/",
+        "category": "calculators",
+        "category_label": "Free Tool · AI Prompts",
+        "topic_category": "ai-prompts",
+        "rss_feed": "ai",
+        "description": "Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.",
+        "reading_time": "Interactive Tool",
+        "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words",
+        "top_tpl": "tool_ai_token_top.html",
+        "bottom_tpl": "tool_ai_token_bottom.html",
+        "script": "/assets/js/tool-ai-tokens.js",
+        "date": "2026-12-25",
+        "pin_title": "Free AI Token Counter & LLM API Cost Calculator",
+        "pin_subtitle": "Estimate prompt tokens and compare API costs across top AI models",
+        "pin_bullets": [
+          "Instant word, character & token counts for prose or code",
+          "Live cost table for Gemini, GPT-4o, Claude & DeepSeek",
+          "Projects per-request, 1K-run & monthly API budgets fast",
+        ],
+    },
     {
         "title": "PC Power Consumption & Electricity Cost Calculator",
         "slug": "pc-power-calculator",
         "url": "/calculators/pc-power-calculator/",
         "category": "calculators",
-        "category_label": "Calculators",
+        "category_label": "Free Tool · Windows 11",
+        "topic_category": "windows-11",
+        "rss_feed": "windows",
         "description": "Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.",
         "reading_time": "Interactive Tool",
         "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill",
-        "header_tpl": "calc_pc_header.html",
         "top_tpl": "calc_pc_top.html",
         "bottom_tpl": "calc_pc_bottom.html",
         "script": "/assets/js/calc-pc-power.js",
         "date": "2026-12-24",
+        "pin_title": "PC Power Consumption & Electricity Cost Calculator",
+        "pin_subtitle": "Calculate monthly & yearly PC electricity costs accurately",
+        "pin_bullets": [
+          "1-click presets for Laptop, Office, Gaming & 24/7 Server",
+          "Accounts for 80 PLUS PSU efficiency & monitor draw",
+          "Instant daily, monthly, yearly kWh, bill & CO2 breakdown",
+        ],
     },
     {
         "title": "Percentage Calculator & Excel Formula Helper",
         "slug": "percentage-calculator",
         "url": "/calculators/percentage-calculator/",
         "category": "calculators",
-        "category_label": "Calculators",
+        "category_label": "Free Tool · Excel",
+        "topic_category": "excel",
+        "rss_feed": "excel",
         "description": "Compute X% of Y, share of total, percentage increase/decrease, discounts, markups, and reverse tax with live Excel formulas.",
         "reading_time": "Interactive Tool",
         "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel",
-        "header_tpl": "calc_pct_header.html",
         "top_tpl": "calc_pct_top.html",
         "bottom_tpl": "calc_pct_bottom.html",
         "script": "/assets/js/calc-percentage.js",
         "date": "2026-12-24",
+        "pin_title": "Free Percentage Calculator & Excel Formula Cheat Sheet",
+        "pin_subtitle": "Instant percent math + copy-ready Excel formulas",
+        "pin_bullets": [
+          "Compute X% of Y and share of total in real time",
+          "Instant % increase, decrease, discounts & reverse VAT",
+          "Shows the exact matching Excel formula for every mode",
+        ],
     },
 ]
 
@@ -431,8 +567,10 @@ def build_card_html(item: Dict[str, Any], include_filter_attrs: bool = False) ->
     attrs = ""
     if include_filter_attrs:
         safe_title = html.escape(item["title"] + " " + item.get("keywords", ""))
-        attrs = f' data-directory-card data-category="{html.escape(cat)}" data-title="{safe_title}"'
-    cta = "Open Calculator &rarr;" if cat == "calculators" else "Read Cheat Sheet &rarr;"
+        topic_cat = str(item.get("topic_category") or "")
+        topic_attr = f' data-topic-category="{html.escape(topic_cat)}"' if topic_cat else ""
+        attrs = f' data-directory-card data-category="{html.escape(cat)}"{topic_attr} data-title="{safe_title}"'
+    cta = "Open Tool &rarr;" if cat == "calculators" else "Read Cheat Sheet &rarr;"
     return (
         f'<article class="article-card"{attrs}>'
         '<div class="article-card__top">'
@@ -444,6 +582,33 @@ def build_card_html(item: Dict[str, Any], include_filter_attrs: bool = False) ->
         f'<a class="article-card__cta" href="{html.escape(item["url"])}">{cta}</a>'
         "</article>"
     )
+
+
+def extract_html_faqs(html_text: str) -> List[Tuple[str, str]]:
+    """Extract (question, answer) pairs after a Frequently Asked Questions <h2> in tool templates."""
+    match = re.search(r"<h2[^>]*>[^<]*Frequently Asked Questions[^<]*</h2>(.*)", html_text, flags=re.IGNORECASE | re.DOTALL)
+    if not match:
+        return []
+    faq_chunk = match.group(1)
+    pairs: List[Tuple[str, str]] = []
+    for q_match in re.finditer(r"<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", faq_chunk, flags=re.IGNORECASE | re.DOTALL):
+        q_clean = html.unescape(re.sub(r"<[^>]+>", "", q_match.group(1))).strip()
+        a_clean = html.unescape(re.sub(r"<[^>]+>", "", q_match.group(2))).strip()
+        a_clean = re.sub(r"\s+", " ", a_clean)
+        if q_clean and a_clean:
+            pairs.append((q_clean, a_clean))
+    return pairs
+
+
+def get_related_tools(current_calc: Dict[str, Any], limit: int = 3) -> List[Dict[str, Any]]:
+    """Select up to `limit` related interactive tools, prioritizing same topic_category then deterministic peers."""
+    cur_slug = current_calc["slug"]
+    cur_topic = current_calc.get("topic_category", "")
+    cur_idx = next((idx for idx, c in enumerate(CALCULATORS) if c["slug"] == cur_slug), 0)
+    rotated = CALCULATORS[cur_idx + 1 :] + CALCULATORS[:cur_idx]
+    same_topic = [c for c in rotated if c.get("topic_category") == cur_topic]
+    other_topic = [c for c in rotated if c.get("topic_category") != cur_topic]
+    return (same_topic + other_topic)[:limit]
 
 
 def json_ld_tag(payload: Dict[str, Any]) -> str:
@@ -831,8 +996,22 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                 "CATEGORY_DESCRIPTION": html.escape(info["meta_desc"]),
             },
         )
-        grid_class = "card-grid card-grid--two" if cat_slug == "calculators" else "card-grid"
+        grid_class = "card-grid"
         cards_markup = f'<section class="{grid_class}">' + "\n".join(build_card_html(it) for it in items) + "</section>"
+        cat_tools_markup = ""
+        if cat_slug != "calculators":
+            matching_tools = [c for c in CALCULATORS if c.get("topic_category") == cat_slug]
+            if matching_tools:
+                tool_cards = "\n".join(build_card_html(c) for c in matching_tools)
+                cat_tools_markup = (
+                    '<section style="margin-top:32px;" aria-labelledby="cat-tools-heading">'
+                    '<div class="section-heading">'
+                    f'<h2 id="cat-tools-heading">Free {html.escape(info["label"])} Tools</h2>'
+                    '<a href="/calculators/">All free tools &rarr;</a>'
+                    "</div>"
+                    f'<div class="card-grid">{tool_cards}</div>'
+                    "</section>"
+                )
         render_page(
             rel_path=f"{cat_slug}/index.html",
             canonical_path=f"/{cat_slug}/",
@@ -841,9 +1020,9 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             page_type="category",
             page_header=header_html,
             content_top=cards_markup,
-            content_bottom="",
+            content_bottom=cat_tools_markup,
             active_nav=cat_slug,
-            include_mid_ad=False,
+            include_mid_ad=bool(cat_tools_markup),
             priority="0.8",
         )
 
@@ -951,31 +1130,82 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             lastmod=article["date"],
         )
 
-    # 4. Interactive Calculator pages
+    # 4. Interactive Tool & Calculator pages (universal SEO template)
+    tool_header_tpl = load_template("tool_header.html")
     for calc in CALCULATORS:
-        calc_ld = json_ld_tag(
+        topic_slug = str(calc.get("topic_category") or "excel")
+        topic_label = CATEGORIES.get(topic_slug, CATEGORIES["excel"])["label"]
+        header_html = render_template(
+            tool_header_tpl,
             {
-                "@context": "https://schema.org",
-                "@type": "WebApplication",
-                "name": calc["title"],
-                "url": f"{site_url}{calc['url']}",
-                "applicationCategory": "UtilitiesApplication",
-                "operatingSystem": "All",
-                "description": calc["description"],
-            }
+                "TOPIC_CATEGORY_SLUG": topic_slug,
+                "TOPIC_CATEGORY_LABEL": html.escape(topic_label),
+                "TITLE": html.escape(calc["title"]),
+                "DESCRIPTION": html.escape(calc["description"]),
+            },
         )
+        top_html = load_template(calc["top_tpl"])
+        bottom_prose_html = load_template(calc["bottom_tpl"])
+
+        related_tools = get_related_tools(calc, limit=3)
+        related_tools_html = ""
+        if related_tools:
+            related_cards = "\n".join(build_card_html(rt) for rt in related_tools)
+            related_tools_html = (
+                '<section class="related-section" aria-labelledby="related-tools-heading">'
+                '<h2 id="related-tools-heading">Related Tools</h2>'
+                f'<div class="card-grid">{related_cards}</div>'
+                "</section>"
+            )
+        content_bottom = f"{bottom_prose_html}\n{related_tools_html}"
+
+        calc_ld_blocks = [
+            json_ld_tag(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "WebApplication",
+                    "name": calc["title"],
+                    "url": f"{site_url}{calc['url']}",
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "All",
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                    "description": calc["description"],
+                }
+            )
+        ]
+        tool_faqs = extract_html_faqs(bottom_prose_html)
+        if tool_faqs:
+            calc_ld_blocks.append(
+                json_ld_tag(
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a},
+                            }
+                            for q, a in tool_faqs
+                        ],
+                    }
+                )
+            )
+
         render_page(
             rel_path=f"calculators/{calc['slug']}/index.html",
             canonical_path=calc["url"],
             page_title=f"{calc['title']} | DeskCheatSheet",
             meta_desc=calc["description"],
             page_type="calculator",
-            page_header=load_template(calc["header_tpl"]),
-            content_top=load_template(calc["top_tpl"]),
-            content_bottom=load_template(calc["bottom_tpl"]),
+            page_header=header_html,
+            content_top=top_html,
+            content_bottom=content_bottom,
             active_nav="calculators",
-            structured_data=calc_ld,
+            structured_data="\n  ".join(calc_ld_blocks),
             extra_scripts=f'<script src="{calc["script"]}" defer></script>',
+            include_top_ad=True,
+            include_mid_ad=True,
             priority="0.9",
             lastmod=calc["date"],
         )

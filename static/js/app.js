@@ -136,8 +136,12 @@
 
       cards.forEach(function (card) {
         var cat = card.getAttribute("data-category") || "";
+        var topicCat = card.getAttribute("data-topic-category") || "";
         var title = (card.getAttribute("data-title") || "").toLowerCase();
-        var catOk = activeCategory === "all" || cat === activeCategory;
+        var catOk =
+          activeCategory === "all" ||
+          cat === activeCategory ||
+          (topicCat && topicCat === activeCategory);
         var textOk = !q || title.indexOf(q) !== -1;
         var show = catOk && textOk;
         card.classList.toggle("is-hidden", !show);

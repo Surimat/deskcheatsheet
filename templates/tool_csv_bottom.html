@@ -1,0 +1,62 @@
+<article class="prose-shell prose">
+  <h2>How to Clean Lists and Convert Columns to CSV</h2>
+  <ol>
+    <li><strong>Paste your raw column</strong> directly from Microsoft Excel, Google Sheets, email threads, or CRM exports into the Raw Input box.</li>
+    <li><strong>Select cleaning rules:</strong> Keep <em>Trim spaces</em>, <em>Remove empty lines</em>, and <em>Remove duplicates</em> enabled to strip messy artifacts automatically.</li>
+    <li><strong>Pick your output format:</strong> Choose comma-separated for CSV, single quotes + comma for SQL <code>WHERE id IN (...)</code> queries, or semicolons for European Excel locales.</li>
+    <li><strong>Click Copy Output</strong> or download a UTF-8 <code>.csv</code> file — 100% processed locally in your browser with zero server uploads.</li>
+  </ol>
+
+  <h2>Common List Formatting Examples</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Workflow</th>
+          <th>Delimiter</th>
+          <th>Quotes</th>
+          <th>Sample Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Standard CSV row</td>
+          <td><code>,</code></td>
+          <td>None</td>
+          <td><code>SKU-1042,SKU-1089,SKU-1015,SKU-1120</code></td>
+        </tr>
+        <tr>
+          <td>SQL <code>IN (...)</code> filter</td>
+          <td><code>, </code></td>
+          <td>Single (<code>'...'</code>)</td>
+          <td><code>'SKU-1042', 'SKU-1089', 'SKU-1015', 'SKU-1120'</code></td>
+        </tr>
+        <tr>
+          <td>Quoted CSV / Excel EU</td>
+          <td><code>;</code></td>
+          <td>Double (<code>"..."</code>)</td>
+          <td><code>"SKU-1042";"SKU-1089";"SKU-1015";"SKU-1120"</code></td>
+        </tr>
+        <tr>
+          <td>Clean vertical column</td>
+          <td>New Line</td>
+          <td>None</td>
+          <td>One trimmed, unique item per row</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Is my pasted customer or invoice list uploaded to a server?</h3>
+  <p>No. Every transformation runs entirely in your browser using client-side JavaScript. Your list never leaves your device.</p>
+
+  <h3>How does quote escaping work if an item already contains quotes?</h3>
+  <p>When double quotes are selected, any embedded double quote inside an item is escaped as <code>""</code> (standard RFC 4180 CSV). When single quotes are selected for SQL, embedded single quotes are escaped as <code>''</code>.</p>
+
+  <h3>What is the Excel formula equivalent of this tool?</h3>
+  <p>In Excel 365, you can clean and join a column dynamically with <code>=TEXTJOIN(", ", TRUE, UNIQUE(TRIM(A2:A100)))</code>. See our <a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet</a> for more formulas.</p>
+
+  <h3>Why does Case-Insensitive Dedupe keep the first capitalization?</h3>
+  <p>Keeping the first occurrence preserves your canonical casing (for example, keeping <code>SKU-1042</code> and dropping a later lowercase <code>sku-1042</code>) without distorting brand names or codes.</p>
+</article>

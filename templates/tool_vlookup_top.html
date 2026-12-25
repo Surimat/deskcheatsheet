@@ -1,0 +1,67 @@
+<section class="calc-card" id="vlookup-converter" aria-label="VLOOKUP to XLOOKUP Formula Converter">
+  <div class="preset-row" role="group" aria-label="VLOOKUP example presets">
+    <button type="button" class="preset-btn is-active" data-vl-preset="exact">Basic Exact Match</button>
+    <button type="button" class="preset-btn" data-vl-preset="sheet">Sheet With Spaces</button>
+    <button type="button" class="preset-btn" data-vl-preset="iferror">Wrapped in IFERROR</button>
+    <button type="button" class="preset-btn" data-vl-preset="wholecol">Whole Columns (A:E)</button>
+    <button type="button" class="preset-btn" data-vl-preset="approx">Approximate Tier (TRUE)</button>
+  </div>
+
+  <div class="field">
+    <label for="vl-input">Original Excel VLOOKUP Formula</label>
+    <textarea id="vl-input" class="tool-textarea" rows="3" spellcheck="false">=VLOOKUP(A2, $D$2:$G$100, 3, FALSE)</textarea>
+    <small>Supports standard ranges, absolute <code>$</code> anchors, sheet names like <code>'Price List'!A2:F500</code>, whole columns (<code>A:F</code>), and outer <code>IFERROR</code>/<code>IFNA</code> wrappers.</small>
+  </div>
+
+  <div class="calc-grid" style="margin-top:14px;">
+    <div class="field">
+      <label for="vl-fallback">Custom <code>if_not_found</code> Fallback (Optional)</label>
+      <input type="text" id="vl-fallback" placeholder='e.g. "Not Found" or 0 (leave blank to omit)'>
+      <small>Overrides missing-match output without wrapping in <code>IFERROR()</code>.</small>
+    </div>
+
+    <div class="field" style="justify-content:center;">
+      <label>Range Anchor Options</label>
+      <div class="tool-inline-options" style="margin-top:4px;">
+        <label class="tool-inline-check">
+          <input type="checkbox" id="vl-keep-locks" checked>
+          <span>Preserve <code>$</code> locks from table_array</span>
+        </label>
+      </div>
+      <small>Keeps column/row anchors identical to your original VLOOKUP range.</small>
+    </div>
+  </div>
+
+  <div id="vl-status" class="tool-alert tool-alert--ok" aria-live="polite">
+    Converted cleanly to modern XLOOKUP syntax.
+  </div>
+
+  <div class="tool-output-panel">
+    <div class="tool-output-header">
+      <span class="tool-output-label">Converted XLOOKUP Formula</span>
+      <div class="tool-output-actions">
+        <button type="button" class="tool-btn tool-btn--dark" id="vl-copy-btn">Copy Formula</button>
+      </div>
+    </div>
+    <pre class="tool-code-box" id="vl-output" aria-live="polite">=XLOOKUP(A2, $D$2:$D$100, $F$2:$F$100)</pre>
+  </div>
+
+  <div class="tool-mapping-grid" id="vl-mapping" aria-label="XLOOKUP argument breakdown">
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">1. lookup_value</div>
+      <div class="tool-mapping-item__v" id="vl-map-val">A2</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">2. lookup_array (Col 1)</div>
+      <div class="tool-mapping-item__v" id="vl-map-lookup">$D$2:$D$100</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">3. return_array (Target Col)</div>
+      <div class="tool-mapping-item__v" id="vl-map-return">$F$2:$F$100</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">4–5. if_not_found &amp; match_mode</div>
+      <div class="tool-mapping-item__v" id="vl-map-mode">Exact match (default)</div>
+    </div>
+  </div>
+</section>

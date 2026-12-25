@@ -1,0 +1,61 @@
+<article class="prose-shell prose">
+  <h2>How AI Tokens &amp; API Costs Are Calculated</h2>
+  <ol>
+    <li><strong>Paste your prompt or context document</strong> into the text box above to measure word count, character count, and estimated input tokens immediately.</li>
+    <li><strong>Select the right text profile:</strong> Standard English averages ~4 characters (or ~0.75 words) per token, while JSON, SQL, and non-Latin scripts split into more tokens per character.</li>
+    <li><strong>Set Expected Output Tokens and Monthly Requests:</strong> Output tokens usually cost 3&times; to 8&times; more than input tokens, so sizing response length accurately prevents budget surprises.</li>
+  </ol>
+
+  <h2>Quick Token-to-Text Reference Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Content Size</th>
+          <th>Approx. Words</th>
+          <th>Approx. Characters</th>
+          <th>Estimated Tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Short work email</td>
+          <td>120 words</td>
+          <td>720 chars</td>
+          <td>~165 – 190 tokens</td>
+        </tr>
+        <tr>
+          <td>1-page executive memo</td>
+          <td>500 words</td>
+          <td>3,000 chars</td>
+          <td>~680 – 750 tokens</td>
+        </tr>
+        <tr>
+          <td>30-min meeting transcript</td>
+          <td>4,000 words</td>
+          <td>22,000 chars</td>
+          <td>~5,400 – 5,800 tokens</td>
+        </tr>
+        <tr>
+          <td>Dense JSON / TypeScript file</td>
+          <td>1,000 words</td>
+          <td>9,500 chars</td>
+          <td>~2,900 – 3,200 tokens</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>How accurate is a browser-based token estimate?</h3>
+  <p>For English prose, a blended character-and-word heuristic typically falls within &plusmn;5% to &plusmn;10% of OpenAI <code>o200k_base</code>, Gemini, and Claude BPE tokenizers — accurate enough for prompt sizing and API budgeting without loading megabytes of vocabulary files.</p>
+
+  <h3>Why are output tokens more expensive than input tokens?</h3>
+  <p>Input tokens are processed in parallel during the prefill step, whereas output tokens must be generated sequentially one token at a time using GPU memory bandwidth. Keeping outputs concise (for example, structured JSON or short tables) is the fastest way to cut API spend.</p>
+
+  <h3>How can I reduce monthly LLM API costs by 50% or more?</h3>
+  <p>Route simple classification, extraction, and formatting tasks to fast budget tiers (like Gemini Flash-Lite or GPT-4o mini), enable prompt caching for repeated system instructions, and use asynchronous Batch APIs when replies do not need real-time latency.</p>
+
+  <h3>Does this calculator send my pasted text to OpenAI, Google, or Anthropic?</h3>
+  <p>No. All counting and cost math executes strictly inside your browser tab using vanilla JavaScript with zero external network calls.</p>
+</article>

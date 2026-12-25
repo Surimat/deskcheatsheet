@@ -1,0 +1,130 @@
+<section class="calc-card" id="list-csv-cleaner" aria-label="List to CSV Cleaner and Formatter">
+  <div class="preset-row" role="group" aria-label="Quick formatting presets">
+    <button type="button" class="preset-btn is-active" data-csv-preset="emails">Clean Email / ID List</button>
+    <button type="button" class="preset-btn" data-csv-preset="sql">SQL IN ('a', 'b') Clause</button>
+    <button type="button" class="preset-btn" data-csv-preset="semicolon">Excel Semicolon Quoted</button>
+    <button type="button" class="preset-btn" data-csv-preset="lines">Deduplicated Lines Only</button>
+  </div>
+
+  <div class="tool-split-grid">
+    <div class="field">
+      <label for="csv-input">Raw Input List (Paste column or messy text)</label>
+      <textarea id="csv-input" class="tool-textarea" rows="8" spellcheck="false">  SKU-1042  
+sku-1042
+
+SKU-1089
+  SKU-1015   
+SKU-1089
+
+SKU-1120
+  SKU-1015</textarea>
+    </div>
+
+    <div class="field">
+      <label for="csv-output">Cleaned Output</label>
+      <textarea id="csv-output" class="tool-textarea" rows="8" readonly aria-live="polite"></textarea>
+    </div>
+  </div>
+
+  <div class="calc-grid" style="margin-top:16px;">
+    <div class="field">
+      <label for="csv-split">Input Separator</label>
+      <select id="csv-split">
+        <option value="newline" selected>New Lines (Excel column paste)</option>
+        <option value="comma">Commas (,)</option>
+        <option value="semicolon">Semicolons (;)</option>
+        <option value="auto">New Lines, Commas, or Semicolons</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="csv-delim">Output Join Delimiter</label>
+      <select id="csv-delim">
+        <option value=", " selected>Comma + Space (, )</option>
+        <option value=",">Comma Only (,)</option>
+        <option value=";">Semicolon (;)</option>
+        <option value=" | ">Pipe ( | )</option>
+        <option value="\t">Tab (for Excel rows)</option>
+        <option value="\n">New Line (1 item per line)</option>
+        <option value="custom">Custom Delimiter...</option>
+      </select>
+    </div>
+
+    <div class="field" id="csv-custom-wrap" style="display:none;">
+      <label for="csv-custom-delim">Custom Delimiter Text</label>
+      <input type="text" id="csv-custom-delim" value=" / " placeholder="Enter custom separator">
+    </div>
+
+    <div class="field">
+      <label for="csv-quotes">Wrap Each Item in Quotes</label>
+      <select id="csv-quotes">
+        <option value="none" selected>No Quotes (item)</option>
+        <option value="double">Double Quotes ("item")</option>
+        <option value="single">Single Quotes ('item')</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="csv-sort">Sort Output</label>
+      <select id="csv-sort">
+        <option value="none" selected>Keep Original Order</option>
+        <option value="asc">Sort A &rarr; Z (Natural)</option>
+        <option value="desc">Sort Z &rarr; A (Natural)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tool-inline-options">
+    <label class="tool-inline-check">
+      <input type="checkbox" id="csv-trim" checked>
+      <span>Trim spaces</span>
+    </label>
+    <label class="tool-inline-check">
+      <input type="checkbox" id="csv-collapse">
+      <span>Collapse extra inner spaces</span>
+    </label>
+    <label class="tool-inline-check">
+      <input type="checkbox" id="csv-no-empty" checked>
+      <span>Remove empty lines</span>
+    </label>
+    <label class="tool-inline-check">
+      <input type="checkbox" id="csv-dedup" checked>
+      <span>Remove duplicates</span>
+    </label>
+    <label class="tool-inline-check">
+      <input type="checkbox" id="csv-ci" checked>
+      <span>Case-insensitive dedupe</span>
+    </label>
+  </div>
+
+  <div class="tool-toolbar">
+    <div class="tool-output-actions">
+      <button type="button" class="tool-btn" id="csv-copy-btn">Copy Output</button>
+      <button type="button" class="tool-btn tool-btn--secondary" id="csv-download-btn">Download .csv</button>
+      <button type="button" class="tool-btn tool-btn--secondary" id="csv-clear-btn">Clear</button>
+    </div>
+  </div>
+
+  <div class="results-grid" aria-live="polite">
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Cleaned Items</div>
+      <div class="result-tile__value" id="csv-stat-out">0</div>
+      <div class="result-tile__sub">Ready to paste</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Raw Input Items</div>
+      <div class="result-tile__value" id="csv-stat-in">0</div>
+      <div class="result-tile__sub">Before cleaning</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Duplicates Removed</div>
+      <div class="result-tile__value" id="csv-stat-dupes">0</div>
+      <div class="result-tile__sub">Unique kept</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Blanks Removed</div>
+      <div class="result-tile__value" id="csv-stat-blanks">0</div>
+      <div class="result-tile__sub">Empty rows stripped</div>
+    </div>
+  </div>
+</section>

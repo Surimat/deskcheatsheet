@@ -1,0 +1,79 @@
+<article class="prose-shell prose">
+  <h2>How Monitor PPI &amp; Windows 11 Display Scaling Work</h2>
+  <p><strong>Pixels Per Inch (PPI)</strong> measures how tightly pixels are packed onto your panel. Windows 11 is designed around a baseline density of roughly <strong>96–110 effective PPI</strong>. When a high-resolution monitor pushes physical PPI higher (such as 138 PPI on 32&Prime; 4K or 163 PPI on 27&Prime; 4K), increasing Windows 11 scaling enlarges text and buttons while using those extra pixels to render razor-sharp fonts.</p>
+  <pre><code>PPI = SQRT(Width^2 + Height^2) / Diagonal_Inches
+Dot Pitch (mm) = 25.4 / PPI
+Effective Workspace = (Width / ScaleFactor) × (Height / ScaleFactor)</code></pre>
+
+  <h2>Popular Monitor PPI &amp; Recommended Windows 11 Scaling Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Monitor Spec</th>
+          <th>Resolution</th>
+          <th>PPI</th>
+          <th>Recommended Win 11 Scale</th>
+          <th>Logical Workspace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>24&Prime; Full HD</td>
+          <td>1920 &times; 1080</td>
+          <td>91.8 PPI</td>
+          <td><strong>100%</strong></td>
+          <td>1920 &times; 1080</td>
+        </tr>
+        <tr>
+          <td>27&Prime; QHD</td>
+          <td>2560 &times; 1440</td>
+          <td>108.8 PPI</td>
+          <td><strong>100%</strong> (or 125%)</td>
+          <td>2560 &times; 1440</td>
+        </tr>
+        <tr>
+          <td>34&Prime; Ultrawide QHD</td>
+          <td>3440 &times; 1440</td>
+          <td>109.7 PPI</td>
+          <td><strong>100%</strong></td>
+          <td>3440 &times; 1440</td>
+        </tr>
+        <tr>
+          <td>32&Prime; 4K UHD</td>
+          <td>3840 &times; 2160</td>
+          <td>137.7 PPI</td>
+          <td><strong>150%</strong></td>
+          <td>2560 &times; 1440</td>
+        </tr>
+        <tr>
+          <td>27&Prime; 4K UHD</td>
+          <td>3840 &times; 2160</td>
+          <td>163.2 PPI</td>
+          <td><strong>150%</strong> (or 175%)</td>
+          <td>2560 &times; 1440</td>
+        </tr>
+        <tr>
+          <td>14&Prime; 2.8K Laptop</td>
+          <td>2880 &times; 1800</td>
+          <td>242.6 PPI</td>
+          <td><strong>225%</strong> (or 200%)</td>
+          <td>1280 &times; 800</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Does fractional scaling like 125% or 150% hurt sharpness in Windows 11?</h3>
+  <p>Modern Windows 11 apps (Edge, Office, Chrome, VS Code, Terminal) scale vector fonts cleanly at 125% and 150%. Only very old legacy Win32 programs may look slightly soft; fix those via <em>Right-click app &rarr; Properties &rarr; Compatibility &rarr; Change high DPI settings</em>.</p>
+
+  <h3>Why does 32&Prime; 4K at 150% give the exact same workspace as 27&Prime; 1440p at 100%?</h3>
+  <p>Dividing <code>3840 &times; 2160</code> by <code>1.5</code> produces an effective logical workspace of <code>2560 &times; 1440</code>. You fit the same number of Excel columns and windows on screen, except every letter is rendered with 2.25&times; as many physical pixels.</p>
+
+  <h3>How do I change display scaling in Windows 11 fast?</h3>
+  <p>Press <code>Win + R</code>, type <code>ms-settings:display</code>, press Enter, select your monitor at the top, and adjust the <strong>Scale</strong> dropdown under <em>Scale &amp; layout</em>.</p>
+
+  <h3>What is the Retina distance shown in this calculator?</h3>
+  <p>Retina distance is the viewing distance (<code>3438 / PPI</code> inches) at which individual pixels become indistinguishable to typical 20/20 vision. Sitting at or beyond that distance makes text look print-sharp.</p>
+</article>

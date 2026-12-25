@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLOOKUP to XLOOKUP Formula Converter | DeskCheatSheet</title>
+  <meta name="description" content="Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="VLOOKUP to XLOOKUP Formula Converter | DeskCheatSheet">
+  <meta property="og:description" content="Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VLOOKUP to XLOOKUP Formula Converter", "url": "https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does XLOOKUP omit FALSE for exact matches?", "acceptedAnswer": {"@type": "Answer", "text": "Unlike VLOOKUP (which dangerously defaults to approximate match when the 4th argument is omitted), XLOOKUP defaults to an exact match (match_mode = 0). That makes exact-match formulas shorter and safer."}}, {"@type": "Question", "name": "Why does an approximate VLOOKUP (TRUE) convert to match_mode -1?", "acceptedAnswer": {"@type": "Answer", "text": "VLOOKUP with TRUE (or an omitted 4th argument) searches for an exact match or the next smaller item in a sorted column. In XLOOKUP, -1 reproduces that exact behavior cleanly without requiring ascending sort order."}}, {"@type": "Question", "name": "Does XLOOKUP break if I insert a new column inside my lookup table?", "acceptedAnswer": {"@type": "Answer", "text": "No. Because XLOOKUP references lookup_array and return_array directly instead of counting a static col_index_num, Excel updates the column letters automatically when columns are inserted or reordered."}}, {"@type": "Question", "name": "Which Excel versions support XLOOKUP?", "acceptedAnswer": {"@type": "Answer", "text": "XLOOKUP works in Microsoft 365, Excel 2021, Excel 2024, Excel for the Web, and Google Sheets. If teammates still open files in Excel 2019 or 2016, use our INDEX MATCH Cheat Sheet instead."}}]}</script>
+</head>
+<body class="page-type-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/calculators/">Tools &amp; Calculators</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <div class="tool-header-badges">
+    <span class="badge badge--calculators">Free Online Tool</span>
+    <span class="badge badge--excel">Excel Formulas</span>
+  </div>
+  <h1>VLOOKUP to XLOOKUP Formula Converter</h1>
+  <p class="content-lead">Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.</p>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <section class="calc-card" id="vlookup-converter" aria-label="VLOOKUP to XLOOKUP Formula Converter">
+  <div class="preset-row" role="group" aria-label="VLOOKUP example presets">
+    <button type="button" class="preset-btn is-active" data-vl-preset="exact">Basic Exact Match</button>
+    <button type="button" class="preset-btn" data-vl-preset="sheet">Sheet With Spaces</button>
+    <button type="button" class="preset-btn" data-vl-preset="iferror">Wrapped in IFERROR</button>
+    <button type="button" class="preset-btn" data-vl-preset="wholecol">Whole Columns (A:E)</button>
+    <button type="button" class="preset-btn" data-vl-preset="approx">Approximate Tier (TRUE)</button>
+  </div>
+
+  <div class="field">
+    <label for="vl-input">Original Excel VLOOKUP Formula</label>
+    <textarea id="vl-input" class="tool-textarea" rows="3" spellcheck="false">=VLOOKUP(A2, $D$2:$G$100, 3, FALSE)</textarea>
+    <small>Supports standard ranges, absolute <code>$</code> anchors, sheet names like <code>'Price List'!A2:F500</code>, whole columns (<code>A:F</code>), and outer <code>IFERROR</code>/<code>IFNA</code> wrappers.</small>
+  </div>
+
+  <div class="calc-grid" style="margin-top:14px;">
+    <div class="field">
+      <label for="vl-fallback">Custom <code>if_not_found</code> Fallback (Optional)</label>
+      <input type="text" id="vl-fallback" placeholder='e.g. "Not Found" or 0 (leave blank to omit)'>
+      <small>Overrides missing-match output without wrapping in <code>IFERROR()</code>.</small>
+    </div>
+
+    <div class="field" style="justify-content:center;">
+      <label>Range Anchor Options</label>
+      <div class="tool-inline-options" style="margin-top:4px;">
+        <label class="tool-inline-check">
+          <input type="checkbox" id="vl-keep-locks" checked>
+          <span>Preserve <code>$</code> locks from table_array</span>
+        </label>
+      </div>
+      <small>Keeps column/row anchors identical to your original VLOOKUP range.</small>
+    </div>
+  </div>
+
+  <div id="vl-status" class="tool-alert tool-alert--ok" aria-live="polite">
+    Converted cleanly to modern XLOOKUP syntax.
+  </div>
+
+  <div class="tool-output-panel">
+    <div class="tool-output-header">
+      <span class="tool-output-label">Converted XLOOKUP Formula</span>
+      <div class="tool-output-actions">
+        <button type="button" class="tool-btn tool-btn--dark" id="vl-copy-btn">Copy Formula</button>
+      </div>
+    </div>
+    <pre class="tool-code-box" id="vl-output" aria-live="polite">=XLOOKUP(A2, $D$2:$D$100, $F$2:$F$100)</pre>
+  </div>
+
+  <div class="tool-mapping-grid" id="vl-mapping" aria-label="XLOOKUP argument breakdown">
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">1. lookup_value</div>
+      <div class="tool-mapping-item__v" id="vl-map-val">A2</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">2. lookup_array (Col 1)</div>
+      <div class="tool-mapping-item__v" id="vl-map-lookup">$D$2:$D$100</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">3. return_array (Target Col)</div>
+      <div class="tool-mapping-item__v" id="vl-map-return">$F$2:$F$100</div>
+    </div>
+    <div class="tool-mapping-item">
+      <div class="tool-mapping-item__k">4–5. if_not_found &amp; match_mode</div>
+      <div class="tool-mapping-item__v" id="vl-map-mode">Exact match (default)</div>
+    </div>
+  </div>
+</section>
+
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose">
+  <h2>How to Convert VLOOKUP to XLOOKUP</h2>
+  <ol>
+    <li><strong>Paste your legacy formula</strong> into the input box above — including cross-sheet references, absolute <code>$</code> locks, or outer <code>IFERROR(...)</code> wrappers.</li>
+    <li><strong>Check the mapped columns:</strong> XLOOKUP splits VLOOKUP&rsquo;s single <code>table_array</code> and fragile <code>col_index_num</code> into two independent column ranges: <code>lookup_array</code> (the first column) and <code>return_array</code> (the Nth column).</li>
+    <li><strong>Add an optional fallback:</strong> Type a value like <code>"Not Found"</code> or <code>0</code> to use XLOOKUP&rsquo;s built-in 4th argument instead of nesting <code>IFERROR</code>.</li>
+    <li><strong>Click Copy Formula</strong> and paste directly into Excel 365, Excel 2021, Excel 2024, or Excel for the Web.</li>
+  </ol>
+
+  <h2>VLOOKUP to XLOOKUP Conversion Examples</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Legacy VLOOKUP</th>
+          <th>Modern XLOOKUP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Standard exact match</td>
+          <td><code>=VLOOKUP(A2, $D$2:$G$100, 3, FALSE)</code></td>
+          <td><code>=XLOOKUP(A2, $D$2:$D$100, $F$2:$F$100)</code></td>
+        </tr>
+        <tr>
+          <td>Cross-sheet with spaces</td>
+          <td><code>=VLOOKUP(B5, 'Price List'!$A$2:$F$500, 5, 0)</code></td>
+          <td><code>=XLOOKUP(B5, 'Price List'!$A$2:$A$500, 'Price List'!$E$2:$E$500)</code></td>
+        </tr>
+        <tr>
+          <td>IFERROR fallback unwrapped</td>
+          <td><code>=IFERROR(VLOOKUP(A2, Data!B2:F200, 4, 0), "Missing")</code></td>
+          <td><code>=XLOOKUP(A2, Data!B2:B200, Data!E2:E200, "Missing")</code></td>
+        </tr>
+        <tr>
+          <td>Whole-column range</td>
+          <td><code>=VLOOKUP(E2, Sheet2!A:D, 4, FALSE)</code></td>
+          <td><code>=XLOOKUP(E2, Sheet2!A:A, Sheet2!D:D)</code></td>
+        </tr>
+        <tr>
+          <td>Approximate bracket lookup</td>
+          <td><code>=VLOOKUP(C2, $H$2:$I$10, 2, TRUE)</code></td>
+          <td><code>=XLOOKUP(C2, $H$2:$H$10, $I$2:$I$10, , -1)</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why does XLOOKUP omit FALSE for exact matches?</h3>
+  <p>Unlike VLOOKUP (which dangerously defaults to approximate match when the 4th argument is omitted), XLOOKUP defaults to an exact match (<code>match_mode = 0</code>). That makes exact-match formulas shorter and safer.</p>
+
+  <h3>Why does an approximate VLOOKUP (TRUE) convert to match_mode -1?</h3>
+  <p>VLOOKUP with <code>TRUE</code> (or an omitted 4th argument) searches for an exact match or the next smaller item in a sorted column. In XLOOKUP, <code>-1</code> reproduces that exact behavior cleanly without requiring ascending sort order.</p>
+
+  <h3>Does XLOOKUP break if I insert a new column inside my lookup table?</h3>
+  <p>No. Because XLOOKUP references <code>lookup_array</code> and <code>return_array</code> directly instead of counting a static <code>col_index_num</code>, Excel updates the column letters automatically when columns are inserted or reordered.</p>
+
+  <h3>Which Excel versions support XLOOKUP?</h3>
+  <p>XLOOKUP works in Microsoft 365, Excel 2021, Excel 2024, Excel for the Web, and Google Sheets. If teammates still open files in Excel 2019 or 2016, use our <a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet</a> instead.</p>
+</article>
+
+<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Excel</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/list-to-csv-cleaner/">List to CSV Cleaner &amp; Delimiter Formatter</a></h3><p>Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.</p><a class="article-card__cta" href="/calculators/list-to-csv-cleaner/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Excel</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/percentage-calculator/">Percentage Calculator &amp; Excel Formula Helper</a></h3><p>Compute X% of Y, share of total, percentage increase/decrease, discounts, markups, and reverse tax with live Excel formulas.</p><a class="article-card__cta" href="/calculators/percentage-calculator/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-repair-script-builder/">Windows 11 Repair Script Builder (PowerShell &amp; CMD)</a></h3><p>Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.</p><a class="article-card__cta" href="/calculators/windows-11-repair-script-builder/">Open Tool &rarr;</a></article></div></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/tool-vlookup-xlookup.js" defer></script>
+</body>
+</html>

@@ -144,10 +144,50 @@
     "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"
   },
   {
+    "title": "VLOOKUP to XLOOKUP Formula Converter",
+    "url": "/calculators/vlookup-to-xlookup-converter/",
+    "category": "calculators",
+    "category_label": "Free Tool · Excel",
+    "reading_time": "Interactive Tool",
+    "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"
+  },
+  {
+    "title": "List to CSV Cleaner & Delimiter Formatter",
+    "url": "/calculators/list-to-csv-cleaner/",
+    "category": "calculators",
+    "category_label": "Free Tool · Excel",
+    "reading_time": "Interactive Tool",
+    "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"
+  },
+  {
+    "title": "Windows 11 Repair Script Builder (PowerShell & CMD)",
+    "url": "/calculators/windows-11-repair-script-builder/",
+    "category": "calculators",
+    "category_label": "Free Tool · Windows 11",
+    "reading_time": "Interactive Tool",
+    "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"
+  },
+  {
+    "title": "Monitor PPI & Windows 11 Scaling Calculator",
+    "url": "/calculators/monitor-ppi-scaling-calculator/",
+    "category": "calculators",
+    "category_label": "Free Tool · Windows 11",
+    "reading_time": "Interactive Tool",
+    "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"
+  },
+  {
+    "title": "AI Token Counter & LLM API Cost Calculator",
+    "url": "/calculators/ai-token-cost-calculator/",
+    "category": "calculators",
+    "category_label": "Free Tool · AI Prompts",
+    "reading_time": "Interactive Tool",
+    "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"
+  },
+  {
     "title": "PC Power Consumption & Electricity Cost Calculator",
     "url": "/calculators/pc-power-calculator/",
     "category": "calculators",
-    "category_label": "Calculators",
+    "category_label": "Free Tool · Windows 11",
     "reading_time": "Interactive Tool",
     "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"
   },
@@ -155,7 +195,7 @@
     "title": "Percentage Calculator & Excel Formula Helper",
     "url": "/calculators/percentage-calculator/",
     "category": "calculators",
-    "category_label": "Calculators",
+    "category_label": "Free Tool · Excel",
     "reading_time": "Interactive Tool",
     "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"
   }

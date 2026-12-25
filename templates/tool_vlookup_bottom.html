@@ -1,0 +1,62 @@
+<article class="prose-shell prose">
+  <h2>How to Convert VLOOKUP to XLOOKUP</h2>
+  <ol>
+    <li><strong>Paste your legacy formula</strong> into the input box above — including cross-sheet references, absolute <code>$</code> locks, or outer <code>IFERROR(...)</code> wrappers.</li>
+    <li><strong>Check the mapped columns:</strong> XLOOKUP splits VLOOKUP&rsquo;s single <code>table_array</code> and fragile <code>col_index_num</code> into two independent column ranges: <code>lookup_array</code> (the first column) and <code>return_array</code> (the Nth column).</li>
+    <li><strong>Add an optional fallback:</strong> Type a value like <code>"Not Found"</code> or <code>0</code> to use XLOOKUP&rsquo;s built-in 4th argument instead of nesting <code>IFERROR</code>.</li>
+    <li><strong>Click Copy Formula</strong> and paste directly into Excel 365, Excel 2021, Excel 2024, or Excel for the Web.</li>
+  </ol>
+
+  <h2>VLOOKUP to XLOOKUP Conversion Examples</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Legacy VLOOKUP</th>
+          <th>Modern XLOOKUP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Standard exact match</td>
+          <td><code>=VLOOKUP(A2, $D$2:$G$100, 3, FALSE)</code></td>
+          <td><code>=XLOOKUP(A2, $D$2:$D$100, $F$2:$F$100)</code></td>
+        </tr>
+        <tr>
+          <td>Cross-sheet with spaces</td>
+          <td><code>=VLOOKUP(B5, 'Price List'!$A$2:$F$500, 5, 0)</code></td>
+          <td><code>=XLOOKUP(B5, 'Price List'!$A$2:$A$500, 'Price List'!$E$2:$E$500)</code></td>
+        </tr>
+        <tr>
+          <td>IFERROR fallback unwrapped</td>
+          <td><code>=IFERROR(VLOOKUP(A2, Data!B2:F200, 4, 0), "Missing")</code></td>
+          <td><code>=XLOOKUP(A2, Data!B2:B200, Data!E2:E200, "Missing")</code></td>
+        </tr>
+        <tr>
+          <td>Whole-column range</td>
+          <td><code>=VLOOKUP(E2, Sheet2!A:D, 4, FALSE)</code></td>
+          <td><code>=XLOOKUP(E2, Sheet2!A:A, Sheet2!D:D)</code></td>
+        </tr>
+        <tr>
+          <td>Approximate bracket lookup</td>
+          <td><code>=VLOOKUP(C2, $H$2:$I$10, 2, TRUE)</code></td>
+          <td><code>=XLOOKUP(C2, $H$2:$H$10, $I$2:$I$10, , -1)</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3>Why does XLOOKUP omit FALSE for exact matches?</h3>
+  <p>Unlike VLOOKUP (which dangerously defaults to approximate match when the 4th argument is omitted), XLOOKUP defaults to an exact match (<code>match_mode = 0</code>). That makes exact-match formulas shorter and safer.</p>
+
+  <h3>Why does an approximate VLOOKUP (TRUE) convert to match_mode -1?</h3>
+  <p>VLOOKUP with <code>TRUE</code> (or an omitted 4th argument) searches for an exact match or the next smaller item in a sorted column. In XLOOKUP, <code>-1</code> reproduces that exact behavior cleanly without requiring ascending sort order.</p>
+
+  <h3>Does XLOOKUP break if I insert a new column inside my lookup table?</h3>
+  <p>No. Because XLOOKUP references <code>lookup_array</code> and <code>return_array</code> directly instead of counting a static <code>col_index_num</code>, Excel updates the column letters automatically when columns are inserted or reordered.</p>
+
+  <h3>Which Excel versions support XLOOKUP?</h3>
+  <p>XLOOKUP works in Microsoft 365, Excel 2021, Excel 2024, Excel for the Web, and Google Sheets. If teammates still open files in Excel 2019 or 2016, use our <a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet</a> instead.</p>
+</article>

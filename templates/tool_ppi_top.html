@@ -1,0 +1,78 @@
+<section class="calc-card" id="monitor-ppi-calc" aria-label="Monitor PPI and Windows 11 Scaling Calculator">
+  <div class="preset-row" role="group" aria-label="Popular monitor presets">
+    <button type="button" class="preset-btn" data-ppi-preset="24-1080">24&Prime; 1080p</button>
+    <button type="button" class="preset-btn is-active" data-ppi-preset="27-1440">27&Prime; 1440p</button>
+    <button type="button" class="preset-btn" data-ppi-preset="32-4k">32&Prime; 4K</button>
+    <button type="button" class="preset-btn" data-ppi-preset="27-4k">27&Prime; 4K</button>
+    <button type="button" class="preset-btn" data-ppi-preset="34-uw">34&Prime; 1440p Ultrawide</button>
+    <button type="button" class="preset-btn" data-ppi-preset="14-28k">14&Prime; 2.8K Laptop</button>
+    <button type="button" class="preset-btn" data-ppi-preset="156-1080">15.6&Prime; 1080p Laptop</button>
+  </div>
+
+  <div class="calc-grid">
+    <div class="field">
+      <label for="ppi-diag">Screen Diagonal (Inches)</label>
+      <input type="number" id="ppi-diag" value="27" min="5" max="120" step="0.1">
+      <small>Measured diagonally across the viewable panel (e.g. 24, 27, 32, 15.6).</small>
+    </div>
+
+    <div class="field">
+      <label for="ppi-width">Horizontal Resolution (Width px)</label>
+      <input type="number" id="ppi-width" value="2560" min="320" max="15360" step="1">
+      <small>Common widths: 1920 (FHD), 2560 (QHD), 3440 (UWQHD), 3840 (4K).</small>
+    </div>
+
+    <div class="field">
+      <label for="ppi-height">Vertical Resolution (Height px)</label>
+      <input type="number" id="ppi-height" value="1440" min="240" max="8640" step="1">
+      <small>Common heights: 1080 (FHD), 1440 (QHD), 1600 (16:10), 2160 (4K).</small>
+    </div>
+
+    <div class="field">
+      <label for="ppi-dist">Viewing Distance (cm)</label>
+      <input type="number" id="ppi-dist" value="65" min="20" max="300" step="5">
+      <small>Typical desk distance is 55–75 cm (~22–30 inches).</small>
+    </div>
+  </div>
+
+  <div class="results-grid" aria-live="polite">
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Pixel Density</div>
+      <div class="result-tile__value" id="ppi-res-ppi">108.8 PPI</div>
+      <div class="result-tile__sub" id="ppi-res-pitch">0.233 mm dot pitch</div>
+    </div>
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Win 11 Scaling</div>
+      <div class="result-tile__value" id="ppi-res-scale">100%</div>
+      <div class="result-tile__sub" id="ppi-res-logical">2560 &times; 1440 logical</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Physical Size</div>
+      <div class="result-tile__value" id="ppi-res-size">23.5&Prime; &times; 13.2&Prime;</div>
+      <div class="result-tile__sub" id="ppi-res-cm">59.8 &times; 33.6 cm</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Sharpness &amp; Ratio</div>
+      <div class="result-tile__value" id="ppi-res-ratio">16:9</div>
+      <div class="result-tile__sub" id="ppi-res-retina">3.69 MP &middot; Sharp</div>
+    </div>
+  </div>
+
+  <div class="tool-alert tool-alert--info" id="ppi-advice" aria-live="polite">
+    Windows 11 recommendation: Set Display Scale to 100% in Settings &rarr; System &rarr; Display for crisp 1:1 text rendering.
+  </div>
+
+  <div class="tool-table-wrap">
+    <table class="tool-table" aria-label="Windows 11 scaling comparison for your monitor">
+      <thead>
+        <tr>
+          <th>Windows 11 Scale</th>
+          <th>Effective Workspace</th>
+          <th>Effective UI PPI</th>
+          <th>Readability Note</th>
+        </tr>
+      </thead>
+      <tbody id="ppi-scale-tbody"></tbody>
+    </table>
+  </div>
+</section>

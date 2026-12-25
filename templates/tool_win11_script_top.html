@@ -1,0 +1,97 @@
+<section class="calc-card" id="win11-script-builder" aria-label="Windows 11 Repair Script Builder">
+  <div class="tool-mode-tabs" role="tablist" aria-label="Script output format">
+    <button type="button" class="tool-tab-btn is-active" data-w11-mode="ps1" role="tab" aria-selected="true">PowerShell (.ps1)</button>
+    <button type="button" class="tool-tab-btn" data-w11-mode="bat" role="tab" aria-selected="false">CMD Batch (.bat)</button>
+  </div>
+
+  <div class="preset-row" role="group" aria-label="Quick repair scenarios">
+    <button type="button" class="preset-btn is-active" data-w11-preset="standard">Standard System Fix</button>
+    <button type="button" class="preset-btn" data-w11-preset="update">Windows Update Fix</button>
+    <button type="button" class="preset-btn" data-w11-preset="network">Network &amp; DNS Reset</button>
+    <button type="button" class="preset-btn" data-w11-preset="explorer">Frozen Taskbar / UI</button>
+    <button type="button" class="preset-btn" data-w11-preset="full">Full Maintenance Suite</button>
+  </div>
+
+  <div class="tool-check-grid" role="group" aria-label="Select Windows 11 repair tasks">
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-dism" checked>
+      <span>
+        <span class="tool-check-card__title">DISM Image Repair</span>
+        <span class="tool-check-card__desc">Runs <code>DISM /Online /Cleanup-Image /RestoreHealth</code> before SFC.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-sfc" checked>
+      <span>
+        <span class="tool-check-card__title">System File Checker (SFC)</span>
+        <span class="tool-check-card__desc">Scans and repairs corrupted Windows files via <code>sfc /scannow</code>.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-network">
+      <span>
+        <span class="tool-check-card__title">Network, DNS &amp; Winsock Reset</span>
+        <span class="tool-check-card__desc">Flushes DNS cache and resets Winsock &amp; TCP/IP stack.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-wupdate">
+      <span>
+        <span class="tool-check-card__title">Reset Windows Update Cache</span>
+        <span class="tool-check-card__desc">Stops update services, renames <code>SoftwareDistribution</code> &amp; <code>catroot2</code> safely.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-explorer" checked>
+      <span>
+        <span class="tool-check-card__title">Restart Windows Explorer</span>
+        <span class="tool-check-card__desc">Fixes frozen taskbar, Start menu, and stuck desktop shell.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-spooler">
+      <span>
+        <span class="tool-check-card__title">Reset Print Spooler Queue</span>
+        <span class="tool-check-card__desc">Clears stuck print jobs and restarts the Spooler service.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-store">
+      <span>
+        <span class="tool-check-card__title">Reset Microsoft Store Cache</span>
+        <span class="tool-check-card__desc">Runs <code>wsreset.exe</code> to fix stuck Store app downloads.</span>
+      </span>
+    </label>
+
+    <label class="tool-check-card">
+      <input type="checkbox" id="w11-admin" checked>
+      <span>
+        <span class="tool-check-card__title">Require Administrator Check</span>
+        <span class="tool-check-card__desc">Stops early with a clear warning if not launched as Admin.</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="tool-pill-meta" aria-live="polite">
+    <span class="tool-pill tool-pill--accent" id="w11-meta-count">3 repair tasks selected</span>
+    <span class="tool-pill" id="w11-meta-reboot">Reboot: Optional</span>
+    <span class="tool-pill" id="w11-meta-format">Format: PowerShell (.ps1)</span>
+  </div>
+
+  <div class="tool-output-panel">
+    <div class="tool-output-header">
+      <span class="tool-output-label" id="w11-out-filename">windows-11-repair.ps1</span>
+      <div class="tool-output-actions">
+        <button type="button" class="tool-btn tool-btn--dark" id="w11-copy-btn">Copy Script</button>
+        <button type="button" class="tool-btn" id="w11-download-btn">Download .ps1</button>
+      </div>
+    </div>
+    <pre class="tool-code-box tool-code-box--nowrap" id="w11-script-preview" aria-live="polite"></pre>
+  </div>
+</section>

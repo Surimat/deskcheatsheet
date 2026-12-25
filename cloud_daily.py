@@ -77,31 +77,6 @@ FEED_CONFIG: Dict[str, Dict[str, str]] = {
     },
 }
 
-CALCULATOR_PIN_DATA: Dict[str, Dict[str, Any]] = {
-    "percentage-calculator": {
-        "rss_feed": "excel",
-        "category": "calculators",
-        "subtitle": "Instant percent math + copy-ready Excel formulas",
-        "pin_title": "Free Percentage Calculator & Excel Formula Cheat Sheet",
-        "pin_bullets": [
-            "Compute X% of Y and share of total in real time",
-            "Instant % increase, decrease, discounts & reverse VAT",
-            "Shows the exact matching Excel formula for every mode",
-        ],
-    },
-    "pc-power-calculator": {
-        "rss_feed": "windows",
-        "category": "calculators",
-        "subtitle": "Calculate monthly & yearly PC electricity costs accurately",
-        "pin_title": "PC Power Consumption & Electricity Cost Calculator",
-        "pin_bullets": [
-            "1-click presets for Laptop, Office, Gaming & 24/7 Server",
-            "Accounts for 80 PLUS PSU efficiency & monitor draw",
-            "Instant daily, monthly, yearly kWh, bill & CO2 breakdown",
-        ],
-    },
-}
-
 ARTICLE_SCHEMA: Dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -681,6 +656,8 @@ def collect_unpublished_candidates(published_slugs: Set[str], site_url: str) -> 
                 {
                     "slug": slug,
                     "category": category,
+                    "pin_theme": category,
+                    "is_tool": False,
                     "rss_feed": feed_key,
                     "article_title": title,
                     "pin_title": title,
@@ -688,32 +665,35 @@ def collect_unpublished_candidates(published_slugs: Set[str], site_url: str) -> 
                     "description": description,
                     "bullets": bullets,
                     "article_url": f"{site_url}/articles/{slug}/",
-                    "priority": (is_generated, 0, date_str, slug),
+                    # Priority tier 1 for starter articles, tier 2 for Gemini articles (after interactive tools)
+                    "priority": (1 + is_generated, 0, date_str, slug),
                 }
             )
 
-    # 2. Interactive calculators distributed into matching feeds
-    for calc in build.CALCULATORS:
+    # 2. Interactive tools & calculators: highest priority (tier 0) in their matching category RSS feeds
+    for tool_idx, calc in enumerate(build.CALCULATORS):
         slug = calc["slug"]
         if slug in published_slugs:
             continue
-        pin_meta = CALCULATOR_PIN_DATA.get(slug)
-        if not pin_meta:
+        feed_key = str(calc.get("rss_feed") or build.CALCULATOR_TO_RSS_FEED.get(slug) or "")
+        if feed_key not in buckets:
             continue
-        feed_key = pin_meta["rss_feed"]
+        topic_cat = str(calc.get("topic_category") or "calculators")
         buckets[feed_key].append(
             {
                 "slug": slug,
                 "category": "calculators",
+                "pin_theme": topic_cat,
+                "is_tool": True,
                 "rss_feed": feed_key,
                 "article_title": calc["title"],
-                "pin_title": pin_meta["pin_title"],
-                "subtitle": pin_meta["subtitle"],
+                "pin_title": str(calc.get("pin_title") or calc["title"]),
+                "subtitle": str(calc.get("pin_subtitle") or calc["description"]),
                 "description": calc["description"],
-                "bullets": pin_meta["pin_bullets"],
+                "bullets": list(calc.get("pin_bullets") or []),
                 "article_url": f"{site_url}{calc['url']}",
-                # Priority: right alongside starter articles (before Gemini-generated articles)
-                "priority": (0, 1, calc.get("date", "2026-12-24"), slug),
+                # Priority tier 0: unpublished tools always publish ahead of regular articles
+                "priority": (0, tool_idx, str(calc.get("date") or "2026-12-25"), slug),
             }
         )
 
@@ -756,16 +736,22 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
 
         pin_path = render_pin.render_pin_card(
             title=item["pin_title"],
-            category=item["category"],
+            category=item.get("pin_theme") or item["category"],
             bullets=item["bullets"],
             slug=slug,
             subtitle=item["subtitle"],
             site_domain=domain,
+            is_tool=bool(item.get("is_tool")),
         )
 
         pub_dt = base_now + datetime.timedelta(seconds=idx)
         pub_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-        seo_desc = f"{item['description']} Save this cheat sheet for fast desk reference! {feed_cfg['hashtags']}"
+        cta_tail = (
+            "Try this free browser tool now — no sign-up required!"
+            if item.get("is_tool")
+            else "Save this cheat sheet for fast desk reference!"
+        )
+        seo_desc = f"{item['description']} {cta_tail} {feed_cfg['hashtags']}"
 
         record = {
             "slug": slug,

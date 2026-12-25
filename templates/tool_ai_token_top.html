@@ -1,0 +1,82 @@
+<section class="calc-card" id="ai-token-calc" aria-label="AI Token Counter and API Cost Calculator">
+  <div class="preset-row" role="group" aria-label="Sample prompt presets">
+    <button type="button" class="preset-btn is-active" data-tok-preset="email">Work Email Prompt</button>
+    <button type="button" class="preset-btn" data-tok-preset="meeting">Meeting Summary Notes</button>
+    <button type="button" class="preset-btn" data-tok-preset="code">Code &amp; JSON Review</button>
+    <button type="button" class="preset-btn" data-tok-preset="report">Long Analyst Prompt</button>
+  </div>
+
+  <div class="field">
+    <label for="tok-input">Paste Prompt, Transcript, or Document Text</label>
+    <textarea id="tok-input" class="tool-textarea tool-textarea--prose" rows="7">Act as a senior operations analyst. Summarize the attached weekly project notes into a 1-page executive update with three sections: (1) Wins &amp; Completed Milestones, (2) Blocked Items with Owner &amp; Target Date, and (3) Decisions Needed This Week. Keep every bullet under 18 words, preserve exact metrics, and flag missing dates as [VERIFY DATE].</textarea>
+    <small>Processed 100% locally in your browser — your text is never sent to any server.</small>
+  </div>
+
+  <div class="calc-grid" style="margin-top:14px;">
+    <div class="field">
+      <label for="tok-mode">Text Type (Tokenizer Heuristic)</label>
+      <select id="tok-mode">
+        <option value="english" selected>English Prose (~4.0 chars / token)</option>
+        <option value="code">Code, SQL &amp; JSON (~3.2 chars / token)</option>
+        <option value="multilingual">Multilingual / Non-Latin (~2.4 chars / token)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="tok-output">Expected Output Tokens per Reply</label>
+      <input type="number" id="tok-output" value="500" min="0" max="200000" step="50">
+      <small>500 tokens &approx; 375 English words (1 short memo or table).</small>
+    </div>
+
+    <div class="field">
+      <label for="tok-requests">Monthly API Requests</label>
+      <input type="number" id="tok-requests" value="1000" min="1" max="10000000" step="100">
+      <small>Estimate total monthly bill at your planned request volume.</small>
+    </div>
+
+    <div class="field" style="justify-content:flex-end;">
+      <div class="tool-output-actions">
+        <button type="button" class="tool-btn tool-btn--secondary" id="tok-clear-btn">Clear Text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-grid" aria-live="polite">
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Est. Input Tokens</div>
+      <div class="result-tile__value" id="tok-res-tokens">0</div>
+      <div class="result-tile__sub" id="tok-res-range">&plusmn;10% tokenizer range</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Words</div>
+      <div class="result-tile__value" id="tok-res-words">0</div>
+      <div class="result-tile__sub" id="tok-res-lines">0 lines</div>
+    </div>
+    <div class="result-tile">
+      <div class="result-tile__label">Characters</div>
+      <div class="result-tile__value" id="tok-res-chars">0</div>
+      <div class="result-tile__sub" id="tok-res-nospace">0 without spaces</div>
+    </div>
+    <div class="result-tile result-tile--highlight">
+      <div class="result-tile__label">Monthly Volume</div>
+      <div class="result-tile__value" id="tok-res-monthly-tok">0K</div>
+      <div class="result-tile__sub" id="tok-res-total-req">In + Out tokens/mo</div>
+    </div>
+  </div>
+
+  <div class="tool-table-wrap">
+    <table class="tool-table" aria-label="LLM API cost comparison table">
+      <thead>
+        <tr>
+          <th>Model (Standard API Tier)</th>
+          <th>Rate / 1M Tokens (In / Out)</th>
+          <th>Cost / Request</th>
+          <th>Cost / 1,000 Req</th>
+          <th>Est. Monthly Cost</th>
+        </tr>
+      </thead>
+      <tbody id="tok-cost-tbody"></tbody>
+    </table>
+  </div>
+  <p style="margin:10px 0 0;font-size:0.8rem;color:var(--ink-muted);">Reference standard text API rates (USD per 1M input / output tokens). Cached prompts, batch APIs (typically 50% off), and reasoning tokens can change final invoices — confirm current pricing on each provider&rsquo;s pricing page.</p>
+</section>
