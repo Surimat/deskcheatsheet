@@ -719,14 +719,20 @@ def build_rss_feeds(site_url: str) -> Dict[str, int]:
 INDEXNOW_KEY_PATTERN = re.compile(r"^[0-9a-fA-F]{32}\.txt$")
 
 
+ROOT_PASSTHROUGH_FILES = {"_headers", "_redirects"}
+
+
 def copy_indexnow_key_files() -> List[str]:
-    """Copy 32-char hex IndexNow key files from static/ into root dist/."""
+    """Copy 32-char hex IndexNow key files and Cloudflare Pages _headers/_redirects from static/ into root dist/."""
     copied: List[str] = []
     if STATIC_DIR.exists():
-        for txt_path in sorted(STATIC_DIR.iterdir()):
-            if txt_path.is_file() and INDEXNOW_KEY_PATTERN.fullmatch(txt_path.name):
-                shutil.copy2(txt_path, DIST_DIR / txt_path.name)
-                copied.append(txt_path.name)
+        for path in sorted(STATIC_DIR.iterdir()):
+            if not path.is_file():
+                continue
+            if INDEXNOW_KEY_PATTERN.fullmatch(path.name) or path.name in ROOT_PASSTHROUGH_FILES:
+                shutil.copy2(path, DIST_DIR / path.name)
+                if INDEXNOW_KEY_PATTERN.fullmatch(path.name):
+                    copied.append(path.name)
     return copied
 
 
@@ -740,17 +746,21 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     articles = load_articles()
     load_tools_registry()
 
-    # Clean dist/ and copy static assets (excluding root-level IndexNow key .txt files)
+    # Clean dist/ and copy static assets (excluding root-level IndexNow key .txt and _headers/_redirects files)
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     if STATIC_DIR.exists():
-        def _ignore_indexnow_keys(src_dir: str, names: List[str]) -> List[str]:
+        def _ignore_root_special_files(src_dir: str, names: List[str]) -> List[str]:
             if Path(src_dir).resolve() == STATIC_DIR.resolve():
-                return [n for n in names if INDEXNOW_KEY_PATTERN.fullmatch(n)]
+                return [
+                    n
+                    for n in names
+                    if INDEXNOW_KEY_PATTERN.fullmatch(n) or n in ROOT_PASSTHROUGH_FILES
+                ]
             return []
 
-        shutil.copytree(STATIC_DIR, DIST_DIR / "assets", ignore=_ignore_indexnow_keys)
+        shutil.copytree(STATIC_DIR, DIST_DIR / "assets", ignore=_ignore_root_special_files)
     indexnow_keys = copy_indexnow_key_files()
 
     # Build unified search index (articles + calculators)
