@@ -56,6 +56,7 @@ PUBLISHED_PATH = BASE_DIR / "published_pins.json"
 TOPICS_QUEUE_PATH = BASE_DIR / "topics_queue.json"
 TOOLS_QUEUE_PATH = BASE_DIR / "tools_queue.json"
 TOOLS_REGISTRY_PATH = BASE_DIR / "tools_registry.json"
+DAILY_REPORT_PATH = BASE_DIR / "daily_report.json"
 
 MIN_ARTICLE_WORDS = 600
 MAX_VALIDATION_RETRIES = 2  # 1 initial attempt + up to 2 retries = 3 total attempts
@@ -330,6 +331,13 @@ def load_tools_registry_raw() -> Dict[str, Any]:
 def save_tools_registry_raw(data: Dict[str, Any]) -> None:
     TOOLS_REGISTRY_PATH.write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
+def save_daily_report(report: Dict[str, Any]) -> None:
+    DAILY_REPORT_PATH.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
@@ -889,6 +897,8 @@ def _generate_articles_for_categories(
     topics_queue: Dict[str, Any],
     categories: List[str],
     existing_slugs: Set[str],
+    site_url: str,
+    report: Dict[str, Any],
 ) -> List[Path]:
     created_paths: List[Path] = []
     pass1_system = (
@@ -907,7 +917,10 @@ def _generate_articles_for_categories(
     for category in categories:
         topic = select_next_queue_topic(topics_queue, category, existing_slugs)
         if not topic:
+            msg = f"В topics_queue.json закончились неиспользованные темы для категории '{category}'."
             print(f"[Queue] No unused topics remaining in topics_queue.json for '{category}' — skipping article.")
+            report["warnings"].append(msg)
+            report["articles"].append({"status": "skipped", "category": category, "reason": "очередь пуста"})
             continue
 
         target_slug = build.slugify(str(topic["slug"]))
@@ -916,8 +929,11 @@ def _generate_articles_for_categories(
         previous_errors: Optional[List[str]] = None
         accepted_slug: Optional[str] = None
         accepted_markdown: Optional[str] = None
+        accepted_title: str = str(topic["title"])
+        used_attempts = 0
 
         for attempt in range(1, max_attempts + 1):
+            used_attempts = attempt
             print(f"[Gemini] Article ({category}) Attempt {attempt}/{max_attempts} — Pass 1 (Draft)...")
             draft_data, p1_model = _call_gemini_json(
                 client=client,
@@ -929,6 +945,7 @@ def _generate_articles_for_categories(
             )
             if not draft_data:
                 print(f"[Gemini] Article Pass 1 failed for '{topic['id']}' across fallback models.")
+                previous_errors = ["Gemini API не вернул ответ на Pass 1"]
                 break
 
             draft_data["slug"] = target_slug
@@ -956,6 +973,7 @@ def _generate_articles_for_categories(
             if is_valid:
                 accepted_slug = slug
                 accepted_markdown = full_md
+                accepted_title = str(final_data.get("title") or topic["title"])
                 print(f"[Validator] PASS article ({category}) -> {slug} (attempt {attempt}/{max_attempts})")
                 break
 
@@ -975,10 +993,34 @@ def _generate_articles_for_categories(
             topic["generated_slug"] = accepted_slug
             save_topics_queue(topics_queue)
             print(f"[Queue] Marked article topic '{topic['id']}' as used -> {md_path.name}")
+            report["articles"].append(
+                {
+                    "status": "published",
+                    "category": category,
+                    "id": topic.get("id", ""),
+                    "title": accepted_title,
+                    "slug": accepted_slug,
+                    "url": f"{site_url}/articles/{accepted_slug}/",
+                    "attempts": used_attempts,
+                }
+            )
         else:
+            fail_reason = "; ".join((previous_errors or ["не прошла автовалидацию"])[:2])
             print(
                 f"[Gemini] Skipped article '{topic['id']}' ({category}) after validation retries; "
                 "topic remains unused in topics_queue.json."
+            )
+            report["warnings"].append(f"Статья '{topic['title']}' ({category}) пропущена: {fail_reason}")
+            report["articles"].append(
+                {
+                    "status": "failed",
+                    "category": category,
+                    "id": topic.get("id", ""),
+                    "title": str(topic["title"]),
+                    "slug": target_slug,
+                    "attempts": used_attempts,
+                    "reason": fail_reason,
+                }
             )
 
     return created_paths
@@ -1188,6 +1230,7 @@ def generate_daily_tool(
     category: str,
     existing_tool_slugs: Set[str],
     site_url: str,
+    report: Dict[str, Any],
 ) -> Optional[str]:
     """
     Generate 1 interactive tool for `category` from `tools_queue.json`, validate via
@@ -1198,6 +1241,12 @@ def generate_daily_tool(
     tool_spec = select_next_queue_tool(tools_queue, category, existing_tool_slugs)
     if not tool_spec:
         print(f"[Queue] No unused tools remaining in tools_queue.json for '{category}' — skipping tool generation.")
+        report["warnings"].append(f"В tools_queue.json закончились идеи инструментов для категории '{category}'.")
+        report["tool"] = {
+            "status": "skipped",
+            "category": category,
+            "rollback_reason": "очередь инструментов пуста",
+        }
         return None
 
     target_slug = build.slugify(str(tool_spec["slug"]))
@@ -1221,8 +1270,10 @@ def generate_daily_tool(
     max_attempts = 1 + MAX_TOOL_RETRIES
     previous_errors: Optional[List[str]] = None
     previous_draft: Optional[Dict[str, Any]] = None
+    used_attempts = 0
 
     for attempt in range(1, max_attempts + 1):
+        used_attempts = attempt
         print(f"[Gemini] Tool ({category}) Attempt {attempt}/{max_attempts} — Pass 1 (Build)...")
         draft_data, p1_model = _call_gemini_json(
             client=client,
@@ -1234,6 +1285,7 @@ def generate_daily_tool(
         )
         if not draft_data:
             print(f"[Gemini] Tool Pass 1 failed for '{tool_spec['id']}' across fallback models.")
+            previous_errors = ["Gemini API не вернул ответ на Pass 1"]
             break
 
         draft_data["slug"] = target_slug
@@ -1287,6 +1339,21 @@ def generate_daily_tool(
             tool_spec["generated_slug"] = target_slug
             save_tools_queue(tools_queue)
             print(f"[Queue] Marked tool '{tool_spec['id']}' as used -> tools/{target_slug}/")
+            report["tool"] = {
+                "status": "published",
+                "category": category,
+                "id": tool_spec.get("id", ""),
+                "title": str(final_data.get("title") or tool_spec["title"]).strip(),
+                "slug": target_slug,
+                "url": f"{site_url}/calculators/{target_slug}/",
+                "attempts": used_attempts,
+                "qa_passed": True,
+                "qa_summary": (
+                    f"Desktop {d_vp.get('scrollWidth', '?')}/{d_vp.get('clientWidth', '?')}px & "
+                    f"Mobile {m_vp.get('scrollWidth', '?')}/{m_vp.get('clientWidth', '?')}px, 0 ошибок"
+                ),
+                "rollback_reason": None,
+            }
             return target_slug
 
         for err in qa_errors:
@@ -1296,6 +1363,20 @@ def generate_daily_tool(
 
     # All attempts failed -> full clean rollback
     _rollback_tool_draft(target_slug, orig_registry_text, site_url=site_url)
+    rollback_reason = "; ".join((previous_errors or ["не прошёл Playwright QA"])[:2])
+    report["warnings"].append(f"Инструмент '{tool_spec['title']}' откатан после {used_attempts} попыток: {rollback_reason}")
+    report["tool"] = {
+        "status": "rolled_back",
+        "category": category,
+        "id": tool_spec.get("id", ""),
+        "title": str(tool_spec["title"]),
+        "slug": target_slug,
+        "url": "",
+        "attempts": used_attempts,
+        "qa_passed": False,
+        "qa_summary": "FAIL",
+        "rollback_reason": rollback_reason,
+    }
     print(
         f"[Gemini] Tool '{tool_spec['id']}' ({category}) failed QA after {max_attempts} attempts; "
         "draft rolled back and item kept unused in tools_queue.json."
@@ -1303,7 +1384,7 @@ def generate_daily_tool(
     return None
 
 
-def generate_daily_content(site_url: str) -> Tuple[Optional[str], List[Path]]:
+def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optional[str], List[Path]]:
     """
     Run the daily generation suite:
     - Auto-refills tools_queue.json & topics_queue.json if unused < 5.
@@ -1315,12 +1396,14 @@ def generate_daily_content(site_url: str) -> Tuple[Optional[str], List[Path]]:
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
         print("[Gemini] GEMINI_API_KEY not set — skipping new content generation and using backlog.")
+        report["warnings"].append("GEMINI_API_KEY не задан — генерация пропущена, использован бэклог.")
         return None, []
 
     try:
         from google import genai
     except ImportError:
         print("[Gemini] google-genai not installed — skipping generation and using backlog.")
+        report["warnings"].append("Пакет google-genai не установлен — генерация пропущена.")
         return None, []
 
     env_model = (os.environ.get("GEMINI_MODEL") or "").strip()
@@ -1340,13 +1423,16 @@ def generate_daily_content(site_url: str) -> Tuple[Optional[str], List[Path]]:
     all_titles = existing_article_titles + existing_tool_titles
 
     # Step 1: Auto-refill either queue if below low watermark (< 5 unused)
-    maybe_refill_tools_queue(client, models_to_try, tools_queue, all_slugs, all_titles)
-    maybe_refill_topics_queue(client, models_to_try, topics_queue, all_slugs, all_titles)
+    tools_refilled = maybe_refill_tools_queue(client, models_to_try, tools_queue, all_slugs, all_titles)
+    topics_refilled = maybe_refill_topics_queue(client, models_to_try, topics_queue, all_slugs, all_titles)
+    report["queues_remaining"]["tools_refilled"] = tools_refilled
+    report["queues_remaining"]["topics_refilled"] = topics_refilled
 
     # Step 2: Round-robin category selection (1 tool category + 2 article categories)
     rot_idx = int(tools_queue.get("next_tool_category_index") or 0) % len(QUEUE_CATEGORIES)
     tool_category = QUEUE_CATEGORIES[rot_idx]
     article_categories = [c for c in QUEUE_CATEGORIES if c != tool_category]
+    report["rotation"] = {"tool_category": tool_category, "article_categories": article_categories}
     print(
         f"[Rotation] Daily plan (index={rot_idx}): "
         f"1 tool in '{tool_category}' + 2 articles in {article_categories}"
@@ -1364,6 +1450,7 @@ def generate_daily_content(site_url: str) -> Tuple[Optional[str], List[Path]]:
         category=tool_category,
         existing_tool_slugs=existing_tool_slugs,
         site_url=site_url,
+        report=report,
     )
 
     # Step 4: Generate 2 cheat-sheet articles for the remaining 2 categories
@@ -1373,6 +1460,8 @@ def generate_daily_content(site_url: str) -> Tuple[Optional[str], List[Path]]:
         topics_queue=topics_queue,
         categories=article_categories,
         existing_slugs=existing_article_slugs,
+        site_url=site_url,
+        report=report,
     )
 
     return new_tool_slug, created_articles
@@ -1467,92 +1556,154 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
     site_url = site_url.rstrip("/")
     domain = re.sub(r"^https?://", "", site_url).rstrip("/")
 
-    # Step 1: Generate 1 new interactive tool (with Playwright QA) + 2 new articles
-    new_tool_slug: Optional[str] = None
-    generated_articles: List[Path] = []
-    if not skip_generate:
-        new_tool_slug, generated_articles = generate_daily_content(site_url=site_url)
-    else:
-        print("[Autopilot] --skip-generate set; using existing unpublished backlog.")
-
-    # Step 2: Load published_pins.json and collect unpublished candidates
-    state = load_published_state()
-    published_list: List[Dict[str, Any]] = state.get("published", [])
-    published_slugs: Set[str] = {str(e.get("slug") or "") for e in published_list}
-
-    fresh_tool_set = {new_tool_slug} if new_tool_slug else set()
-    buckets = collect_unpublished_candidates(
-        published_slugs, site_url, newly_generated_tool_slugs=fresh_tool_set
-    )
-    released: List[Dict[str, Any]] = []
-    base_now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
-
-    # Step 3: Pick exactly 1 item per feed (excel, windows, ai), render PNG pin, record published_rss
-    for idx, feed_key in enumerate(("excel", "windows", "ai")):
-        candidates = buckets[feed_key]
-        if not candidates:
-            print(f"[Autopilot] No unpublished items remaining for feed '{feed_key}'.")
-            continue
-
-        item = candidates[0]
-        slug = item["slug"]
-        feed_cfg = FEED_CONFIG[feed_key]
-
-        pin_path = render_pin.render_pin_card(
-            title=item["pin_title"],
-            category=item.get("pin_theme") or item["category"],
-            bullets=item["bullets"],
-            slug=slug,
-            subtitle=item["subtitle"],
-            site_domain=domain,
-            is_tool=bool(item.get("is_tool")),
-        )
-
-        pub_dt = base_now + datetime.timedelta(seconds=idx)
-        pub_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-        cta_tail = (
-            "Try this free browser tool now — no sign-up required!"
-            if item.get("is_tool")
-            else "Save this cheat sheet for fast desk reference!"
-        )
-        seo_desc = f"{item['description']} {cta_tail} {feed_cfg['hashtags']}"
-
-        record = {
-            "slug": slug,
-            "category": item["category"],
-            "rss_feed": feed_key,
-            "status": "published_rss",
-            "article_title": item["article_title"],
-            "pin_title": item["pin_title"],
-            "pin_description": seo_desc,
-            "article_url": item["article_url"],
-            "pin_image": f"pins/{pin_path.name}",
-            "pin_image_url": f"{site_url}/pins/{pin_path.name}",
-            "board": feed_cfg["board"],
-            "published_at": pub_iso,
-        }
-        published_list.append(record)
-        released.append(record)
-        print(f"[Autopilot] Released to {feed_key}.xml -> {slug} (tool={item['is_tool']}, pin={pin_path.name})")
-
-    state["site_url"] = site_url
-    state["published"] = published_list
-    save_published_state(state)
-
-    # Step 4: Rebuild entire static site + dist/pins/ + 3 RSS feeds
-    build_summary = build.build_site(site_url=site_url)
-    print(
-        f"[Autopilot] Build complete -> articles={build_summary['articles']}, "
-        f"tools={build_summary['calculators']}, pins={build_summary['pins_copied']}, "
-        f"rss={build_summary['rss_counts']}"
-    )
-
-    return {
-        "new_tool_slug": new_tool_slug,
-        "generated_articles_count": len(generated_articles),
-        "released": released,
-        "build": build_summary,
+    report: Dict[str, Any] = {
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "site_url": site_url,
+        "mode": "skip-generate" if skip_generate else "autopilot",
+        "rotation": {},
+        "tool": {"status": "skipped"},
+        "articles": [],
+        "rss_released": [],
+        "site_totals": {},
+        "queues_remaining": {
+            "tools_total": 0,
+            "tools_by_category": {},
+            "topics_total": 0,
+            "topics_by_category": {},
+            "tools_refilled": 0,
+            "topics_refilled": 0,
+        },
+        "warnings": [],
+        "errors": [],
     }
+
+    try:
+        # Step 1: Generate 1 new interactive tool (with Playwright QA) + 2 new articles
+        new_tool_slug: Optional[str] = None
+        generated_articles: List[Path] = []
+        if not skip_generate:
+            new_tool_slug, generated_articles = generate_daily_content(site_url=site_url, report=report)
+        else:
+            print("[Autopilot] --skip-generate set; using existing unpublished backlog.")
+
+        # Step 2: Load published_pins.json and collect unpublished candidates
+        state = load_published_state()
+        published_list: List[Dict[str, Any]] = state.get("published", [])
+        published_slugs: Set[str] = {str(e.get("slug") or "") for e in published_list}
+
+        fresh_tool_set = {new_tool_slug} if new_tool_slug else set()
+        buckets = collect_unpublished_candidates(
+            published_slugs, site_url, newly_generated_tool_slugs=fresh_tool_set
+        )
+        released: List[Dict[str, Any]] = []
+        base_now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+
+        # Step 3: Pick exactly 1 item per feed (excel, windows, ai), render PNG pin, record published_rss
+        for idx, feed_key in enumerate(("excel", "windows", "ai")):
+            candidates = buckets[feed_key]
+            if not candidates:
+                msg = f"Нет неопубликованных материалов для RSS-ленты '{feed_key}.xml'."
+                print(f"[Autopilot] No unpublished items remaining for feed '{feed_key}'.")
+                report["warnings"].append(msg)
+                continue
+
+            item = candidates[0]
+            slug = item["slug"]
+            feed_cfg = FEED_CONFIG[feed_key]
+
+            pin_path = render_pin.render_pin_card(
+                title=item["pin_title"],
+                category=item.get("pin_theme") or item["category"],
+                bullets=item["bullets"],
+                slug=slug,
+                subtitle=item["subtitle"],
+                site_domain=domain,
+                is_tool=bool(item.get("is_tool")),
+            )
+
+            pub_dt = base_now + datetime.timedelta(seconds=idx)
+            pub_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            cta_tail = (
+                "Try this free browser tool now — no sign-up required!"
+                if item.get("is_tool")
+                else "Save this cheat sheet for fast desk reference!"
+            )
+            seo_desc = f"{item['description']} {cta_tail} {feed_cfg['hashtags']}"
+
+            record = {
+                "slug": slug,
+                "category": item["category"],
+                "rss_feed": feed_key,
+                "status": "published_rss",
+                "article_title": item["article_title"],
+                "pin_title": item["pin_title"],
+                "pin_description": seo_desc,
+                "article_url": item["article_url"],
+                "pin_image": f"pins/{pin_path.name}",
+                "pin_image_url": f"{site_url}/pins/{pin_path.name}",
+                "board": feed_cfg["board"],
+                "published_at": pub_iso,
+            }
+            published_list.append(record)
+            released.append(record)
+            report["rss_released"].append(
+                {
+                    "feed": f"{feed_key}.xml",
+                    "slug": slug,
+                    "title": item["article_title"],
+                    "url": item["article_url"],
+                    "is_tool": bool(item.get("is_tool")),
+                    "pin_image": f"pins/{pin_path.name}",
+                }
+            )
+            print(f"[Autopilot] Released to {feed_key}.xml -> {slug} (tool={item['is_tool']}, pin={pin_path.name})")
+
+        state["site_url"] = site_url
+        state["published"] = published_list
+        save_published_state(state)
+
+        # Step 4: Rebuild entire static site + dist/pins/ + 3 RSS feeds
+        build_summary = build.build_site(site_url=site_url)
+        report["site_totals"] = {
+            "tools": build_summary["calculators"],
+            "articles": build_summary["articles"],
+            "sitemap_urls": build_summary["sitemap_urls"],
+            "pins": build_summary["pins_copied"],
+            "rss_counts": build_summary["rss_counts"],
+        }
+
+        print(
+            f"[Autopilot] Build complete -> articles={build_summary['articles']}, "
+            f"tools={build_summary['calculators']}, pins={build_summary['pins_copied']}, "
+            f"rss={build_summary['rss_counts']}"
+        )
+
+        return {
+            "new_tool_slug": new_tool_slug,
+            "generated_articles_count": len(generated_articles),
+            "released": released,
+            "build": build_summary,
+        }
+    except Exception as exc:
+        report["errors"].append(f"{type(exc).__name__}: {exc}")
+        raise
+    finally:
+        # Always compute current queue counts and persist daily_report.json for artifact upload
+        try:
+            existing_art_slugs, _ = get_existing_topics()
+            existing_tool_slugs, _ = get_existing_tools()
+            tq = load_tools_queue()
+            aq = load_topics_queue()
+            t_rem, t_by_cat = _count_unused_by_category(tq.get("tools", []), existing_tool_slugs)
+            a_rem, a_by_cat = _count_unused_by_category(aq.get("topics", []), existing_art_slugs)
+            report["queues_remaining"]["tools_total"] = t_rem
+            report["queues_remaining"]["tools_by_category"] = t_by_cat
+            report["queues_remaining"]["topics_total"] = a_rem
+            report["queues_remaining"]["topics_by_category"] = a_by_cat
+        except Exception as q_exc:
+            report["warnings"].append(f"Не удалось подсчитать остаток очередей: {q_exc}")
+        save_daily_report(report)
+        print(f"[Autopilot] Saved daily report -> {DAILY_REPORT_PATH.name}")
 
 
 def main() -> None:

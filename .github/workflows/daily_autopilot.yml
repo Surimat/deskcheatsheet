@@ -37,6 +37,15 @@ jobs:
           SITE_URL: https://deskcheatsheet.pages.dev
         run: python cloud_daily.py
 
+      - name: Upload daily report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-report
+          path: daily_report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Commit and push updated site, tools, pins, queues, and RSS feeds
         run: |
           git config user.name "deskcheatsheet-bot"
@@ -54,3 +63,29 @@ jobs:
     needs: publish-daily
     uses: ./.github/workflows/deploy_pages.yml
     secrets: inherit
+
+  notify-telegram:
+    needs: [publish-daily, deploy-pages]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download daily report artifact
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: daily-report
+          path: .
+
+      - name: Send daily Russian summary to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUBLISH_STATUS: ${{ needs.publish-daily.result }}
+          DEPLOY_STATUS: ${{ needs.deploy-pages.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 notify_telegram.py
