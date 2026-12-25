@@ -258,7 +258,7 @@ def render_inline(text: str) -> str:
     def _link_repl(match: re.Match) -> str:
         label = match.group(1)
         url = match.group(2).strip()
-        if url.startswith(("http://", "https://", "/", "#", "mailto:")):
+        if url.startswith(("http://", "https://", "/", "#")):
             target = ' target="_blank" rel="noopener noreferrer"' if url.startswith("http") else ""
             return f'<a href="{url}"{target}>{label}</a>'
         return label

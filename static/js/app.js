@@ -223,19 +223,91 @@
   function bindContactForm() {
     var form = document.getElementById("contact-form");
     var status = document.getElementById("contact-status");
+    var submitBtn = document.getElementById("contact-submit") || (form ? form.querySelector('button[type="submit"]') : null);
     if (!form || !status) return;
+
+    function showStatus(message, isError) {
+      status.textContent = message;
+      status.classList.remove("form-status--error");
+      if (isError) status.classList.add("form-status--error");
+      status.classList.add("is-visible");
+    }
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var name = (document.getElementById("contact-name").value || "").trim();
-      var topic = (document.getElementById("contact-topic").value || "").trim();
-      status.textContent =
-        "Thanks" +
-        (name ? ", " + name : "") +
-        "! Your message about \"" +
-        (topic || "DeskCheatSheet") +
-        "\" has been recorded locally. For direct replies, email hello@deskcheatsheet.com.";
-      status.classList.add("is-visible");
-      form.reset();
+
+      var nameEl = document.getElementById("contact-name");
+      var emailEl = document.getElementById("contact-email");
+      var topicEl = document.getElementById("contact-topic");
+      var messageEl = document.getElementById("contact-message");
+      var hpEl = document.getElementById("contact-company-website");
+
+      var payload = {
+        name: nameEl ? nameEl.value.trim() : "",
+        email: emailEl ? emailEl.value.trim() : "",
+        topic: topicEl ? topicEl.value.trim() : "",
+        message: messageEl ? messageEl.value.trim() : "",
+        company_website: hpEl ? hpEl.value : "",
+      };
+
+      if (!payload.name || !payload.email || !payload.topic || !payload.message) {
+        showStatus("Please fill in your name, email, topic, and message before sending.", true);
+        return;
+      }
+
+      if (payload.message.length > 3000) {
+        showStatus("Please keep your message under 3,000 characters.", true);
+        return;
+      }
+
+      var origLabel = submitBtn ? submitBtn.textContent : "Send Message";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      status.classList.remove("is-visible", "form-status--error");
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      })
+        .then(function (resp) {
+          return resp
+            .json()
+            .catch(function () {
+              return { ok: false, error: "Unexpected server response." };
+            })
+            .then(function (data) {
+              return { ok: resp.ok && data && data.ok === true, data: data };
+            });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            showStatus(
+              "Thank you! Your message has been sent successfully. We typically reply within 1–2 business days.",
+              false
+            );
+            form.reset();
+          } else {
+            var errMsg =
+              (result.data && result.data.error) ||
+              "Could not send your message right now. Please check your details and try again.";
+            showStatus(errMsg, true);
+          }
+        })
+        .catch(function () {
+          showStatus("Network error while sending your message. Please try again in a moment.", true);
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        });
     });
   }
 

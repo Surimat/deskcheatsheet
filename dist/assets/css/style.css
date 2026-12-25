@@ -1194,6 +1194,22 @@ svg {
   text-decoration: none;
 }
 
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-status {
   margin-top: 12px;
   padding: 12px 14px;
@@ -1202,6 +1218,12 @@ svg {
   color: var(--cat-excel-fg);
   font-weight: 600;
   display: none;
+}
+
+.form-status.form-status--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
 }
 
 .form-status.is-visible {

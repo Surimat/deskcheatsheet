@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'dist/**'
+      - 'functions/**'
   workflow_dispatch:
   workflow_call:
 
