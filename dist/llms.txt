@@ -1,0 +1,57 @@
+# DeskCheatSheet
+
+> Fast, zero-fluff English desk reference for Microsoft Excel formulas, Windows 11 troubleshooting scripts, practical workplace AI prompt templates, and free browser-based interactive tools.
+
+Canonical URL: https://deskcheatsheet.pages.dev/
+All interactive tools run 100% client-side in the browser with no sign-up or external tracking cookies.
+
+## Free Interactive Online Tools
+
+- [Excel Column Letter to Number & Range Width Calculator](https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/): Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.
+- [VLOOKUP to XLOOKUP Formula Converter](https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/): Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.
+- [List to CSV Cleaner & Delimiter Formatter](https://deskcheatsheet.pages.dev/calculators/list-to-csv-cleaner/): Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.
+- [Windows 11 Repair Script Builder (PowerShell & CMD)](https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/): Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.
+- [Monitor PPI & Windows 11 Scaling Calculator](https://deskcheatsheet.pages.dev/calculators/monitor-ppi-scaling-calculator/): Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24" 1080p, 27" 1440p, 32" 4K, and laptops.
+- [AI Token Counter & LLM API Cost Calculator](https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/): Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.
+- [PC Power Consumption & Electricity Cost Calculator](https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/): Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.
+- [Percentage Calculator & Excel Formula Helper](https://deskcheatsheet.pages.dev/calculators/percentage-calculator/): Compute X% of Y, share of total, percentage increase/decrease, discounts, markups, and reverse tax with live Excel formulas.
+
+## Excel Formula Cheat Sheets
+
+- [Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules](https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/): Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.
+- [Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas](https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/): Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.
+- [Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH](https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/): Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.
+- [INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas](https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/): Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.
+- [SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards](https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/): Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (<>), partial text wildcards, and OR logic workarounds.
+- [XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples](https://deskcheatsheet.pages.dev/articles/excel-xlookup-cheat-sheet/): Master Excel XLOOKUP with copy-ready syntax tables, left lookups, multi-criteria formulas, wildcard matching, and instant #N/A fixes.
+
+## Windows 11 Fixes & Troubleshooting Guides
+
+- [Fix 100% Disk, High CPU & RAM Usage in Windows 11](https://deskcheatsheet.pages.dev/articles/windows-11-high-ram-cpu-usage-fix/): Diagnose and fix high CPU, 100% disk spikes, and runaway memory usage in Windows 11 with a culprit table, startup cleanup, SysMain checks, and PowerShell commands.
+- [Fix Bluetooth Missing or Not Connecting in Windows 11](https://deskcheatsheet.pages.dev/articles/windows-11-bluetooth-not-working-missing-fix/): Fix missing or broken Bluetooth in Windows 11 fast. Restart bthserv, reset adapters in Device Manager, run PowerShell checks, and resolve pairing errors.
+- [Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)](https://deskcheatsheet.pages.dev/articles/windows-11-taskbar-frozen-fix/): Unfreeze a stuck Windows 11 taskbar, Start menu, or system tray fast using Task Manager, Explorer restart, PowerShell package re-registration, and DISM/SFC.
+- [Fix No Sound or Audio Not Working in Windows 11](https://deskcheatsheet.pages.dev/articles/windows-11-audio-no-sound-fix/): Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers.
+- [Fix Wi-Fi Connected But No Internet in Windows 11](https://deskcheatsheet.pages.dev/articles/windows-11-wifi-connected-no-internet-fix/): Fix Windows 11 'Connected, no internet' Wi-Fi errors fast using ipconfig, Winsock reset, custom DNS (1.1.1.1 / 8.8.8.8), and wireless adapter power fixes.
+- [Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)](https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/): Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.
+- [Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference](https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/): Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.
+
+## Workplace AI Prompt Cheat Sheets
+
+- [AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis](https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/): Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.
+- [AI Prompts for Fast Research, PDF Summarization & Executive Briefs](https://deskcheatsheet.pages.dev/articles/ai-prompts-research-summarization/): Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.
+- [AI Prompts for Meeting Notes, Summaries & Action Item Trackers](https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/): Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.
+- [AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters](https://deskcheatsheet.pages.dev/articles/ai-prompts-resume-tailoring-cover-letters/): Copy-ready AI prompts to tailor your resume to any job description, extract ATS keywords, rewrite bullets with STAR, and draft tight cover letters.
+- [AI Prompts for Slide Decks, Presentations & Speaker Notes](https://deskcheatsheet.pages.dev/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/): Copy-ready AI prompts for PowerPoint and Google Slides: build executive outlines, action titles, visual layouts, speaker notes, and tough Q&A prep fast.
+- [AI Prompts for SOPs, Project Plans & Weekly Status Reports](https://deskcheatsheet.pages.dev/articles/ai-prompts-project-planning-sop/): Draft crystal-clear Standard Operating Procedures (SOPs), project milestone plans, RACI matrices, and RAG weekly status reports with ready-to-paste AI prompts.
+- [Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations](https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/): Copy-paste workplace AI prompts for crisp follow-up emails, polite declines, executive updates, and calm client escalations — without robotic AI fluff.
+
+## Feeds & Site Pages
+
+- [All Free Tools Directory](https://deskcheatsheet.pages.dev/calculators/): Complete directory of interactive calculators and generators.
+- [XML Sitemap](https://deskcheatsheet.pages.dev/sitemap.xml): Machine-readable index of all canonical URLs.
+- [Excel RSS Feed](https://deskcheatsheet.pages.dev/rss/excel.xml): Latest Excel cheat sheets and tools.
+- [Windows 11 RSS Feed](https://deskcheatsheet.pages.dev/rss/windows.xml): Latest Windows 11 fixes and PC tools.
+- [AI Prompts RSS Feed](https://deskcheatsheet.pages.dev/rss/ai.xml): Latest workplace AI prompt guides and tools.
+- [About DeskCheatSheet](https://deskcheatsheet.pages.dev/about/): Editorial standards and mission.
+- [Contact](https://deskcheatsheet.pages.dev/contact/): Submit guide corrections, tool ideas, or legal/privacy inquiries.
+- [Privacy Policy](https://deskcheatsheet.pages.dev/privacy-policy/): Cookieless analytics and privacy disclosures.

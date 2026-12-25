@@ -17,8 +17,12 @@
   <meta property="og:title" content="{{PAGE_TITLE}}">
   <meta property="og:description" content="{{META_DESCRIPTION}}">
   <meta property="og:url" content="{{CANONICAL_URL}}">
+  <meta property="og:image" content="{{OG_IMAGE_URL}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4">
+  <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
   {{STRUCTURED_DATA}}
 </head>
 <body class="page-type-{{PAGE_TYPE}}">
@@ -111,6 +115,7 @@
       {{AD_SLOT_MIDDLE}}
       {{CONTENT_BOTTOM}}
     </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
   </main>
 
   <footer class="site-footer">
@@ -147,7 +152,10 @@
   </footer>
 
   <script id="dcs-search-index" type="application/json">{{SEARCH_INDEX_JSON}}</script>
-  <script src="/assets/js/app.js?v=2" defer></script>
+  <script src="/assets/js/app.js?v=3" defer></script>
   {{EXTRA_SCRIPTS}}
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

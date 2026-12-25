@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import email.utils
+import hashlib
 import html
 import json
 import os
@@ -19,7 +20,12 @@ import re
 import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+try:
+    import render_og  # type: ignore
+except ImportError:  # pragma: no cover
+    render_og = None
 
 BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
@@ -512,6 +518,167 @@ def get_related_tools(current_calc: Dict[str, Any], limit: int = 3) -> List[Dict
     return (same_topic + other_topic)[:limit]
 
 
+CTA_STOPWORDS: Set[str] = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "cheat", "complete", "desk", "do",
+    "excel", "fast", "fix", "fixes", "for", "free", "from", "guide", "how", "in", "into",
+    "is", "it", "of", "on", "online", "or", "practical", "prompt", "prompts", "reference",
+    "sheet", "sheets", "step", "the", "to", "tool", "tools", "using", "windows", "11",
+    "with", "work", "workplace", "your", "ai", "calculator", "formula", "formulas",
+}
+
+
+def _tokenize_for_match(text: str) -> Set[str]:
+    words = re.findall(r"[a-z0-9]+", str(text or "").lower())
+    return {w for w in words if len(w) >= 3 and w not in CTA_STOPWORDS}
+
+
+def match_contextual_tool(article: Dict[str, Any], tools: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Pick the most relevant interactive tool for an article based on category + keyword/slug overlap."""
+    if not tools:
+        return None
+    cat = str(article.get("category") or "").strip().lower()
+    same_cat = [t for t in tools if str(t.get("topic_category") or "").strip().lower() == cat]
+    candidates = same_cat if same_cat else list(tools)
+    if len(candidates) == 1:
+        return candidates[0]
+
+    art_slug_tokens = _tokenize_for_match(article.get("slug", ""))
+    art_tokens = (
+        art_slug_tokens
+        | _tokenize_for_match(article.get("title", ""))
+        | _tokenize_for_match(article.get("keywords", ""))
+        | _tokenize_for_match(article.get("description", ""))
+    )
+
+    best_tool = candidates[0]
+    best_score = -1
+    slug_digest = int(hashlib.md5(str(article.get("slug") or "").encode("utf-8")).hexdigest()[:8], 16)
+
+    scored: List[Tuple[int, int, Dict[str, Any]]] = []
+    for idx, tool in enumerate(candidates):
+        t_slug_tokens = _tokenize_for_match(tool.get("slug", ""))
+        t_all_tokens = (
+            t_slug_tokens
+            | _tokenize_for_match(tool.get("title", ""))
+            | _tokenize_for_match(tool.get("keywords", ""))
+            | _tokenize_for_match(tool.get("description", ""))
+        )
+        direct_slug_hits = len(art_slug_tokens & t_slug_tokens)
+        broad_hits = len(art_tokens & t_all_tokens)
+        score = direct_slug_hits * 4 + broad_hits
+        scored.append((score, idx, tool))
+        if score > best_score:
+            best_score = score
+            best_tool = tool
+
+    if best_score == 0:
+        return candidates[slug_digest % len(candidates)]
+    return best_tool
+
+
+def render_tool_cta_box(tool: Dict[str, Any]) -> str:
+    """Render a compact, non-intrusive inline CTA banner linking an article to a matching free tool."""
+    title = html.escape(str(tool.get("title") or "Interactive Tool"))
+    desc = html.escape(str(tool.get("description") or ""))
+    url = html.escape(str(tool.get("url") or "/calculators/"))
+    return (
+        '<aside class="tool-cta-banner" aria-label="Try Free Online Tool">'
+        '<div class="tool-cta-banner__body">'
+        '<span class="tool-cta-banner__eyebrow">Try Free Online Tool</span>'
+        f'<div class="tool-cta-banner__title"><a href="{url}">{title}</a></div>'
+        f'<p class="tool-cta-banner__desc">{desc}</p>'
+        "</div>"
+        f'<a class="btn-primary tool-cta-banner__btn" href="{url}">Open Free Tool &rarr;</a>'
+        "</aside>"
+    )
+
+
+def inject_tool_cta_after_second_h2(html_body: str, cta_html: str) -> str:
+    """
+    Insert `cta_html` cleanly inside the 2nd <h2> section without sitting directly
+    adjacent to AD_SLOT_MIDDLE (the midpoint <h2> split).
+    """
+    if not cta_html:
+        return html_body
+
+    h2_matches = list(re.finditer(r"<h2\b[^>]*>.*?</h2>", html_body, flags=re.DOTALL))
+    if len(h2_matches) < 2:
+        return f"{html_body}\n{cta_html}"
+
+    mid_idx = len(h2_matches) // 2
+    split_at = h2_matches[mid_idx].start()
+
+    second_h2_end = h2_matches[1].end()
+    section_limit = h2_matches[2].start() if len(h2_matches) >= 3 else len(html_body)
+    section_slice = html_body[second_h2_end:section_limit]
+
+    # Prefer placing right after the opening block (<p>, list, table-wrap, pre, blockquote) of the 2nd <h2>
+    block_end = re.search(r"</(?:p|ul|ol|pre|blockquote)>|</table>\s*</div>", section_slice, flags=re.IGNORECASE)
+    if block_end:
+        candidate_pos = second_h2_end + block_end.end()
+        # Avoid sticking directly above AD_SLOT_MIDDLE when section 2 has only 1 block before midpoint
+        if split_at >= candidate_pos and not html_body[candidate_pos:split_at].strip():
+            insert_pos = second_h2_end
+        else:
+            insert_pos = candidate_pos
+    else:
+        insert_pos = second_h2_end
+
+    return f"{html_body[:insert_pos]}\n{cta_html}\n{html_body[insert_pos:]}"
+
+
+def build_llms_txt(site_url: str, articles: List[Dict[str, Any]], tools: List[Dict[str, Any]]) -> str:
+    """Generate a clean Markdown /llms.txt directory for LLM crawlers and AI assistants."""
+    lines: List[str] = [
+        "# DeskCheatSheet",
+        "",
+        "> Fast, zero-fluff English desk reference for Microsoft Excel formulas, Windows 11 troubleshooting scripts, practical workplace AI prompt templates, and free browser-based interactive tools.",
+        "",
+        f"Canonical URL: {site_url}/",
+        "All interactive tools run 100% client-side in the browser with no sign-up or external tracking cookies.",
+        "",
+        "## Free Interactive Online Tools",
+        "",
+    ]
+    for tool in tools:
+        t_url = f"{site_url}{tool['url']}"
+        lines.append(f"- [{tool['title']}]({t_url}): {tool['description']}")
+
+    section_titles = [
+        ("excel", "Excel Formula Cheat Sheets"),
+        ("windows-11", "Windows 11 Fixes & Troubleshooting Guides"),
+        ("ai-prompts", "Workplace AI Prompt Cheat Sheets"),
+    ]
+    for cat_slug, heading in section_titles:
+        cat_articles = [a for a in articles if a["category"] == cat_slug]
+        if not cat_articles:
+            continue
+        lines.append("")
+        lines.append(f"## {heading}")
+        lines.append("")
+        for art in cat_articles:
+            a_url = f"{site_url}{art['url']}"
+            lines.append(f"- [{art['title']}]({a_url}): {art['description']}")
+
+    lines.extend(
+        [
+            "",
+            "## Feeds & Site Pages",
+            "",
+            f"- [All Free Tools Directory]({site_url}/calculators/): Complete directory of interactive calculators and generators.",
+            f"- [XML Sitemap]({site_url}/sitemap.xml): Machine-readable index of all canonical URLs.",
+            f"- [Excel RSS Feed]({site_url}/rss/excel.xml): Latest Excel cheat sheets and tools.",
+            f"- [Windows 11 RSS Feed]({site_url}/rss/windows.xml): Latest Windows 11 fixes and PC tools.",
+            f"- [AI Prompts RSS Feed]({site_url}/rss/ai.xml): Latest workplace AI prompt guides and tools.",
+            f"- [About DeskCheatSheet]({site_url}/about/): Editorial standards and mission.",
+            f"- [Contact]({site_url}/contact/): Submit guide corrections, tool ideas, or legal/privacy inquiries.",
+            f"- [Privacy Policy]({site_url}/privacy-policy/): Cookieless analytics and privacy disclosures.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def json_ld_tag(payload: Dict[str, Any]) -> str:
     dumped = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">{dumped}</script>'
@@ -746,10 +913,15 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     articles = load_articles()
     load_tools_registry()
 
-    # Clean dist/ and copy static assets (excluding root-level IndexNow key .txt and _headers/_redirects files)
-    if DIST_DIR.exists():
-        shutil.rmtree(DIST_DIR)
+    # Clean dist/ while preserving dist/og/ cache so unchanged 1200x630 OG images aren't re-rendered
     DIST_DIR.mkdir(parents=True, exist_ok=True)
+    for child in list(DIST_DIR.iterdir()):
+        if child.name == "og" and child.is_dir():
+            continue
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
     if STATIC_DIR.exists():
         def _ignore_root_special_files(src_dir: str, names: List[str]) -> List[str]:
             if Path(src_dir).resolve() == STATIC_DIR.resolve():
@@ -762,6 +934,17 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
 
         shutil.copytree(STATIC_DIR, DIST_DIR / "assets", ignore=_ignore_root_special_files)
     indexnow_keys = copy_indexnow_key_files()
+
+    # Generate / reuse cached 1200x630 Open Graph PNG cards in dist/og/
+    og_stats: Dict[str, int] = {"generated": 0, "cached": 0, "removed": 0, "total": 0}
+    if render_og is not None:
+        site_domain = re.sub(r"^https?://", "", site_url).rstrip("/")
+        og_stats = render_og.ensure_site_og_images(
+            dist_dir=DIST_DIR,
+            articles=articles,
+            tools=CALCULATORS,
+            site_domain=site_domain,
+        )
 
     # Build unified search index (articles + calculators)
     search_items: List[Dict[str, str]] = []
@@ -794,6 +977,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         content_bottom: str,
         active_nav: str = "",
         og_type: str = "website",
+        og_image_path: str = "/og/default.png",
         structured_data: str = "",
         extra_scripts: str = "",
         include_mid_ad: bool = True,
@@ -810,11 +994,13 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "NAV_CALC": " is-active" if active_nav == "calculators" else "",
         }
         canonical_url = f"{site_url}{canonical_path}"
+        og_image_url = f"{site_url}{og_image_path}"
         ctx = {
             "PAGE_TITLE": html.escape(page_title),
             "META_DESCRIPTION": html.escape(meta_desc),
             "CANONICAL_URL": html.escape(canonical_url),
             "OG_TYPE": og_type,
+            "OG_IMAGE_URL": html.escape(og_image_url),
             "PAGE_TYPE": page_type,
             "STRUCTURED_DATA": structured_data,
             "PAGE_HEADER": page_header,
@@ -966,7 +1152,10 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                 "</nav>"
             )
 
-        top_body, bottom_body = split_article_html_midpoint(article["html_body"])
+        matched_tool = match_contextual_tool(article, CALCULATORS)
+        cta_html = render_tool_cta_box(matched_tool) if matched_tool else ""
+        enriched_html_body = inject_tool_cta_after_second_h2(article["html_body"], cta_html)
+        top_body, bottom_body = split_article_html_midpoint(enriched_html_body)
 
         # Deterministic rotating 3-link mesh within the same category
         same_cat = [a for a in articles if a["category"] == article["category"]]
@@ -999,6 +1188,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                     "@type": "TechArticle",
                     "headline": article["title"],
                     "description": article["description"],
+                    "image": f"{site_url}/og/{article['slug']}.png",
                     "datePublished": article["date"],
                     "dateModified": article["date"],
                     "author": {"@type": "Organization", "name": "DeskCheatSheet"},
@@ -1036,6 +1226,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             content_bottom=content_bottom,
             active_nav=article["category"],
             og_type="article",
+            og_image_path=f"/og/{article['slug']}.png",
             structured_data="\n  ".join(ld_blocks),
             include_mid_ad=bool(bottom_body),
             priority="0.9",
@@ -1128,6 +1319,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             content_top=top_html,
             content_bottom=content_bottom,
             active_nav="calculators",
+            og_image_path=f"/og/{calc['slug']}.png",
             structured_data="\n  ".join(calc_ld_blocks),
             extra_scripts=f'<script src="{calc["script"]}" defer></script>',
             include_top_ad=True,
@@ -1236,13 +1428,14 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     )
     write_output("sitemap.xml", sitemap_xml)
 
-    # 7. robots.txt
+    # 7. robots.txt & llms.txt
     robots_txt = (
         "User-agent: *\n"
         "Allow: /\n\n"
         f"Sitemap: {site_url}/sitemap.xml\n"
     )
     write_output("robots.txt", robots_txt)
+    write_output("llms.txt", build_llms_txt(site_url, articles, CALCULATORS))
 
     # 8. Copy pins/*.png -> dist/pins/ and build RSS 2.0 feeds
     copied_pins = copy_pins_to_dist()
@@ -1255,6 +1448,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         "pins_copied": copied_pins,
         "rss_counts": rss_counts,
         "indexnow_keys": indexnow_keys,
+        "og_images": og_stats,
         "dist_dir": str(DIST_DIR),
         "site_url": site_url,
     }

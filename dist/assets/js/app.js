@@ -311,10 +311,20 @@
     });
   }
 
+  function bindPrintButtons() {
+    var printBtns = document.querySelectorAll("[data-print-article]");
+    printBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.print();
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     bindMobileMenu();
     bindHomeDirectoryFilter();
     bindCopyButtons();
+    bindPrintButtons();
     bindContactForm();
     loadSearchIndex().then(bindHeaderSearch);
   });
