@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompts for SQL Queries, Joins, Debugging &amp; Query Tuning | DeskCheatSheet</title>
+  <meta name="description" content="Copy-ready AI prompts for writing and debugging SQL queries, multi-table joins, CTE refactors, and EXPLAIN plan tuning with exact schema templates.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/ai-prompts-sql-queries-debugging-optimization/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="AI Prompts for SQL Queries, Joins, Debugging &amp; Query Tuning | DeskCheatSheet">
+  <meta property="og:description" content="Copy-ready AI prompts for writing and debugging SQL queries, multi-table joins, CTE refactors, and EXPLAIN plan tuning with exact schema templates.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/ai-prompts-sql-queries-debugging-optimization/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/ai-prompts-sql-queries-debugging-optimization.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/ai-prompts-sql-queries-debugging-optimization.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "description": "Copy-ready AI prompts for writing and debugging SQL queries, multi-table joins, CTE refactors, and EXPLAIN plan tuning with exact schema templates.", "image": "https://deskcheatsheet.pages.dev/og/ai-prompts-sql-queries-debugging-optimization.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/ai-prompts-sql-queries-debugging-optimization/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I paste real database rows into an AI prompt when debugging SQL?", "acceptedAnswer": {"@type": "Answer", "text": "No. Send only [TABLE SCHEMA] metadata, column data types, indexes, and 3 to 5 synthetic rows that mimic the failing pattern. That eliminates privacy exposure while giving the model everything it needs to diagnose edge cases."}}, {"@type": "Question", "name": "Why does the AI invent indexes or functions that fail in my database?", "acceptedAnswer": {"@type": "Answer", "text": "Without an explicit [SQL DIALECT] and version number (such as SQL Server 2022, BigQuery, or MySQL 8.0), models blend syntax across engines. Pinning the exact dialect and version prevents invalid clauses like QUALIFY, FILTER (WHERE ...), or unsupported JSON operators."}}, {"@type": "Question", "name": "How do I stop SQL rewrites from nesting unreadable subqueries?", "acceptedAnswer": {"@type": "Answer", "text": "Explicitly require one named CTE per logical step (filtering, deduplication, aggregation, final join) and forbid correlated subqueries in the SELECT list. If performance suffers in older engines that materialize every CTE, ask for a single pass with conditional aggregation using CASE WHEN."}}, {"@type": "Question", "name": "Which EXPLAIN output should I paste for accurate query tuning?", "acceptedAnswer": {"@type": "Answer", "text": "Use EXPLAIN (ANALYZE, BUFFERS) in PostgreSQL, EXPLAIN ANALYZE in MySQL 8.0.18+, Actual Execution Plan plus SET STATISTICS IO, TIME ON; in SQL Server, EXPLAIN USING TEXT or Query Profile (GET_QUERY_OPERATOR_STATS()) in Snowflake, and Execution details / INFORMATION_SCHEMA.JOBS in BigQuery. Because EXPLAIN ANALYZE actually executes the query, run it on SELECT statements or wrap DML (UPDATE/DELETE) in a rolled-back transaction on non-production data."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link is-active" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link is-active" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ai-prompts/">Work AI Prompts</a>
+  </nav>
+  <span class="badge badge--ai-prompts">Work AI Prompts</span>
+  <h1>AI Prompts for SQL Queries, Joins, Debugging &amp; Query Tuning</h1>
+  <p class="content-lead">Copy-ready AI prompts for writing and debugging SQL queries, multi-table joins, CTE refactors, and EXPLAIN plan tuning with exact schema templates.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-25">2026-12-25</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#sql-prompt-quick-reference-matrix">SQL Prompt Quick-Reference Matrix</a></li><li><a href="#step-by-step-sql-prompting-workflow">Step-by-Step SQL Prompting Workflow</a></li><li><a href="#common-sql-prompting-mistakes-troubleshooting">Common SQL Prompting Mistakes &amp; Troubleshooting</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Generic requests produce brittle SQL with hallucinated columns, duplicate rows, and slow scans. These copy-ready AI prompts for writing and debugging SQL queries lock in your dialect, schema, and validation rules so the first draft runs cleanly.</p>
+<h2 id="sql-prompt-quick-reference-matrix">SQL Prompt Quick-Reference Matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Required Context</th><th>Key Prompt Constraint</th><th>Expected Output</th></tr></thead><tbody><tr><td>Write a new query</td><td><code>[SQL DIALECT]</code>, <code>[TABLE SCHEMA]</code>, business question</td><td>Use readable <code>CTE</code> steps; handle NULL and <code>edge cases</code></td><td>Executable SQL plus brief logic notes</td></tr><tr><td>Multi-table join</td><td>Table PK/FK keys, row cardinality (1:1, 1:N, N:M)</td><td>Pre-aggregate before joining to prevent row fan-out</td><td>Duplicate-safe join SQL and grain check</td></tr><tr><td>Debug an error</td><td>Failing SQL, exact engine error, <code>[TABLE SCHEMA]</code></td><td>Identify root cause before rewriting; keep logic minimal</td><td>Patched SQL plus explanation of the defect</td></tr><tr><td>Fix wrong totals</td><td>Current SQL, expected vs. actual output, grain</td><td>Audit <code>LEFT JOIN</code> filters, <code>DISTINCT</code>, and <code>NOT IN</code> traps</td><td>Corrected SQL plus a diagnostic verification query</td></tr><tr><td>Tune a slow query</td><td>Query text, <code>EXPLAIN</code> plan, row counts, indexes</td><td>Eliminate full scans and non-sargable <code>WHERE</code> predicates</td><td>Rewritten query, index DDL, and trade-off notes</td></tr><tr><td>Dialect migration</td><td>Source <code>[SQL DIALECT]</code>, target <code>[SQL DIALECT]</code>, SQL</td><td>Flag behavioral shifts in dates, division, and rounding</td><td>Target SQL plus a list of compatibility warnings</td></tr></tbody></table></div>
+<h2 id="step-by-step-sql-prompting-workflow">Step-by-Step SQL Prompting Workflow</h2>
+<h3 id="1-format-your-minimal-schema-block">1. Format Your Minimal Schema Block</h3>
+<p>Paste only the tables, columns, types, nullability, keys, and approximate row counts relevant to the task. Avoid dumping hundreds of unrelated tables into the prompt context, and never leave dangling foreign-key references.</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/ai-token-cost-calculator/">AI Token Counter &amp; LLM API Cost Calculator</a></div><p class="tool-cta-banner__desc">Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/ai-token-cost-calculator/">Open Free Tool &rarr;</a></aside>
+
+<pre><code class="language-text">[TABLE SCHEMA]
+- customers (customer_id PK BIGINT, email VARCHAR NOT NULL, country_code CHAR(2), created_at TIMESTAMP NOT NULL) ~1.5M rows
+  Indexes: (customer_id), (created_at)
+- orders (order_id PK BIGINT, customer_id FK -&gt; customers.customer_id BIGINT NOT NULL, status VARCHAR NOT NULL, total_cents INT NOT NULL, created_at TIMESTAMP NOT NULL) ~12M rows
+  Indexes: (customer_id, created_at), (status, created_at)
+- order_items (item_id PK BIGINT, order_id FK -&gt; orders.order_id BIGINT NOT NULL, sku VARCHAR NOT NULL, qty INT NOT NULL, unit_price_cents INT NOT NULL) ~48M rows
+  Indexes: (order_id), (sku)
+- refunds (refund_id PK BIGINT, order_id FK -&gt; orders.order_id BIGINT NOT NULL, amount_cents INT, refunded_at TIMESTAMP) ~900K rows
+  Indexes: (order_id)</code></pre>
+<h3 id="2-write-a-new-query-using-ctes-and-explicit-grain">2. Write a New Query Using CTEs and Explicit Grain</h3>
+<p>Replace every bracketed placeholder to generate maintainable, dialect-accurate SQL instead of deeply nested subqueries.</p>
+<pre><code class="language-text">Act as a senior database engineer. Write one executable query in [SQL DIALECT].
+
+[TABLE SCHEMA]
+[PASTE SCHEMA BLOCK]
+
+Goal: [STATE BUSINESS QUESTION, e.g., monthly net revenue per active customer for the last 12 months]
+Output columns: [EXACT COLUMN NAMES AND GRAIN, e.g., one row per customer_id per month]
+
+Constraints:
+- Structure multi-step logic with named CTE blocks (one logical step per CTE).
+- Use half-open date ranges (&gt;= start AND &lt; end) with explicit timezone/type handling for index compatibility.
+- Explicitly handle edge cases: NULL values, zero-value rows, divide-by-zero (use NULLIF), integer division, and customers with no matching child records.
+- Avoid SELECT * and dialect-invalid syntax.
+
+Return:
+1. The final SQL query.
+2. Three bullet points listing the assumptions or edge cases you handled.</code></pre>
+<h3 id="3-build-duplicate-safe-multi-table-joins">3. Build Duplicate-Safe Multi-Table Joins</h3>
+<p>Prevent inflated sums and accidental row drops when joining a parent table to multiple 1:N child tables (such as joining <code>orders</code> to both <code>order_items</code> and <code>refunds</code>).</p>
+<pre><code class="language-text">Write a join query in [SQL DIALECT] using only these tables and cardinalities.
+
+[TABLE SCHEMA]
+[PASTE SCHEMA BLOCK WITH PK/FK AND 1:1, 1:N, OR N:M RELATIONSHIPS]
+
+Required metrics: [e.g., total orders, total items ordered, total refunded amount per customer]
+Join rule: Keep rows from [PRIMARY TABLE] even when child records do not exist.
+
+Constraints:
+- Prevent fan-out by pre-aggregating each 1:N child table in its own CTE before joining to the primary grain.
+- Place optional-table filters inside the LEFT JOIN ON clause, not the WHERE clause.
+- Use COUNT(child.pk_col) instead of COUNT(*) on left-joined rows so missing children count as 0, and COALESCE sums to 0 when appropriate.
+- Use NOT EXISTS instead of NOT IN when excluding matching rows so NULLs cannot empty the result set.
+
+Confirm the final output grain and list any join edge cases that could still multiply rows.</code></pre>
+<h3 id="4-debug-sql-errors-or-wrong-aggregations">4. Debug SQL Errors or Wrong Aggregations</h3>
+<p>Run this prompt when a query fails to parse, throws a type error, or returns numbers that disagree with your source-of-truth report.</p>
+<pre><code class="language-text">Debug the following [SQL DIALECT] query. Do not rewrite unrelated sections.
+
+[TABLE SCHEMA]
+[PASTE SCHEMA BLOCK]
+
+Query:
+[PASTE FAILING SQL]
+
+Observed problem: [EXACT ERROR MESSAGE OR EXPECTED VS. ACTUAL RESULT]
+
+Tasks:
+1. Identify the exact line and root cause (syntax, GROUP BY completeness, HAVING vs. WHERE, UNION vs. UNION ALL, integer division, NULL handling, implicit cast, or join filter placement).
+2. Provide the minimal corrected query.
+3. Provide one short diagnostic SELECT query I can run to prove the bug is fixed and catch remaining edge cases.</code></pre>
+<h3 id="5-optimize-slow-queries-using-explain-output">5. Optimize Slow Queries Using EXPLAIN Output</h3>
+<p>Never ask for faster SQL blindly. Supply the actual execution plan so recommendations target real bottlenecks like sequential scans, sorts spilling to disk, or nested loops over millions of rows.</p>
+<pre><code class="language-text">Optimize this [SQL DIALECT] query using the execution plan below.
+
+[TABLE SCHEMA]
+[PASTE SCHEMA BLOCK INCLUDING EXISTING INDEXES AND ROW COUNTS]
+
+Query:
+[PASTE SQL]
+
+Execution plan:
+[PASTE EXPLAIN OR EXPLAIN ANALYZE OUTPUT]
+
+Constraints:
+- Keep output columns, grain, and NULL semantics identical.
+- Identify the top 2 costliest nodes in the EXPLAIN output (estimated vs. actual rows if provided).
+- Rewrite non-sargable filters (for example, wrapping indexed columns in DATE() or LOWER() unless backed by a matching expression index or case-insensitive collation) and eliminate unnecessary DISTINCT or window sorts.
+- Note whether your [SQL DIALECT] materializes or inlines CTE blocks and whether that helps or hurts this plan.
+
+Return:
+1. Rewritten query.
+2. Exact CREATE INDEX statements with equality columns before range and sort columns (note selectivity, leftmost-prefix rules, and covering/INCLUDE columns if supported).
+3. One warning on write overhead, storage, or locking trade-offs for each new index.</code></pre></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="common-sql-prompting-mistakes-troubleshooting">Common SQL Prompting Mistakes &amp; Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Mistake</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Omitting <code>[SQL DIALECT]</code></td><td>Invalid functions (<code>TOP</code> in PostgreSQL, <code>ILIKE</code> in MySQL)</td><td>State the exact engine and version, e.g., <code>PostgreSQL 16</code></td></tr><tr><td>Leaving out row cardinality</td><td>Double-counted <code>SUM()</code> values across 1:N joins</td><td>Specify PK/FK relationships and require pre-aggregated <code>CTE</code> blocks</td></tr><tr><td>Using <code>WHERE</code> on a <code>LEFT JOIN</code> table</td><td>Optional rows silently disappear (turns into <code>INNER JOIN</code>)</td><td>Move child-table predicates into the <code>ON</code> clause</td></tr><tr><td>Skipping <code>EXPLAIN</code> when tuning</td><td>Cosmetic rewrites that still trigger full table scans</td><td>Paste <code>EXPLAIN</code> (or <code>EXPLAIN ANALYZE</code> in Postgres/MySQL 8.0.18+) with row counts</td></tr><tr><td>Sending raw customer or PII rows</td><td>Compliance risk and bloated prompt tokens</td><td>Share only <code>[TABLE SCHEMA]</code>, types, and synthetic sample rows</td></tr></tbody></table></div>
+<blockquote><p><strong>Pro Tip:</strong> Before running an AI-generated query on staging or production, append one line to your prompt: <code>Include a self-contained test harness CTE using dialect-valid SELECT ... UNION ALL (or VALUES / VALUES ROW syntax with explicit CASTs for NULLs) containing 6 synthetic rows covering NULL keys, duplicates, zero amounts, and empty child records.</code> You can execute the logic immediately inside your SQL client and verify every boundary case without touching live tables.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="should-i-paste-real-database-rows-into-an-ai-prompt-when-debugging-sql">Should I paste real database rows into an AI prompt when debugging SQL?</h3>
+<p>No. Send only <code>[TABLE SCHEMA]</code> metadata, column data types, indexes, and 3 to 5 synthetic rows that mimic the failing pattern. That eliminates privacy exposure while giving the model everything it needs to diagnose <code>edge cases</code>.</p>
+<h3 id="why-does-the-ai-invent-indexes-or-functions-that-fail-in-my-database">Why does the AI invent indexes or functions that fail in my database?</h3>
+<p>Without an explicit <code>[SQL DIALECT]</code> and version number (such as <code>SQL Server 2022</code>, <code>BigQuery</code>, or <code>MySQL 8.0</code>), models blend syntax across engines. Pinning the exact dialect and version prevents invalid clauses like <code>QUALIFY</code>, <code>FILTER (WHERE ...)</code>, or unsupported JSON operators.</p>
+<h3 id="how-do-i-stop-sql-rewrites-from-nesting-unreadable-subqueries">How do I stop SQL rewrites from nesting unreadable subqueries?</h3>
+<p>Explicitly require one named <code>CTE</code> per logical step (filtering, deduplication, aggregation, final join) and forbid correlated subqueries in the <code>SELECT</code> list. If performance suffers in older engines that materialize every <code>CTE</code>, ask for a single pass with conditional aggregation using <code>CASE WHEN</code>.</p>
+<h3 id="which-explain-output-should-i-paste-for-accurate-query-tuning">Which EXPLAIN output should I paste for accurate query tuning?</h3>
+<p>Use <code>EXPLAIN (ANALYZE, BUFFERS)</code> in PostgreSQL, <code>EXPLAIN ANALYZE</code> in MySQL 8.0.18+, Actual Execution Plan plus <code>SET STATISTICS IO, TIME ON;</code> in SQL Server, <code>EXPLAIN USING TEXT</code> or Query Profile (<code>GET_QUERY_OPERATOR_STATS()</code>) in Snowflake, and Execution details / <code>INFORMATION_SCHEMA.JOBS</code> in BigQuery. Because <code>EXPLAIN ANALYZE</code> actually executes the query, run it on <code>SELECT</code> statements or wrap DML (<code>UPDATE</code>/<code>DELETE</code>) in a rolled-back transaction on non-production data.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-professional-emails/">Work AI Prompts for Professional Emails: Follow-Ups, Declines &amp; Escalations</a></h3><p>Copy-paste workplace AI prompts for crisp follow-up emails, polite declines, executive updates, and calm client escalations — without robotic AI fluff.</p><a class="article-card__cta" href="/articles/ai-prompts-professional-emails/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-excel-data-analysis/">AI Prompts for Excel Formulas, Data Cleaning &amp; Pivot Analysis</a></h3><p>Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.</p><a class="article-card__cta" href="/articles/ai-prompts-excel-data-analysis/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-research-summarization/">AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs</a></h3><p>Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-research-summarization/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=3" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

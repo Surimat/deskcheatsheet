@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/windows-11/</link>
     <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:19:14 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:08:02 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Windows 11 IPv4 Subnet &amp; CIDR Calculator + PowerShell</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/</link>
+      <description>Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/</guid>
+      <pubDate>Fri, 25 Dec 2026 20:08:02 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/windows-11-subnet-cidr-ip-calculator.png" length="110060" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/windows-11-subnet-cidr-ip-calculator.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Windows 11 Repair Script Builder (.ps1 &amp; .bat)</title>
       <link>https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/</link>

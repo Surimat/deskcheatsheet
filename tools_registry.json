@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)",
+      "slug": "windows-11-subnet-cidr-ip-calculator",
+      "url": "/calculators/windows-11-subnet-cidr-ip-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · Windows 11",
+      "topic_category": "windows-11",
+      "rss_feed": "windows",
+      "description": "Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.",
+      "reading_time": "Interactive Tool",
+      "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator",
+      "source_dir": "tools/windows-11-subnet-cidr-ip-calculator",
+      "script": "/assets/js/tools/windows-11-subnet-cidr-ip-calculator.js",
+      "date": "2026-12-25",
+      "source": "gemini",
+      "pin_title": "Windows 11 IPv4 Subnet & CIDR Calculator + PowerShell",
+      "pin_subtitle": "Compute subnet masks, host ranges, and copy-ready PowerShell IP commands.",
+      "pin_bullets": [
+        "Network, broadcast, subnet mask, and wildcard mask in real time",
+        "Exact usable IPv4 host range, host count, and private RFC 1918 check",
+        "Copy-ready Windows 11 PowerShell New-NetIPAddress static IP command"
+      ]
+    },
+    {
       "title": "Excel Column Letter to Number & Range Width Calculator",
       "slug": "excel-column-letter-number-converter",
       "url": "/calculators/excel-column-letter-number-converter/",

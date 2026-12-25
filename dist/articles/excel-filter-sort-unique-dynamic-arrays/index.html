@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel FILTER, SORT &amp; UNIQUE Cheat Sheet: Dynamic Array Formulas | DeskCheatSheet</title>
+  <meta name="description" content="Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel FILTER, SORT &amp; UNIQUE Cheat Sheet: Dynamic Array Formulas | DeskCheatSheet">
+  <meta property="og:description" content="Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/excel-filter-sort-unique-dynamic-arrays.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/excel-filter-sort-unique-dynamic-arrays.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "description": "Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.", "image": "https://deskcheatsheet.pages.dev/og/excel-filter-sort-unique-dynamic-arrays.png", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Excel FILTER formula return #CALC! when nothing matches?", "acceptedAnswer": {"@type": "Answer", "text": "Excel cannot spill an empty array onto a worksheet, so =FILTER( returns #CALC! whenever zero rows satisfy the include criteria (the same applies when =UNIQUE(..., FALSE, TRUE) finds no values appearing exactly once). Supply the optional third if_empty argument—such as \"No matches\" or \"\"—to return a clean fallback value instead."}}, {"@type": "Question", "name": "Can I use SORT and FILTER together with multiple criteria and still show a fallback message?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but avoid putting if_empty directly inside =FILTER( when =SORT( requests a column index greater than 1, because sorting a 1x1 fallback text cell by column 5 returns #VALUE!. Use =LET(f, FILTER(A2:E100, cond, \"No matches\"), IF(COLUMNS(f)=1, f, SORT(f, 5, -1))) to avoid masking unrelated cell errors, or use =IFERROR(SORT(FILTER(A2:E100, cond), 5, -1), \"No matches\") when your source data is error-free."}}, {"@type": "Question", "name": "What is the difference between SORT and SORTBY in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "=SORT( orders an array using numeric column positions inside the output itself (such as column 5 for Revenue). =SORTBY( orders an array using one or more external range or calculated arrays of matching height, letting you sort by hidden columns you exclude from the output or by dynamic aggregations like SUMIFS."}}, {"@type": "Question", "name": "How do I make a dynamic dropdown list using UNIQUE, SORT, and FILTER?", "acceptedAnswer": {"@type": "Answer", "text": "Enter =SORT(UNIQUE(FILTER(SalesData[Rep], (SalesData[Region]=\"West\")(SalesData[Rep]<>\"\"), \"No reps\"))) in a clean helper cell such as Lists!A2. Open Data > Data Validation, choose List, and set the Source to =Lists!$A$2# (Excel 365 and Excel 2021+) so the dropdown expands and shrinks automatically whenever records change."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel FILTER, SORT &amp; UNIQUE Cheat Sheet: Dynamic Array Formulas</h1>
+  <p class="content-lead">Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-25">2026-12-25</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#dynamic-array-quick-reference-table">Dynamic Array Quick-Reference Table</a></li><li><a href="#multiple-criteria-logic-operators">Multiple-Criteria Logic Operators</a></li><li><a href="#step-by-step-build-a-filtered-sorted-unique-report">Step-by-Step: Build a Filtered, Sorted, Unique Report</a></li><li><a href="#common-mistakes-troubleshooting">Common Mistakes &amp; Troubleshooting</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Excel&#x27;s dynamic array functions replace clunky PivotTables and helper columns with self-expanding spill formulas that recalculate the instant source data changes. This cheat sheet covers exact syntax, multiple-criteria boolean logic, nested pipelines, and error fixes for <code>FILTER</code>, <code>SORT</code>, <code>UNIQUE</code>, and <code>SORTBY</code> in Microsoft 365 and Excel 2021+.</p>
+<h2 id="dynamic-array-quick-reference-table">Dynamic Array Quick-Reference Table</h2>
+<p>All examples below reference a table named <code>SalesData</code> (or range <code>A2:E100</code>) with columns: <code>Date</code> (A), <code>Region</code> (B), <code>Rep</code> (C), <code>Category</code> (D), and <code>Revenue</code> (E).</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Exact Syntax</th><th>Copy-Ready Example</th><th>What It Returns</th></tr></thead><tbody><tr><td><code>FILTER</code></td><td><code>=FILTER(array, include, [if_empty])</code></td><td><code>=FILTER(A2:E100, B2:B100=&quot;West&quot;, &quot;No rows&quot;)</code></td><td>Matching rows, or fallback text if empty</td></tr><tr><td><code>SORT</code></td><td><code>=SORT(array, [sort_index], [sort_order], [by_col])</code></td><td><code>=SORT(A2:E100, 5, -1)</code></td><td>All rows sorted by column 5 descending (<code>1</code> asc, <code>-1</code> desc)</td></tr><tr><td><code>SORT</code> (multi-level)</td><td><code>=SORT(array, {idx1,idx2}, {ord1,ord2})</code></td><td><code>=SORT(A2:E100, {2,5}, {1,-1})</code></td><td>Sorted by Region asc, then Revenue desc</td></tr><tr><td><code>SORTBY</code></td><td><code>=SORTBY(array, by_array1, [ord1], ...)</code></td><td><code>=SORTBY(A2:C100, E2:E100, -1)</code></td><td>Columns A:C sorted by external column E descending</td></tr><tr><td><code>UNIQUE</code></td><td><code>=UNIQUE(array, [by_col], [exactly_once])</code></td><td><code>=UNIQUE(B2:B100)</code></td><td>Distinct list of values in first-seen order</td></tr><tr><td><code>UNIQUE</code> (singles)</td><td><code>=UNIQUE(array, FALSE, TRUE)</code></td><td><code>=UNIQUE(C2:C100, FALSE, TRUE)</code></td><td>Values appearing exactly one time</td></tr><tr><td>Combined pipeline</td><td><code>=SORT(UNIQUE(FILTER(...)))</code></td><td><code>=SORT(UNIQUE(FILTER(C2:C100, B2:B100=&quot;West&quot;, &quot;None&quot;)))</code></td><td>Alphabetical unique reps in the West region</td></tr></tbody></table></div>
+<h2 id="multiple-criteria-logic-operators">Multiple-Criteria Logic Operators</h2>
+<p>Never put standard <code>AND()</code> or <code>OR()</code> functions inside <code>=FILTER(</code> because they collapse arrays into a single <code>TRUE</code> or <code>FALSE</code> value. Use arithmetic operators instead to evaluate row-by-row boolean arrays (<code>TRUE = 1</code>, <code>FALSE = 0</code>; any non-zero sum counts as <code>TRUE</code>).</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/excel-column-letter-number-converter/">Excel Column Letter to Number &amp; Range Width Calculator</a></div><p class="tool-cta-banner__desc">Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/excel-column-letter-number-converter/">Open Free Tool &rarr;</a></aside>
+
+<div class="table-wrap"><table><thead><tr><th>Logic Type</th><th>Operator Pattern</th><th>Example <code>include</code> Expression</th></tr></thead><tbody><tr><td>AND (both required)</td><td><code>(cond1)*(cond2)</code></td><td><code>(B2:B100=&quot;West&quot;)*(E2:E100&gt;=5000)</code></td></tr><tr><td>OR (either allowed)</td><td><code>(cond1)+(cond2)</code></td><td><code>(B2:B100=&quot;West&quot;)+(B2:B100=&quot;East&quot;)</code></td></tr><tr><td>Combined AND + OR</td><td><code>((cond1)+(cond2))*(cond3)</code></td><td><code>((B2:B100=&quot;West&quot;)+(B2:B100=&quot;East&quot;))*(D2:D100&lt;&gt;&quot;Clearance&quot;)</code></td></tr><tr><td>Exclude / NOT</td><td><code>range&lt;&gt;&quot;text&quot;</code> or <code>(cond)=0</code></td><td><code>(D2:D100&lt;&gt;&quot;Internal&quot;)*(E2:E100&gt;0)</code></td></tr><tr><td>Partial text match</td><td><code>ISNUMBER(SEARCH(&quot;str&quot;, range))</code></td><td><code>ISNUMBER(SEARCH(&quot;pro&quot;, D2:D100))</code></td></tr><tr><td>Match against a list</td><td><code>(COUNTIF(list, range)&gt;0)*(range&lt;&gt;&quot;&quot;)</code></td><td><code>(COUNTIF(G2:G5, B2:B100)&gt;0)*(B2:B100&lt;&gt;&quot;&quot;)</code></td></tr><tr><td>Ignore blank cells</td><td><code>range&lt;&gt;&quot;&quot;</code></td><td><code>(C2:C100&lt;&gt;&quot;&quot;)*(E2:E100&gt;0)</code></td></tr></tbody></table></div>
+<p>Always wrap each condition in parentheses before multiplying or adding to preserve operator precedence. If a numeric column may contain stray text (which evaluates greater than any number in Excel), add <code>*ISNUMBER(E2:E100)</code> to guard comparisons.</p></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-build-a-filtered-sorted-unique-report">Step-by-Step: Build a Filtered, Sorted, Unique Report</h2>
+<h3 id="1-filter-with-multiple-criteria-and-an-ifempty-fallback">1. Filter with Multiple Criteria and an <code>if_empty</code> Fallback</h3>
+<p>Convert your raw dataset to an Excel Table (<code>Ctrl + T</code>, named <code>SalesData</code>) so new rows automatically enter your formulas while headers and totals rows stay excluded. Write the dynamic array formula in a blank cell outside the table, using <code>*</code> for AND, <code>+</code> for OR, and the <code>if_empty</code> third argument to prevent <code>#CALC!</code> errors.</p>
+<pre><code class="language-excel">=FILTER(SalesData, ((SalesData[Region]=&quot;West&quot;)+(SalesData[Region]=&quot;East&quot;))*(SalesData[Revenue]&gt;=5000), &quot;No matching rows&quot;)</code></pre>
+<p>To add a case-insensitive keyword filter and exclude blanks, multiply another condition onto the <code>include</code> argument (<code>SEARCH</code> errors on blanks, and <code>ISNUMBER</code> turns those safely into <code>FALSE</code>):</p>
+<pre><code class="language-excel">=FILTER(SalesData, ISNUMBER(SEARCH(&quot;pro&quot;, SalesData[Category]))*(SalesData[Rep]&lt;&gt;&quot;&quot;)*(SalesData[Revenue]&gt;=1000), &quot;No matching rows&quot;)</code></pre>
+<h3 id="2-sort-filtered-results-by-one-or-multiple-columns">2. Sort Filtered Results by One or Multiple Columns</h3>
+<p>Wrap <code>=FILTER(</code> inside <code>=SORT(</code> and pass a column index array plus a matching sort-order array (<code>1</code> for ascending, <code>-1</code> for descending). Putting <code>if_empty</code> directly inside <code>=SORT(</code> triggers <code>#VALUE!</code> whenever the sort index exceeds 1 on a 1x1 fallback text message, so guard with <code>LET</code> (checking <code>COLUMNS(f)=1</code> works for any multi-column range):</p>
+<pre><code class="language-excel">=LET(f, FILTER(A2:E100, (B2:B100=&quot;West&quot;)*(E2:E100&gt;=5000), &quot;No matching rows&quot;), IF(COLUMNS(f)=1, f, SORT(f, {2,5}, {1,-1})))</code></pre>
+<p>For a faster one-liner, omit <code>if_empty</code> and wrap <code>IFERROR</code> outside <code>=SORT(</code>—just note that <code>IFERROR</code> will also replace any pre-existing error cell inside matching rows with the fallback text:</p>
+<pre><code class="language-excel">=IFERROR(SORT(FILTER(A2:E100, (B2:B100=&quot;West&quot;)*(E2:E100&gt;=5000)), 5, -1), &quot;No matching rows&quot;)</code></pre>
+<h3 id="3-sort-by-columns-excluded-from-output-with-sortby">3. Sort by Columns Excluded from Output with <code>SORTBY</code></h3>
+<p>Use <code>=SORTBY(</code> whenever you need to sort by columns you exclude from the output, or by an external calculation such as total revenue per rep.</p>
+<pre><code class="language-excel">=SORTBY(A2:C100, B2:B100, 1, E2:E100, -1)</code></pre>
+<p>To rank unique sales reps by their total revenue in descending order while excluding blank cells and handling an empty column safely:</p>
+<pre><code class="language-excel">=LET(u, UNIQUE(FILTER(SalesData[Rep], SalesData[Rep]&lt;&gt;&quot;&quot;, &quot;No reps&quot;)), SORTBY(u, SUMIFS(SalesData[Revenue], SalesData[Rep], u), -1))</code></pre>
+<h3 id="4-extract-sorted-unique-lists-for-dropdowns">4. Extract Sorted Unique Lists for Dropdowns</h3>
+<p>Nest <code>=FILTER(</code> inside <code>=UNIQUE(</code> and <code>=SORT(</code> to generate clean, alphabetized distinct lists. Because a single-column array always sorts by column 1, <code>if_empty</code> works safely inside the inner <code>=FILTER(</code> without causing <code>#VALUE!</code>.</p>
+<pre><code class="language-excel">=SORT(UNIQUE(FILTER(SalesData[Rep], (SalesData[Region]=&quot;West&quot;)*(SalesData[Rep]&lt;&gt;&quot;&quot;), &quot;No reps&quot;)))</code></pre>
+<p>To audit anomalies by listing reps who closed only one order in the dataset, filter out blanks first (so a single blank cell does not appear as <code>0</code>), set <code>UNIQUE</code>&#x27;s third argument (<code>exactly_once</code>) to <code>TRUE</code>, and wrap with <code>IFERROR</code> in case zero single-order reps exist:</p>
+<pre><code class="language-excel">=IFERROR(SORT(UNIQUE(FILTER(SalesData[Rep], SalesData[Rep]&lt;&gt;&quot;&quot;), FALSE, TRUE)), &quot;No single-order reps&quot;)</code></pre>
+<h3 id="5-return-non-adjacent-columns-safely">5. Return Non-Adjacent Columns Safely</h3>
+<p>In Microsoft 365, Excel 2024+, and Excel for the Web, wrap <code>CHOOSECOLS</code> around your source range <em>before</em> filtering rows so <code>if_empty</code> catches empty results cleanly (and you can reorder columns arbitrarily):</p>
+<pre><code class="language-excel">=FILTER(CHOOSECOLS(A2:E100, 1, 3, 5), B2:B100=&quot;West&quot;, &quot;No matching rows&quot;)</code></pre>
+<p>In Excel 2021 (where <code>CHOOSECOLS</code> returns <code>#NAME?</code>), apply a horizontal <code>=FILTER(</code> mask inside the row filter—this keeps columns in their original left-to-right order:</p>
+<pre><code class="language-excel">=FILTER(FILTER(A2:E100, {1,0,1,0,1}), B2:B100=&quot;West&quot;, &quot;No matching rows&quot;)</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> Excel does not accept dynamic array formulas directly inside the Data Validation Source box. Place your <code>=SORT(UNIQUE(FILTER(...)))</code> formula on a dedicated <code>Lists</code> tab starting at cell <code>A2</code>, then point Data Validation (List source) to <code>=Lists!$A$2#</code>. The <code>#</code> spill operator links directly to the entire dynamic array so your dropdown updates automatically with zero named-range or <code>OFFSET</code> volatility.</p></blockquote>
+<h2 id="common-mistakes-troubleshooting">Common Mistakes &amp; Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Error / Symptom</th><th>Root Cause</th><th>Fix / Working Formula</th></tr></thead><tbody><tr><td><code>#SPILL!</code></td><td>Occupied cells, merged cells, or formula entered inside an Excel Table</td><td>Clear all cells below/right of the formula; move dynamic formulas out of structured Tables</td></tr><tr><td><code>#CALC!</code></td><td><code>=FILTER(</code> matched zero rows without <code>if_empty</code>, or <code>UNIQUE(..., FALSE, TRUE)</code> found zero single-occurrence items</td><td>Add <code>if_empty</code>: <code>=FILTER(A2:E100, B2:B100=&quot;West&quot;, &quot;No matches&quot;)</code>, or wrap <code>IFERROR</code> around <code>UNIQUE</code> singles</td></tr><tr><td><code>#VALUE!</code></td><td>Mismatched row heights, or <code>=SORT(</code> using index <code>&gt;1</code> on a 1x1 <code>if_empty</code> text result</td><td>Align all ranges (<code>A2:E100</code> with <code>B2:B100</code>); use <code>LET</code> or <code>IFERROR</code> around <code>=SORT(</code></td></tr><tr><td>Wrong / empty results</td><td>Used <code>AND()</code> or <code>OR()</code> instead of arithmetic operators</td><td>Replace <code>AND(a,b)</code> with <code>(a)*(b)</code> and <code>OR(a,b)</code> with <code>(a)+(b)</code></td></tr><tr><td><code>#NAME?</code></td><td>Excel 2019 or earlier, or <code>CHOOSECOLS</code> used in Excel 2021</td><td>Use Microsoft 365 / Excel 2021+, or swap <code>CHOOSECOLS</code> for a horizontal <code>=FILTER(</code> mask</td></tr><tr><td>Stray <code>0</code> row in output</td><td>Source range includes blank cells that Excel coerces to zero</td><td>Convert data to an Excel Table or filter out blanks with <code>*(range&lt;&gt;&quot;&quot;)</code></td></tr><tr><td><code>#REF!</code> on <code>#</code> reference</td><td>Referenced spill anchor cell was deleted or source workbook is closed</td><td>Restore the anchor formula or keep the source workbook open</td></tr></tbody></table></div>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-my-excel-filter-formula-return-calc-when-nothing-matches">Why does my Excel FILTER formula return #CALC! when nothing matches?</h3>
+<p>Excel cannot spill an empty array onto a worksheet, so <code>=FILTER(</code> returns <code>#CALC!</code> whenever zero rows satisfy the <code>include</code> criteria (the same applies when <code>=UNIQUE(..., FALSE, TRUE)</code> finds no values appearing exactly once). Supply the optional third <code>if_empty</code> argument—such as <code>&quot;No matches&quot;</code> or <code>&quot;&quot;</code>—to return a clean fallback value instead.</p>
+<h3 id="can-i-use-sort-and-filter-together-with-multiple-criteria-and-still-show-a-fallback-message">Can I use SORT and FILTER together with multiple criteria and still show a fallback message?</h3>
+<p>Yes, but avoid putting <code>if_empty</code> directly inside <code>=FILTER(</code> when <code>=SORT(</code> requests a column index greater than 1, because sorting a 1x1 fallback text cell by column 5 returns <code>#VALUE!</code>. Use <code>=LET(f, FILTER(A2:E100, cond, &quot;No matches&quot;), IF(COLUMNS(f)=1, f, SORT(f, 5, -1)))</code> to avoid masking unrelated cell errors, or use <code>=IFERROR(SORT(FILTER(A2:E100, cond), 5, -1), &quot;No matches&quot;)</code> when your source data is error-free.</p>
+<h3 id="what-is-the-difference-between-sort-and-sortby-in-excel">What is the difference between SORT and SORTBY in Excel?</h3>
+<p><code>=SORT(</code> orders an array using numeric column positions inside the output itself (such as column <code>5</code> for Revenue). <code>=SORTBY(</code> orders an array using one or more external range or calculated arrays of matching height, letting you sort by hidden columns you exclude from the output or by dynamic aggregations like <code>SUMIFS</code>.</p>
+<h3 id="how-do-i-make-a-dynamic-dropdown-list-using-unique-sort-and-filter">How do I make a dynamic dropdown list using UNIQUE, SORT, and FILTER?</h3>
+<p>Enter <code>=SORT(UNIQUE(FILTER(SalesData[Rep], (SalesData[Region]=&quot;West&quot;)*(SalesData[Rep]&lt;&gt;&quot;&quot;), &quot;No reps&quot;)))</code> in a clean helper cell such as <code>Lists!A2</code>. Open <strong>Data &gt; Data Validation</strong>, choose <strong>List</strong>, and set the Source to <code>=Lists!$A$2#</code> (Excel 365 and Excel 2021+) so the dropdown expands and shrinks automatically whenever records change.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=3" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -7,6 +7,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## Free Interactive Online Tools
 
+- [Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)](https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/): Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.
 - [Excel Column Letter to Number & Range Width Calculator](https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/): Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.
 - [VLOOKUP to XLOOKUP Formula Converter](https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/): Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.
 - [List to CSV Cleaner & Delimiter Formatter](https://deskcheatsheet.pages.dev/calculators/list-to-csv-cleaner/): Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.
@@ -19,6 +20,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 ## Excel Formula Cheat Sheets
 
 - [Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules](https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/): Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.
+- [Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas](https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/): Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.
 - [Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas](https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/): Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.
 - [Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH](https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/): Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.
 - [INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas](https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/): Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.
@@ -43,6 +45,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 - [AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters](https://deskcheatsheet.pages.dev/articles/ai-prompts-resume-tailoring-cover-letters/): Copy-ready AI prompts to tailor your resume to any job description, extract ATS keywords, rewrite bullets with STAR, and draft tight cover letters.
 - [AI Prompts for Slide Decks, Presentations & Speaker Notes](https://deskcheatsheet.pages.dev/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/): Copy-ready AI prompts for PowerPoint and Google Slides: build executive outlines, action titles, visual layouts, speaker notes, and tough Q&A prep fast.
 - [AI Prompts for SOPs, Project Plans & Weekly Status Reports](https://deskcheatsheet.pages.dev/articles/ai-prompts-project-planning-sop/): Draft crystal-clear Standard Operating Procedures (SOPs), project milestone plans, RACI matrices, and RAG weekly status reports with ready-to-paste AI prompts.
+- [AI Prompts for SQL Queries, Joins, Debugging & Query Tuning](https://deskcheatsheet.pages.dev/articles/ai-prompts-sql-queries-debugging-optimization/): Copy-ready AI prompts for writing and debugging SQL queries, multi-table joins, CTE refactors, and EXPLAIN plan tuning with exact schema templates.
 - [Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations](https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/): Copy-paste workplace AI prompts for crisp follow-up emails, polite declines, executive updates, and calm client escalations — without robotic AI fluff.
 
 ## Feeds & Site Pages

@@ -156,6 +156,48 @@
       "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-token-cost-calculator.png",
       "board": "AI Prompts",
       "published_at": "2026-12-25T10:19:15Z"
+    },
+    {
+      "slug": "vlookup-to-xlookup-converter",
+      "category": "calculators",
+      "rss_feed": "excel",
+      "status": "published_rss",
+      "article_title": "VLOOKUP to XLOOKUP Formula Converter",
+      "pin_title": "Free VLOOKUP to XLOOKUP Formula Converter",
+      "pin_description": "Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy. Try this free browser tool now — no sign-up required! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/",
+      "pin_image": "pins/vlookup-to-xlookup-converter.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/vlookup-to-xlookup-converter.png",
+      "board": "Excel Cheat Sheets",
+      "published_at": "2026-12-25T20:08:01Z"
+    },
+    {
+      "slug": "windows-11-subnet-cidr-ip-calculator",
+      "category": "calculators",
+      "rss_feed": "windows",
+      "status": "published_rss",
+      "article_title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)",
+      "pin_title": "Windows 11 IPv4 Subnet & CIDR Calculator + PowerShell",
+      "pin_description": "Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/",
+      "pin_image": "pins/windows-11-subnet-cidr-ip-calculator.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/windows-11-subnet-cidr-ip-calculator.png",
+      "board": "Windows 11 Fixes",
+      "published_at": "2026-12-25T20:08:02Z"
+    },
+    {
+      "slug": "ai-prompts-professional-emails",
+      "category": "ai-prompts",
+      "rss_feed": "ai",
+      "status": "published_rss",
+      "article_title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations",
+      "pin_title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations",
+      "pin_description": "Copy-paste workplace AI prompts for crisp follow-up emails, polite declines, executive updates, and calm client escalations — without robotic AI fluff. Save this cheat sheet for fast desk reference! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/",
+      "pin_image": "pins/ai-prompts-professional-emails.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-professional-emails.png",
+      "board": "AI Prompts",
+      "published_at": "2026-12-25T20:08:03Z"
     }
   ]
 }

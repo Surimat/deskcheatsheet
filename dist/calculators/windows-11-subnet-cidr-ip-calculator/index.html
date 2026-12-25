@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 11 IPv4 Subnet &amp; CIDR Calculator (With PowerShell Command) | DeskCheatSheet</title>
+  <meta name="description" content="Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Windows 11 IPv4 Subnet &amp; CIDR Calculator (With PowerShell Command) | DeskCheatSheet">
+  <meta property="og:description" content="Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/windows-11-subnet-cidr-ip-calculator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/windows-11-subnet-cidr-ip-calculator.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find my Windows 11 network adapter name for New-NetIPAddress?", "acceptedAnswer": {"@type": "Answer", "text": "Open PowerShell and run Get-NetAdapter. Look at the Name column (commonly Ethernet or Wi-Fi) and use that exact value inside the -InterfaceAlias parameter of the generated command."}}, {"@type": "Question", "name": "Why are usable hosts two less than total addresses?", "acceptedAnswer": {"@type": "Answer", "text": "For standard subnets from /8 through /30, the first IP is reserved as the network identifier and the last IP is reserved as the broadcast address. Special exceptions are /31 (2 usable hosts for RFC 3021 point-to-point links) and /32 (1 host route address)."}}, {"@type": "Question", "name": "How do I switch Windows 11 back from a static IP to DHCP?", "acceptedAnswer": {"@type": "Answer", "text": "Run Set-NetIPInterface -InterfaceAlias \"Ethernet\" -Dhcp Enabled followed by Set-DnsClientServerAddress -InterfaceAlias \"Ethernet\" -ResetServerAddresses in an elevated PowerShell window to restore automatic IP and DNS assignment."}}, {"@type": "Question", "name": "What is a wildcard mask used for?", "acceptedAnswer": {"@type": "Answer", "text": "A wildcard mask is the bitwise inverse of the subnet mask (255.255.255.255 - Subnet Mask). Routers, firewalls, and OSPF routing rules use wildcard masks to specify which bits of an IPv4 address must match exactly and which bits can vary."}}]}</script>
+</head>
+<body class="page-type-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/calculators/">Tools &amp; Calculators</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <div class="tool-header-badges">
+    <span class="badge badge--calculators">Free Online Tool</span>
+    <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  </div>
+  <h1>Windows 11 IPv4 Subnet &amp; CIDR Calculator (With PowerShell Command)</h1>
+  <p class="content-lead">Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.</p>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <section class="calc-card" id="tool-root" aria-label="Windows 11 IPv4 Subnet and CIDR Calculator"><div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn is-active" data-preset="home">Home LAN (192.168.1.10/24)</button><button type="button" class="preset-btn" data-preset="office">Office VLAN (10.20.5.100/22)</button><button type="button" class="preset-btn" data-preset="p2p">Small Point-to-Point (172.16.0.5/30)</button></div><div class="calc-grid"><div class="field"><label for="ipv4-input">IPv4 Address</label><input type="text" id="ipv4-input" value="192.168.1.10" placeholder="e.g. 192.168.1.42" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="text" aria-describedby="ip-alert"><small>Enter a dotted-quad IPv4 address (0.0.0.0 to 255.255.255.255).</small></div><div class="field"><label for="cidr-select">CIDR Prefix Length</label><select id="cidr-select"><option value="8">/8 (255.0.0.0)</option><option value="9">/9 (255.128.0.0)</option><option value="10">/10 (255.192.0.0)</option><option value="11">/11 (255.224.0.0)</option><option value="12">/12 (255.240.0.0)</option><option value="13">/13 (255.248.0.0)</option><option value="14">/14 (255.252.0.0)</option><option value="15">/15 (255.254.0.0)</option><option value="16">/16 (255.255.0.0)</option><option value="17">/17 (255.255.128.0)</option><option value="18">/18 (255.255.192.0)</option><option value="19">/19 (255.255.224.0)</option><option value="20">/20 (255.255.240.0)</option><option value="21">/21 (255.255.248.0)</option><option value="22">/22 (255.255.252.0)</option><option value="23">/23 (255.255.254.0)</option><option value="24" selected="selected">/24 (255.255.255.0)</option><option value="25">/25 (255.255.255.128)</option><option value="26">/26 (255.255.255.192)</option><option value="27">/27 (255.255.255.224)</option><option value="28">/28 (255.255.255.240)</option><option value="29">/29 (255.255.255.248)</option><option value="30">/30 (255.255.255.252)</option><option value="31">/31 (255.255.255.254)</option><option value="32">/32 (255.255.255.255)</option></select><small>Choose prefix length from /8 to /32 (Windows -PrefixLength).</small></div></div><div class="tool-alert" id="ip-alert" role="alert" hidden="hidden"></div><div class="results-grid" data-tool-result="true" aria-live="polite"><div class="result-tile result-tile--highlight"><span class="result-label">Network / Broadcast</span><strong class="result-value" id="res-net-bcast">192.168.1.0 / 192.168.1.255</strong><small class="result-sub" id="res-cidr-label">/24 · Class C</small></div><div class="result-tile result-tile--highlight"><span class="result-label">Usable Host Count</span><strong class="result-value" id="res-host-count">254</strong><small class="result-sub" id="res-host-range">192.168.1.1 - 192.168.1.254</small></div><div class="result-tile"><span class="result-label">Subnet Mask</span><strong class="result-value" id="res-subnet-mask">255.255.255.0</strong><small class="result-sub" id="res-total-ips">256 total addresses</small></div><div class="result-tile"><span class="result-label">Wildcard Mask</span><strong class="result-value" id="res-wildcard-mask">0.0.0.255</strong><small class="result-sub" id="res-ip-scope">Private (RFC 1918)</small></div></div><div class="tool-output-panel"><div class="tool-output-header"><span class="tool-output-label">Windows 11 PowerShell Static IP Command (Run as Administrator)</span><div class="tool-output-actions"><button type="button" class="tool-btn tool-btn--dark" id="copy-btn">Copy</button></div></div><pre class="tool-code-box" id="output-box" data-tool-result="true" aria-live="polite"></pre></div><div class="tool-table-wrap"><table class="tool-table"><thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">IPv4 Address</th><td id="tbl-ip">192.168.1.10</td></tr><tr><th scope="row">CIDR Notation</th><td id="tbl-cidr">192.168.1.0/24</td></tr><tr><th scope="row">Network Address</th><td id="tbl-network">192.168.1.0</td></tr><tr><th scope="row">First Usable Host</th><td id="tbl-first">192.168.1.1</td></tr><tr><th scope="row">Last Usable Host</th><td id="tbl-last">192.168.1.254</td></tr><tr><th scope="row">Broadcast Address</th><td id="tbl-broadcast">192.168.1.255</td></tr><tr><th scope="row">Subnet Mask</th><td id="tbl-mask">255.255.255.0</td></tr><tr><th scope="row">Wildcard Mask</th><td id="tbl-wildcard">0.0.0.255</td></tr><tr><th scope="row">Total Addresses</th><td id="tbl-total">256</td></tr><tr><th scope="row">Usable Hosts</th><td id="tbl-usable">254</td></tr><tr><th scope="row">Class &amp; Scope</th><td id="tbl-class">Class C · Private (RFC 1918)</td></tr><tr><th scope="row">Binary Subnet Mask</th><td id="tbl-mask-bin">11111111.11111111.11111111.00000000</td></tr></tbody></table></div></section>
+
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose"><h2>How to Use the Windows 11 IPv4 Subnet &amp; CIDR Calculator</h2><ol><li><strong>Pick a preset or enter an IPv4 address:</strong> Click one of the quick presets (Home LAN, Office VLAN, or Small Point-to-Point) or type any valid dotted-quad address into the IPv4 field.</li><li><strong>Select the CIDR prefix length:</strong> Choose a prefix length between <code>/8</code> and <code>/32</code>. Windows 11 PowerShell uses this exact value for the <code>-PrefixLength</code> parameter.</li><li><strong>Review subnet metrics:</strong> Verify the network address, broadcast address, subnet mask, wildcard mask, usable host range, total address count, and RFC 1918 private status in the KPI cards and breakdown table.</li><li><strong>Copy and run in Windows 11 Terminal:</strong> Click <strong>Copy</strong> on the PowerShell panel, open Windows Terminal or PowerShell as Administrator, replace <code>"Ethernet"</code> if your adapter has a different name, and adjust the suggested gateway or DNS addresses if required.</li></ol><h2>Common IPv4 Subnet Reference &amp; Examples</h2><div class="table-wrap"><table><thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Wildcard Mask</th><th>Total IPs</th><th>Usable Hosts</th><th>Typical Use Case</th></tr></thead><tbody><tr><td><code>/8</code></td><td>255.0.0.0</td><td>0.255.255.255</td><td>16,777,216</td><td>16,777,214</td><td>Large enterprise private space (10.0.0.0/8)</td></tr><tr><td><code>/16</code></td><td>255.255.0.0</td><td>0.0.255.255</td><td>65,536</td><td>65,534</td><td>Campus or cloud VPC network block</td></tr><tr><td><code>/22</code></td><td>255.255.252.0</td><td>0.0.3.255</td><td>1,024</td><td>1,022</td><td>Multi-floor office VLAN or Wi-Fi pool</td></tr><tr><td><code>/24</code></td><td>255.255.255.0</td><td>0.0.0.255</td><td>256</td><td>254</td><td>Standard home LAN or small office subnet</td></tr><tr><td><code>/26</code></td><td>255.255.255.192</td><td>0.0.0.63</td><td>64</td><td>62</td><td>Segmented department, server, or printer VLAN</td></tr><tr><td><code>/30</code></td><td>255.255.255.252</td><td>0.0.0.3</td><td>4</td><td>2</td><td>Point-to-point router or firewall uplink</td></tr></tbody></table></div><h2>Frequently Asked Questions</h2><h3>How do I find my Windows 11 network adapter name for New-NetIPAddress?</h3><p>Open PowerShell and run <code>Get-NetAdapter</code>. Look at the <strong>Name</strong> column (commonly <code>Ethernet</code> or <code>Wi-Fi</code>) and use that exact value inside the <code>-InterfaceAlias</code> parameter of the generated command.</p><h3>Why are usable hosts two less than total addresses?</h3><p>For standard subnets from <code>/8</code> through <code>/30</code>, the first IP is reserved as the network identifier and the last IP is reserved as the broadcast address. Special exceptions are <code>/31</code> (2 usable hosts for RFC 3021 point-to-point links) and <code>/32</code> (1 host route address).</p><h3>How do I switch Windows 11 back from a static IP to DHCP?</h3><p>Run <code>Set-NetIPInterface -InterfaceAlias "Ethernet" -Dhcp Enabled</code> followed by <code>Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ResetServerAddresses</code> in an elevated PowerShell window to restore automatic IP and DNS assignment.</p><h3>What is a wildcard mask used for?</h3><p>A wildcard mask is the bitwise inverse of the subnet mask (<code>255.255.255.255 - Subnet Mask</code>). Routers, firewalls, and OSPF routing rules use wildcard masks to specify which bits of an IPv4 address must match exactly and which bits can vary.</p></article>
+
+<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-repair-script-builder/">Windows 11 Repair Script Builder (PowerShell &amp; CMD)</a></h3><p>Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.</p><a class="article-card__cta" href="/calculators/windows-11-repair-script-builder/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/monitor-ppi-scaling-calculator/">Monitor PPI &amp; Windows 11 Scaling Calculator</a></h3><p>Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24&quot; 1080p, 27&quot; 1440p, 32&quot; 4K, and laptops.</p><a class="article-card__cta" href="/calculators/monitor-ppi-scaling-calculator/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/pc-power-calculator/">PC Power Consumption &amp; Electricity Cost Calculator</a></h3><p>Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.</p><a class="article-card__cta" href="/calculators/pc-power-calculator/">Open Tool &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=3" defer></script>
+  <script src="/assets/js/tools/windows-11-subnet-cidr-ip-calculator.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

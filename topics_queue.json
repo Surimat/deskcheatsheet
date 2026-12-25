@@ -15,9 +15,9 @@
         "=SORTBY(",
         "if_empty"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-25T20:05:01Z",
+      "generated_slug": "excel-filter-sort-unique-dynamic-arrays"
     },
     {
       "id": "excel-02",
@@ -369,9 +369,9 @@
         "EXPLAIN",
         "edge cases"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-25T20:08:01Z",
+      "generated_slug": "ai-prompts-sql-queries-debugging-optimization"
     },
     {
       "id": "ai-03",
