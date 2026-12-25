@@ -85,7 +85,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_RUM_SITE_TAG: ${{ secrets.CLOUDFLARE_RUM_SITE_TAG }}
+          SITE_URL: https://deskcheatsheet.pages.dev
           PUBLISH_STATUS: ${{ needs.publish-daily.result }}
           DEPLOY_STATUS: ${{ needs.deploy-pages.result }}
+          INDEXNOW_STATUS: ${{ needs.deploy-pages.outputs.indexnow_status }}
+          INDEXNOW_URLS: ${{ needs.deploy-pages.outputs.indexnow_urls }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 notify_telegram.py

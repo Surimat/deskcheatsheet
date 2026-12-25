@@ -79,6 +79,19 @@ def load_sitemap_urls(sitemap_path: Path, expected_host: str) -> List[str]:
     return urls
 
 
+def _write_github_output(status: int, url_count: int) -> None:
+    """Emit status and url_count into $GITHUB_OUTPUT when running inside GitHub Actions."""
+    out_path = (os.environ.get("GITHUB_OUTPUT") or "").strip()
+    if not out_path:
+        return
+    try:
+        with open(out_path, "a", encoding="utf-8") as fh:
+            fh.write(f"status={status}\n")
+            fh.write(f"urls={url_count}\n")
+    except OSError as exc:
+        print(f"[IndexNow] Warning: could not write GITHUB_OUTPUT: {exc}")
+
+
 def submit_urls(
     site_url: str = DEFAULT_SITE_URL,
     sitemap_path: Path = DEFAULT_SITEMAP,
@@ -91,20 +104,24 @@ def submit_urls(
     Submit sitemap URLs to IndexNow.
     Returns the HTTP status code on response (or 0 on skipped/error), never raising to caller.
     """
+    url_count = 0
     try:
         site_url = site_url.rstrip("/")
         parsed_site = urllib.parse.urlparse(site_url)
         host = parsed_site.netloc
         if not host:
             print(f"[IndexNow] Warning: invalid site URL '{site_url}' — skipping submission.")
+            _write_github_output(0, 0)
             return 0
 
         key, key_filename = discover_indexnow_key(explicit_key)
         key_location = f"{site_url}/{key_filename}"
         url_list = load_sitemap_urls(sitemap_path, expected_host=host)
+        url_count = len(url_list)
 
         if not url_list:
             print(f"[IndexNow] Warning: no URLs found in {sitemap_path} for host '{host}' — skipping.")
+            _write_github_output(0, 0)
             return 0
 
         payload = {
@@ -117,6 +134,7 @@ def submit_urls(
 
         if dry_run:
             print(f"[IndexNow] Dry run -> endpoint={endpoint}, host={host}, keyLocation={key_location}, urls={len(url_list)}")
+            _write_github_output(0, url_count)
             return 0
 
         req = urllib.request.Request(
@@ -136,6 +154,7 @@ def submit_urls(
             print(
                 f"[IndexNow] Submitted {len(url_list)} URLs for {host} -> HTTP {status} {resp.reason}{snippet}"
             )
+            _write_github_output(int(status), url_count)
             return int(status)
 
     except urllib.error.HTTPError as exc:
@@ -146,12 +165,15 @@ def submit_urls(
             pass
         detail = f" | body={err_body}" if err_body else ""
         print(f"[IndexNow] Warning: HTTP {exc.code} {exc.reason} from {endpoint}{detail}")
+        _write_github_output(int(exc.code), url_count)
         return int(exc.code)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         print(f"[IndexNow] Warning: network error submitting to {endpoint}: {exc}")
+        _write_github_output(0, url_count)
         return 0
     except Exception as exc:
         print(f"[IndexNow] Warning: unexpected error ({type(exc).__name__}): {exc}")
+        _write_github_output(0, url_count)
         return 0
 
 

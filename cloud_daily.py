@@ -37,6 +37,7 @@ import json
 import os
 import re
 import shutil
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -1552,7 +1553,23 @@ def collect_unpublished_candidates(
     return buckets
 
 
+def _count_dist_artifacts() -> Tuple[int, int]:
+    """Count Markdown links in dist/llms.txt and PNG files in dist/og/."""
+    llms_links = 0
+    llms_path = build.DIST_DIR / "llms.txt"
+    if llms_path.exists():
+        try:
+            text = llms_path.read_text(encoding="utf-8", errors="replace")
+            llms_links = len(re.findall(r"^- \[.+?\]\(https?://", text, flags=re.MULTILINE))
+        except OSError:
+            llms_links = 0
+    og_dir = build.DIST_DIR / "og"
+    og_images = sum(1 for p in og_dir.glob("*.png") if p.is_file()) if og_dir.exists() else 0
+    return llms_links, og_images
+
+
 def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = False) -> Dict[str, Any]:
+    started_mono = time.monotonic()
     site_url = site_url.rstrip("/")
     domain = re.sub(r"^https?://", "", site_url).rstrip("/")
 
@@ -1560,6 +1577,7 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "site_url": site_url,
         "mode": "skip-generate" if skip_generate else "autopilot",
+        "duration_seconds": 0.0,
         "rotation": {},
         "tool": {"status": "skipped"},
         "articles": [],
@@ -1662,12 +1680,15 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         state["published"] = published_list
         save_published_state(state)
 
-        # Step 4: Rebuild entire static site + dist/pins/ + 3 RSS feeds
+        # Step 4: Rebuild entire static site + dist/pins/ + 3 RSS feeds + dist/og/ + dist/llms.txt
         build_summary = build.build_site(site_url=site_url)
+        llms_links, og_images = _count_dist_artifacts()
         report["site_totals"] = {
             "tools": build_summary["calculators"],
             "articles": build_summary["articles"],
             "sitemap_urls": build_summary["sitemap_urls"],
+            "llms_links": llms_links,
+            "og_images": og_images,
             "pins": build_summary["pins_copied"],
             "rss_counts": build_summary["rss_counts"],
         }
@@ -1675,7 +1696,7 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         print(
             f"[Autopilot] Build complete -> articles={build_summary['articles']}, "
             f"tools={build_summary['calculators']}, pins={build_summary['pins_copied']}, "
-            f"rss={build_summary['rss_counts']}"
+            f"llms_links={llms_links}, og_images={og_images}, rss={build_summary['rss_counts']}"
         )
 
         return {
@@ -1688,6 +1709,11 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         report["errors"].append(f"{type(exc).__name__}: {exc}")
         raise
     finally:
+        report["duration_seconds"] = round(time.monotonic() - started_mono, 1)
+        if "llms_links" not in report["site_totals"] or "og_images" not in report["site_totals"]:
+            llms_links, og_images = _count_dist_artifacts()
+            report["site_totals"].setdefault("llms_links", llms_links)
+            report["site_totals"].setdefault("og_images", og_images)
         # Always compute current queue counts and persist daily_report.json for artifact upload
         try:
             existing_art_slugs, _ = get_existing_topics()

@@ -9,6 +9,13 @@ on:
       - 'functions/**'
   workflow_dispatch:
   workflow_call:
+    outputs:
+      indexnow_status:
+        description: "HTTP status returned by IndexNow (or 0 on network/skipped error)"
+        value: ${{ jobs.deploy.outputs.indexnow_status }}
+      indexnow_urls:
+        description: "Number of URLs submitted to IndexNow"
+        value: ${{ jobs.deploy.outputs.indexnow_urls }}
 
 concurrency:
   group: deploy-cloudflare-pages
@@ -17,6 +24,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow_status: ${{ steps.indexnow.outputs.status }}
+      indexnow_urls: ${{ steps.indexnow.outputs.urls }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,6 +41,7 @@ jobs:
           command: pages deploy dist --project-name=deskcheatsheet --branch=main
 
       - name: Notify IndexNow after CDN propagation
+        id: indexnow
         env:
           SITE_URL: https://deskcheatsheet.pages.dev
         run: |
