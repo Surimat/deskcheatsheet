@@ -25,10 +25,12 @@ BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
 TEMPLATES_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
+TOOLS_DIR = BASE_DIR / "tools"
 PINS_DIR = BASE_DIR / "pins"
 DIST_DIR = BASE_DIR / "dist"
 AD_CONFIG_PATH = BASE_DIR / "ad_config.json"
 PUBLISHED_PINS_PATH = BASE_DIR / "published_pins.json"
+TOOLS_REGISTRY_PATH = BASE_DIR / "tools_registry.json"
 RSS_MAX_ITEMS = 30
 
 RSS_FEEDS: Dict[str, Dict[str, str]] = {
@@ -58,15 +60,13 @@ CATEGORY_TO_RSS_FEED: Dict[str, str] = {
     "ai-prompts": "ai",
 }
 
-CALCULATOR_TO_RSS_FEED: Dict[str, str] = {
-    "vlookup-to-xlookup-converter": "excel",
-    "list-to-csv-cleaner": "excel",
-    "percentage-calculator": "excel",
-    "windows-11-repair-script-builder": "windows",
-    "monitor-ppi-scaling-calculator": "windows",
-    "pc-power-calculator": "windows",
-    "ai-token-cost-calculator": "ai",
+TOOL_CATEGORY_SHORT_LABEL: Dict[str, str] = {
+    "excel": "Excel",
+    "windows-11": "Windows 11",
+    "ai-prompts": "AI Prompts",
 }
+
+CALCULATOR_TO_RSS_FEED: Dict[str, str] = {}
 
 DEFAULT_SITE_URL = os.environ.get("SITE_URL", "https://deskcheatsheet.pages.dev").rstrip("/")
 
@@ -100,174 +100,75 @@ CATEGORIES: Dict[str, Dict[str, str]] = {
         "label": "Free Tools",
         "nav_key": "NAV_CALC",
         "title": "Free Interactive Desk Tools & Calculators",
-        "short_desc": "Instant browser utilities for VLOOKUP-to-XLOOKUP conversion, CSV list cleaning, Windows 11 repair scripts, monitor PPI scaling, AI token costs, percentages, and PC power.",
+        "short_desc": "Instant browser utilities for Excel formula builders, CSV cleaning, Windows 11 repair scripts, monitor scaling, AI token costs, percentages, and PC power.",
         "meta_desc": "Free zero-bloat browser tools and calculators for Excel formulas, Windows 11 repair scripts, monitor scaling, AI API token costs, and everyday desk math.",
     },
 }
 
-CALCULATORS: List[Dict[str, Any]] = [
-    {
-        "title": "VLOOKUP to XLOOKUP Formula Converter",
-        "slug": "vlookup-to-xlookup-converter",
-        "url": "/calculators/vlookup-to-xlookup-converter/",
-        "category": "calculators",
-        "category_label": "Free Tool · Excel",
-        "topic_category": "excel",
-        "rss_feed": "excel",
-        "description": "Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.",
-        "reading_time": "Interactive Tool",
-        "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror",
-        "top_tpl": "tool_vlookup_top.html",
-        "bottom_tpl": "tool_vlookup_bottom.html",
-        "script": "/assets/js/tool-vlookup-xlookup.js",
-        "date": "2026-12-25",
-        "pin_title": "Free VLOOKUP to XLOOKUP Formula Converter",
-        "pin_subtitle": "Paste any legacy VLOOKUP and get an instant modern XLOOKUP formula",
-        "pin_bullets": [
-          "Auto-calculates exact lookup and return column ranges",
-          "Unwraps IFERROR/IFNA into XLOOKUP's built-in fallback",
-          "Shows step-by-step argument mapping with 1-click Copy",
-        ],
-    },
-    {
-        "title": "List to CSV Cleaner & Delimiter Formatter",
-        "slug": "list-to-csv-cleaner",
-        "url": "/calculators/list-to-csv-cleaner/",
-        "category": "calculators",
-        "category_label": "Free Tool · Excel",
-        "topic_category": "excel",
-        "rss_feed": "excel",
-        "description": "Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.",
-        "reading_time": "Interactive Tool",
-        "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join",
-        "top_tpl": "tool_csv_top.html",
-        "bottom_tpl": "tool_csv_bottom.html",
-        "script": "/assets/js/tool-list-csv.js",
-        "date": "2026-12-25",
-        "pin_title": "Free List to CSV Cleaner & Deduplicator Tool",
-        "pin_subtitle": "Clean messy spreadsheets, remove duplicates & format CSV or SQL IN lists",
-        "pin_bullets": [
-          "Remove duplicates, empty rows & extra spaces in 1 click",
-          "Join with commas, semicolons, pipes, tabs, or custom text",
-          "Wrap items in single or double quotes for Excel & SQL",
-        ],
-    },
-    {
-        "title": "Windows 11 Repair Script Builder (PowerShell & CMD)",
-        "slug": "windows-11-repair-script-builder",
-        "url": "/calculators/windows-11-repair-script-builder/",
-        "category": "calculators",
-        "category_label": "Free Tool · Windows 11",
-        "topic_category": "windows-11",
-        "rss_feed": "windows",
-        "description": "Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.",
-        "reading_time": "Interactive Tool",
-        "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer",
-        "top_tpl": "tool_win11_script_top.html",
-        "bottom_tpl": "tool_win11_script_bottom.html",
-        "script": "/assets/js/tool-win11-repair.js",
-        "date": "2026-12-25",
-        "pin_title": "Windows 11 Repair Script Builder (.ps1 & .bat)",
-        "pin_subtitle": "Generate custom SFC, DISM, DNS & Update fix scripts by checkboxes",
-        "pin_bullets": [
-          "Toggle DISM, SFC, Network Reset, Update Cache & Explorer",
-          "Switch cleanly between PowerShell (.ps1) & CMD (.bat)",
-          "Built-in Admin check with 1-click Copy or script download",
-        ],
-    },
-    {
-        "title": "Monitor PPI & Windows 11 Scaling Calculator",
-        "slug": "monitor-ppi-scaling-calculator",
-        "url": "/calculators/monitor-ppi-scaling-calculator/",
-        "category": "calculators",
-        "category_label": "Free Tool · Windows 11",
-        "topic_category": "windows-11",
-        "rss_feed": "windows",
-        "description": "Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24\" 1080p, 27\" 1440p, 32\" 4K, and laptops.",
-        "reading_time": "Interactive Tool",
-        "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina",
-        "top_tpl": "tool_ppi_top.html",
-        "bottom_tpl": "tool_ppi_bottom.html",
-        "script": "/assets/js/tool-monitor-ppi.js",
-        "date": "2026-12-25",
-        "pin_title": "Monitor PPI & Windows 11 Display Scaling Calculator",
-        "pin_subtitle": "Find exact PPI and the sharpest Windows 11 DPI % for any screen",
-        "pin_bullets": [
-          "1-click presets for 24\" 1080p, 27\" 1440p, 32\" 4K & ultrawide",
-          "Recommends optimal Windows 11 scaling (100% to 250%)",
-          "Shows effective desktop workspace, dot pitch & Retina check",
-        ],
-    },
-    {
-        "title": "AI Token Counter & LLM API Cost Calculator",
-        "slug": "ai-token-cost-calculator",
-        "url": "/calculators/ai-token-cost-calculator/",
-        "category": "calculators",
-        "category_label": "Free Tool · AI Prompts",
-        "topic_category": "ai-prompts",
-        "rss_feed": "ai",
-        "description": "Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.",
-        "reading_time": "Interactive Tool",
-        "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words",
-        "top_tpl": "tool_ai_token_top.html",
-        "bottom_tpl": "tool_ai_token_bottom.html",
-        "script": "/assets/js/tool-ai-tokens.js",
-        "date": "2026-12-25",
-        "pin_title": "Free AI Token Counter & LLM API Cost Calculator",
-        "pin_subtitle": "Estimate prompt tokens and compare API costs across top AI models",
-        "pin_bullets": [
-          "Instant word, character & token counts for prose or code",
-          "Live cost table for Gemini, GPT-4o, Claude & DeepSeek",
-          "Projects per-request, 1K-run & monthly API budgets fast",
-        ],
-    },
-    {
-        "title": "PC Power Consumption & Electricity Cost Calculator",
-        "slug": "pc-power-calculator",
-        "url": "/calculators/pc-power-calculator/",
-        "category": "calculators",
-        "category_label": "Free Tool · Windows 11",
-        "topic_category": "windows-11",
-        "rss_feed": "windows",
-        "description": "Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.",
-        "reading_time": "Interactive Tool",
-        "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill",
-        "top_tpl": "calc_pc_top.html",
-        "bottom_tpl": "calc_pc_bottom.html",
-        "script": "/assets/js/calc-pc-power.js",
-        "date": "2026-12-24",
-        "pin_title": "PC Power Consumption & Electricity Cost Calculator",
-        "pin_subtitle": "Calculate monthly & yearly PC electricity costs accurately",
-        "pin_bullets": [
-          "1-click presets for Laptop, Office, Gaming & 24/7 Server",
-          "Accounts for 80 PLUS PSU efficiency & monitor draw",
-          "Instant daily, monthly, yearly kWh, bill & CO2 breakdown",
-        ],
-    },
-    {
-        "title": "Percentage Calculator & Excel Formula Helper",
-        "slug": "percentage-calculator",
-        "url": "/calculators/percentage-calculator/",
-        "category": "calculators",
-        "category_label": "Free Tool · Excel",
-        "topic_category": "excel",
-        "rss_feed": "excel",
-        "description": "Compute X% of Y, share of total, percentage increase/decrease, discounts, markups, and reverse tax with live Excel formulas.",
-        "reading_time": "Interactive Tool",
-        "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel",
-        "top_tpl": "calc_pct_top.html",
-        "bottom_tpl": "calc_pct_bottom.html",
-        "script": "/assets/js/calc-percentage.js",
-        "date": "2026-12-24",
-        "pin_title": "Free Percentage Calculator & Excel Formula Cheat Sheet",
-        "pin_subtitle": "Instant percent math + copy-ready Excel formulas",
-        "pin_bullets": [
-          "Compute X% of Y and share of total in real time",
-          "Instant % increase, decrease, discounts & reverse VAT",
-          "Shows the exact matching Excel formula for every mode",
-        ],
-    },
-]
+CALCULATORS: List[Dict[str, Any]] = []
+
+
+def load_tools_registry() -> List[Dict[str, Any]]:
+    """
+    Dynamically load interactive tools metadata from `tools_registry.json`.
+    Supports both built-in tools (templates/ + static/js/) and modular tools
+    in `tools/<slug>/{top.html, bottom.html, script.js}`.
+    Updates module-level CALCULATORS and CALCULATOR_TO_RSS_FEED in place.
+    """
+    loaded: List[Dict[str, Any]] = []
+    if TOOLS_REGISTRY_PATH.exists():
+        raw = json.loads(TOOLS_REGISTRY_PATH.read_text(encoding="utf-8"))
+        entries = raw.get("tools", []) if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            slug = str(entry.get("slug") or "").strip()
+            if not slug:
+                continue
+            item = dict(entry)
+            topic_cat = str(item.get("topic_category") or "excel").strip().lower()
+            if topic_cat not in CATEGORY_TO_RSS_FEED:
+                topic_cat = "excel"
+            item["slug"] = slug
+            item["url"] = str(item.get("url") or f"/calculators/{slug}/")
+            item["category"] = "calculators"
+            item["topic_category"] = topic_cat
+            item["rss_feed"] = str(item.get("rss_feed") or CATEGORY_TO_RSS_FEED[topic_cat])
+            short_domain = TOOL_CATEGORY_SHORT_LABEL.get(topic_cat, "Tools")
+            item["category_label"] = str(item.get("category_label") or f"Free Tool · {short_domain}")
+            item["reading_time"] = str(item.get("reading_time") or "Interactive Tool")
+            item["date"] = str(item.get("date") or datetime.date.today().isoformat())
+
+            keywords_val = item.get("keywords", "")
+            if isinstance(keywords_val, list):
+                item["keywords"] = " ".join(str(k) for k in keywords_val)
+            else:
+                item["keywords"] = str(keywords_val)
+
+            # Modular folder layout: tools/<slug>/{top.html, bottom.html, script.js}
+            source_dir = str(item.get("source_dir") or "").strip()
+            if source_dir:
+                norm_dir = source_dir.replace("\\", "/").rstrip("/")
+                item.setdefault("top_file", f"{norm_dir}/top.html")
+                item.setdefault("bottom_file", f"{norm_dir}/bottom.html")
+                item.setdefault("script_file", f"{norm_dir}/script.js")
+                item.setdefault("script", f"/assets/js/tools/{slug}.js")
+            elif not item.get("top_tpl") and (TOOLS_DIR / slug / "top.html").exists():
+                item["top_file"] = f"tools/{slug}/top.html"
+                item["bottom_file"] = f"tools/{slug}/bottom.html"
+                item["script_file"] = f"tools/{slug}/script.js"
+                item.setdefault("script", f"/assets/js/tools/{slug}.js")
+
+            loaded.append(item)
+
+    CALCULATORS[:] = loaded
+    CALCULATOR_TO_RSS_FEED.clear()
+    for c in loaded:
+        CALCULATOR_TO_RSS_FEED[c["slug"]] = c["rss_feed"]
+    return loaded
+
+
+load_tools_registry()
 
 
 def slugify(text: str) -> str:
@@ -837,6 +738,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     base_tpl = load_template("base.html")
     ads = load_ad_config()
     articles = load_articles()
+    load_tools_registry()
 
     # Clean dist/ and copy static assets (excluding root-level IndexNow key .txt files)
     if DIST_DIR.exists():
@@ -1144,8 +1046,22 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                 "DESCRIPTION": html.escape(calc["description"]),
             },
         )
-        top_html = load_template(calc["top_tpl"])
-        bottom_prose_html = load_template(calc["bottom_tpl"])
+        if calc.get("top_file"):
+            top_html = (BASE_DIR / str(calc["top_file"])).read_text(encoding="utf-8")
+        else:
+            top_html = load_template(calc["top_tpl"])
+
+        if calc.get("bottom_file"):
+            bottom_prose_html = (BASE_DIR / str(calc["bottom_file"])).read_text(encoding="utf-8")
+        else:
+            bottom_prose_html = load_template(calc["bottom_tpl"])
+
+        if calc.get("script_file"):
+            src_script = BASE_DIR / str(calc["script_file"])
+            if src_script.exists():
+                dst_script = DIST_DIR / "assets" / "js" / "tools" / f"{calc['slug']}.js"
+                dst_script.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_script, dst_script)
 
         related_tools = get_related_tools(calc, limit=3)
         related_tools_html = ""

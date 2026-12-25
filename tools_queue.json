@@ -1,0 +1,860 @@
+{
+  "version": 1,
+  "next_tool_category_index": 0,
+  "description": "Curated queue of 30 narrow, client-side vanilla JS tool ideas (10 excel, 10 windows-11, 10 ai-prompts) consumed in round-robin category rotation by cloud_daily.py.",
+  "tools": [
+    {
+      "id": "tool-excel-01",
+      "slug": "excel-column-letter-number-converter",
+      "title": "Excel Column Letter to Number & Range Width Calculator",
+      "category": "excel",
+      "search_query": "excel column letter to number converter vlookup col index calculator",
+      "spec": {
+        "inputs": [
+          "Column letter input (e.g. A, Z, AA, XFD)",
+          "Column number input (1 to 16384)",
+          "Start column and end column selectors for VLOOKUP col_index_num & range width"
+        ],
+        "presets": [
+          "Column AA (27)",
+          "VLOOKUP Range B to G (col_index 6)",
+          "Wide Sheet AZ (52)",
+          "Excel Max Column XFD (16384)"
+        ],
+        "calculation_logic": "Convert Excel base-26 column letters (A=1..XFD=16384) bidirectionally to column index numbers, generate R1C1 reference (C27), compute exact column span and VLOOKUP col_index_num between start and end columns, and output copy-ready =COLUMN(AA1) and =ADDRESS(1,27,4) formulas.",
+        "outputs": [
+          "Column Number (1-based)",
+          "Column Letter & R1C1 notation",
+          "Range Width / VLOOKUP col_index_num",
+          "Copy-ready Excel formula"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-02",
+      "slug": "excel-sumifs-formula-builder",
+      "title": "Excel SUMIFS & COUNTIFS Formula Builder",
+      "category": "excel",
+      "search_query": "excel sumifs formula generator multiple criteria dates wildcards",
+      "spec": {
+        "inputs": [
+          "Sum range (e.g. D2:D500)",
+          "Up to 3 criteria rows: criteria range, comparison operator (=, >, >=, <, <=, <>, contains), value, and value type (text/number/cell reference)"
+        ],
+        "presets": [
+          "Region + Minimum Amount",
+          "Status Equals Paid + Date After",
+          "Partial Product Name Wildcard"
+        ],
+        "calculation_logic": "Build syntactically valid Excel =SUMIFS(...) and matching =COUNTIFS(...) formulas with proper operator quoting (e.g. \">=\"&F1 or \">=1000\" or \"*Pro*\") and live human-readable plain-English translation.",
+        "outputs": [
+          "Copy-ready =SUMIFS(...) formula",
+          "Matching =COUNTIFS(...) formula",
+          "Plain-English logic summary"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-03",
+      "slug": "excel-nested-if-to-ifs-converter",
+      "title": "Excel Nested IF & IFS Tier Formula Builder",
+      "category": "excel",
+      "search_query": "excel nested if and ifs tiered formula generator",
+      "spec": {
+        "inputs": [
+          "Target cell reference (e.g. B2)",
+          "4 editable condition/threshold tiers (operator, value, output label)",
+          "Default fallback value when no tier matches"
+        ],
+        "presets": [
+          "Letter Grades (A/B/C/D/F)",
+          "Sales Commission Tiers",
+          "Invoice Aging Buckets (30/60/90 days)"
+        ],
+        "calculation_logic": "Generate both a modern Excel 365/2019 =IFS(..., TRUE, fallback) formula and a backward-compatible nested =IF(...) formula simultaneously, plus let users enter a test value to preview which tier triggers.",
+        "outputs": [
+          "Modern =IFS(...) formula with Copy button",
+          "Classic nested =IF(...) formula with Copy button",
+          "Live test-value evaluation result"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-04",
+      "slug": "excel-date-serial-number-converter",
+      "title": "Excel Date Serial Number & Business Days Converter",
+      "category": "excel",
+      "search_query": "excel date serial number converter calculate working days formula",
+      "spec": {
+        "inputs": [
+          "Excel serial number (e.g. 46016)",
+          "Calendar date picker (Start Date & End Date)",
+          "Date system toggle (Windows 1900 vs Mac 1904)"
+        ],
+        "presets": [
+          "Year-End 2026 (46387)",
+          "Q1 Sprint Window (90 days)",
+          "Fiscal Year Span (365 days)"
+        ],
+        "calculation_logic": "Convert Excel serial integers accurately accounting for Excel's 1900 leap-year bug (serial >= 60), compute calendar days, exact Mon-Fri working days between start and end dates, and show matching =NETWORKDAYS() and =DATEDIF() Excel formulas.",
+        "outputs": [
+          "Converted ISO date & day of week",
+          "Excel serial number",
+          "Total days & working weekdays",
+          "Matching Excel formulas"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-05",
+      "slug": "excel-margin-markup-pricing-calculator",
+      "title": "Profit Margin, Markup & Selling Price Calculator (With Excel Formulas)",
+      "category": "excel",
+      "search_query": "profit margin vs markup calculator with excel formula",
+      "spec": {
+        "inputs": [
+          "Unit Cost ($)",
+          "Selling Price ($) or Target Margin (%)",
+          "Calculation mode (From Cost + Price / From Cost + Target Margin / From Cost + Target Markup)"
+        ],
+        "presets": [
+          "Retail 50% Markup ($40 cost)",
+          "SaaS 80% Gross Margin",
+          "Wholesale 25% Margin"
+        ],
+        "calculation_logic": "Compute gross profit, gross margin %, markup %, and cost-to-revenue multiplier cleanly with divide-by-zero guards, plus display the exact copy-ready Excel formulas for each metric.",
+        "outputs": [
+          "Selling Price & Gross Profit",
+          "Gross Margin % vs Markup %",
+          "Copy-ready Excel formulas"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-06",
+      "slug": "excel-work-hours-timesheet-calculator",
+      "title": "Work Hours, Break & Overtime Timesheet Calculator (Excel Formulas)",
+      "category": "excel",
+      "search_query": "work hours timesheet overtime calculator with excel time formula",
+      "spec": {
+        "inputs": [
+          "Start time (HH:MM) and End time (HH:MM) for Mon-Fri (or shift count)",
+          "Unpaid break minutes per shift",
+          "Hourly wage, overtime threshold hours, and overtime multiplier (1.5x / 2x)"
+        ],
+        "presets": [
+          "Standard 9-to-5 (30m lunch)",
+          "45-Hour Overtime Week",
+          "Night Shift Crossing Midnight"
+        ],
+        "calculation_logic": "Compute daily & weekly decimal hours handling overnight shifts via (end - start + 1440) % 1440, subtract unpaid breaks, split regular vs overtime hours & pay, and output the matching =MOD(B2-A2,1)*24 Excel formula.",
+        "outputs": [
+          "Total decimal hours & HH:MM",
+          "Regular vs Overtime hours & gross pay",
+          "Copy-ready Excel time formula"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-07",
+      "slug": "excel-cagr-compound-growth-calculator",
+      "title": "CAGR & Compound Growth Rate Calculator (Excel RRI Formula)",
+      "category": "excel",
+      "search_query": "cagr calculator compound annual growth rate excel formula",
+      "spec": {
+        "inputs": [
+          "Beginning Value",
+          "Ending Value",
+          "Number of Periods (Years)"
+        ],
+        "presets": [
+          "SaaS ARR ($100K to $450K in 3 yrs)",
+          "5-Year Investment ($10K to $18.5K)",
+          "Revenue Decline Scenario"
+        ],
+        "calculation_logic": "Calculate CAGR = ((End/Start)^(1/Years) - 1) * 100, absolute growth, total percentage return, and a year-by-year projected growth table, plus exact Excel =RRI(years, start, end) and power formulas.",
+        "outputs": [
+          "CAGR %",
+          "Total Return % & Net Gain",
+          "Year-by-year breakdown table",
+          "Copy-ready Excel formulas"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-08",
+      "slug": "excel-textsplit-extract-formula-builder",
+      "title": "Excel TEXTBEFORE, TEXTAFTER & TEXTSPLIT Formula Builder",
+      "category": "excel",
+      "search_query": "excel textbefore textafter textsplit formula builder extract substring",
+      "spec": {
+        "inputs": [
+          "Sample text string (e.g. INV-2026-0842 | Acme Corp)",
+          "Source cell reference (e.g. A2)",
+          "Extraction mode (Before Delimiter / After Delimiter / Between Two Delimiters / Split All)",
+          "Delimiter 1, Delimiter 2 (for between), and occurrence instance number"
+        ],
+        "presets": [
+          "Extract Email Domain (@)",
+          "Parse SKU Middle Code (-)",
+          "Split Full Name (Space)"
+        ],
+        "calculation_logic": "Live-preview the exact extracted substring on the user's sample text in JS and output the matching Excel 365 =TEXTBEFORE / =TEXTAFTER / =TEXTSPLIT formula with Copy button.",
+        "outputs": [
+          "Live extracted preview value",
+          "Copy-ready Excel 365 formula",
+          "Classic LEFT/MID/FIND fallback note"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-09",
+      "slug": "excel-workbook-size-limit-estimator",
+      "title": "Excel Row Limit & Workbook File Size Estimator",
+      "category": "excel",
+      "search_query": "excel max row limit file size estimator xlsx vs xlsb vs csv",
+      "spec": {
+        "inputs": [
+          "Row count",
+          "Column count",
+          "Average characters per cell",
+          "Formula column percentage (%)"
+        ],
+        "presets": [
+          "Medium Report (50K rows x 15 cols)",
+          "Heavy Export (500K rows x 25 cols)",
+          "Over-Limit Dataset (1.2M rows)"
+        ],
+        "calculation_logic": "Calculate total cells, % of Excel's 1,048,576 row limit and 16,384 column limit, estimated file sizes in MB for .csv, .xlsx, and .xlsb formats, and display performance recommendations (Pivot / Power Query).",
+        "outputs": [
+          "Row limit status (% used & overflow warning)",
+          "Estimated .xlsx, .xlsb & .csv file sizes",
+          "Recommended Excel workflow"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-10",
+      "slug": "excel-loan-pmt-amortization-calculator",
+      "title": "Loan Payment & Interest Calculator (With Excel PMT Formula)",
+      "category": "excel",
+      "search_query": "loan monthly payment calculator with excel pmt formula",
+      "spec": {
+        "inputs": [
+          "Loan Principal ($)",
+          "Annual Interest Rate (APR %)",
+          "Loan Term (Years)",
+          "Optional Extra Monthly Payment ($)"
+        ],
+        "presets": [
+          "Auto Loan ($32,000 @ 6.5% / 5 yrs)",
+          "Mortgage ($350,000 @ 6.2% / 30 yrs)",
+          "0% Promo Financing ($5,000 / 2 yrs)"
+        ],
+        "calculation_logic": "Compute standard amortization monthly payment (handling 0% APR safely), total interest paid, total cost, months saved with extra monthly payments, and copy-ready =PMT(rate/12, years*12, -principal) Excel formula.",
+        "outputs": [
+          "Monthly Payment",
+          "Total Interest & Total Repaid",
+          "Interest & Time Saved with Extra Payment",
+          "Copy-ready Excel =PMT(...) formula"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-01",
+      "slug": "windows-11-subnet-cidr-ip-calculator",
+      "title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)",
+      "category": "windows-11",
+      "search_query": "ipv4 subnet cidr calculator with windows powershell netipaddress command",
+      "spec": {
+        "inputs": [
+          "IPv4 Address (e.g. 192.168.1.42)",
+          "CIDR Prefix Length selector (/8 to /32)"
+        ],
+        "presets": [
+          "Home LAN (192.168.1.10/24)",
+          "Office VLAN (10.20.5.100/22)",
+          "Small Point-to-Point (172.16.0.5/30)"
+        ],
+        "calculation_logic": "Validate dotted-quad IPv4, compute bitwise network address, broadcast address, subnet mask, wildcard mask, first/last usable host, total usable hosts, IP class/private status, and output ready-to-run Windows 11 PowerShell New-NetIPAddress command.",
+        "outputs": [
+          "Network & Broadcast Address",
+          "Subnet Mask & Wildcard Mask",
+          "Usable Host Range & Count",
+          "Copy-ready PowerShell static IP command"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-02",
+      "slug": "windows-11-psu-wattage-calculator",
+      "title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
+      "category": "windows-11",
+      "search_query": "pc psu wattage calculator gaming workstation power supply size",
+      "spec": {
+        "inputs": [
+          "CPU TDP tier (Watts)",
+          "GPU TDP tier (Watts)",
+          "RAM sticks count & NVMe/HDD drive count",
+          "Case fans / AIO cooler draw and overclocking headroom %"
+        ],
+        "presets": [
+          "Office Mini-PC (65W CPU, iGPU)",
+          "Mid-Range Gaming (RTX 4070 / 65W CPU)",
+          "Flagship 4K Rig (RTX 5090 / 170W CPU)"
+        ],
+        "calculation_logic": "Sum peak component loads + motherboard/USB allowance, apply transient spike headroom multiplier (default 1.35x), round up to standard retail PSU wattage (450W, 550W, 650W, 750W, 850W, 1000W, 1200W), and show optimal 50-70% PSU load efficiency zone.",
+        "outputs": [
+          "Estimated Peak System Load (W)",
+          "Recommended PSU Wattage",
+          "Load Percentage at Recommended PSU",
+          "Suggested 80 PLUS Rating"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-03",
+      "slug": "windows-11-winget-bulk-installer-builder",
+      "title": "Windows 11 Winget Bulk App Installer Script Builder",
+      "category": "windows-11",
+      "search_query": "windows 11 winget install multiple apps script generator",
+      "spec": {
+        "inputs": [
+          "Checkboxes for 12 curated Windows 11 apps with real official Winget IDs (Google.Chrome, Mozilla.Firefox, 7zip.7zip, VideoLAN.VLC, Microsoft.VisualStudioCode, Microsoft.PowerToys, Notepad++.Notepad++, Git.Git, ShareX.ShareX, Obsidian.Obsidian, Python.Python.3.12, Adobe.Acrobat.Reader.64-bit)",
+          "Silent install flag (--silent) and accept-agreements toggles"
+        ],
+        "presets": [
+          "Essential Office PC",
+          "Developer Workstation",
+          "Clean Media & Utilities"
+        ],
+        "calculation_logic": "Assemble a clean Windows PowerShell script (one winget install --id ... command per line, no &&) or single-file installer with selected count and 1-click Copy & .ps1 Download.",
+        "outputs": [
+          "Selected app count",
+          "Copy-ready PowerShell winget script",
+          "1-click Copy and Download .ps1 buttons"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-04",
+      "slug": "windows-11-download-transfer-time-calculator",
+      "title": "File Download & USB/SSD Transfer Time Calculator",
+      "category": "windows-11",
+      "search_query": "file download time calculator mbps to gb usb transfer speed",
+      "spec": {
+        "inputs": [
+          "File size value and unit (MB, GB, TB)",
+          "Transfer speed value and unit (Mbps, Gbps, MB/s)",
+          "Protocol overhead slider/select (None 0%, Typical Wi-Fi/TCP 12%, USB/SMB 20%)"
+        ],
+        "presets": [
+          "Windows 11 ISO (6.5 GB @ 100 Mbps)",
+          "100 GB Game @ 1 Gbps Fiber",
+          "500 GB Backup over USB 3.0 (5 Gbps)"
+        ],
+        "calculation_logic": "Convert file size to megabits and effective throughput accounting for overhead, format duration clearly (days/hours/minutes/seconds), and display a comparison table across common speeds (50 Mbps, 100 Mbps, 500 Mbps, 1 Gbps, USB 3.2, NVMe).",
+        "outputs": [
+          "Estimated Transfer Time",
+          "Effective Throughput (MB/s & Mbps)",
+          "Speed Comparison Table"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-05",
+      "slug": "windows-11-ssd-raid-usable-capacity-calculator",
+      "title": "Windows 11 Usable SSD/HDD & RAID Storage Calculator",
+      "category": "windows-11",
+      "search_query": "hard drive actual usable size tib vs tb raid capacity calculator",
+      "spec": {
+        "inputs": [
+          "Number of drives (1 to 12)",
+          "Advertised capacity per drive (GB or TB)",
+          "Array type (Single/JBOD, RAID 0, RAID 1, RAID 5, RAID 6, RAID 10)"
+        ],
+        "presets": [
+          "Single 2 TB NVMe SSD",
+          "4x 4 TB NAS in RAID 5",
+          "2x 8 TB Mirror in RAID 1"
+        ],
+        "calculation_logic": "Compute decimal advertised TB vs Windows binary GiB/TiB (x 0.909495 for TB->TiB), validate minimum drive counts per RAID level with friendly messaging, calculate usable capacity, parity overhead, and fault tolerance.",
+        "outputs": [
+          "Usable Storage shown in Windows (TiB / GiB)",
+          "Decimal Usable Capacity (TB)",
+          "Parity/Mirror Overhead & Fault Tolerance"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-06",
+      "slug": "windows-11-robocopy-command-builder",
+      "title": "Windows 11 Robocopy Backup & Sync Command Builder",
+      "category": "windows-11",
+      "search_query": "windows 11 robocopy command generator mirror backup multi thread",
+      "spec": {
+        "inputs": [
+          "Source folder path & Destination folder path",
+          "Copy mode (Copy Subfolders /E, Mirror /MIR, Move /MOVE)",
+          "Multi-thread count (/MT:1 to 64), Retries (/R) & Wait (/W)",
+          "Checkboxes for Dry-Run (/L), Restartable (/Z), Skip Junctions (/XJ), Exclude Directories/Files"
+        ],
+        "presets": [
+          "Safe Incremental Backup (/E /XO)",
+          "Fast Multi-Threaded Mirror (/MIR /MT:16)",
+          "Dry-Run Preview First (/E /L)"
+        ],
+        "calculation_logic": "Quote paths safely (stripping trailing backslash before closing quote to avoid Windows CMD escape bugs!), assemble exact robocopy flags, display safety warning when /MIR is selected, and explain each flag in a summary list.",
+        "outputs": [
+          "Copy-ready Robocopy command",
+          "Active flags breakdown",
+          "Safety warning for destructive modes"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-07",
+      "slug": "windows-11-schtasks-command-builder",
+      "title": "Windows 11 Task Scheduler (schtasks) Command Generator",
+      "category": "windows-11",
+      "search_query": "windows 11 schtasks create command generator daily powershell task",
+      "spec": {
+        "inputs": [
+          "Task Name",
+          "Executable or PowerShell script path",
+          "Schedule type (DAILY, WEEKLY, ONLOGON, ONSTART, MINUTE)",
+          "Start time (HH:MM) and Run with Highest Privileges checkbox (/RL HIGHEST)"
+        ],
+        "presets": [
+          "Daily 09:00 PowerShell Script",
+          "Weekly Backup Sunday 02:00",
+          "Run App on User Logon"
+        ],
+        "calculation_logic": "Build exact copy-ready schtasks /Create command with proper /TR quoting (wrapping .ps1 scripts in powershell.exe -ExecutionPolicy Bypass -File ...), plus matching query and delete commands.",
+        "outputs": [
+          "Copy-ready schtasks /Create command",
+          "Verify (/Query) & Remove (/Delete) commands",
+          "Elevation requirement note"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-08",
+      "slug": "windows-11-ram-latency-bandwidth-calculator",
+      "title": "DDR4 & DDR5 RAM True Latency (ns) & Bandwidth Calculator",
+      "category": "windows-11",
+      "search_query": "ram latency calculator nanoseconds ddr5 6000 cl30 vs ddr4 3600 cl16",
+      "spec": {
+        "inputs": [
+          "RAM Speed (MT/s, e.g. 6000)",
+          "CAS Latency (CL, e.g. 30)",
+          "Memory Channels (Single / Dual / Quad)",
+          "Optional second kit (Speed + CL) for side-by-side comparison"
+        ],
+        "presets": [
+          "DDR5-6000 CL30 vs DDR4-3600 CL16",
+          "DDR5-6400 CL32 vs DDR5-5600 CL40",
+          "DDR4-3200 CL16 Budget Kit"
+        ],
+        "calculation_logic": "Calculate True First-Word Latency in nanoseconds = (CL * 2000) / MT_s, real clock MHz = MT_s / 2, theoretical peak bandwidth GB/s = (MT_s * 8 * channels) / 1000, and compare Kit A vs Kit B delta.",
+        "outputs": [
+          "True Latency (ns) for Kit A & Kit B",
+          "Peak Memory Bandwidth (GB/s)",
+          "Real Clock Speed (MHz) & Winner Badge"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-09",
+      "slug": "windows-11-ms-settings-uri-command-finder",
+      "title": "Windows 11 Win+R Run & ms-settings URI Command Finder",
+      "category": "windows-11",
+      "search_query": "windows 11 ms-settings uri list win r run commands finder",
+      "spec": {
+        "inputs": [
+          "Live search box",
+          "Category filter buttons (All, Display & Sound, Network, System & Updates, Storage & Apps, Admin MSC/CPL)"
+        ],
+        "presets": [
+          "Display & Sound URIs",
+          "Network & Wi-Fi Fixes",
+          "Windows Update & Recovery",
+          "Classic Admin Tools (.msc/.cpl)"
+        ],
+        "calculation_logic": "Filter an embedded curated dataset of 30+ verified Windows 11 ms-settings: URIs and .msc/.cpl commands in real time, show matching count, and provide a selected-command copy box for both Win+R and PowerShell Start-Process syntax.",
+        "outputs": [
+          "Filtered live command table",
+          "Selected Win+R command & PowerShell Start-Process equivalent",
+          "1-click Copy button"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-10",
+      "slug": "windows-11-display-bandwidth-hdmi-dp-calculator",
+      "title": "HDMI & DisplayPort Monitor Bandwidth Calculator (4K / 144Hz / 240Hz)",
+      "category": "windows-11",
+      "search_query": "displayport hdmi bandwidth calculator 4k 144hz 10 bit dsc",
+      "spec": {
+        "inputs": [
+          "Resolution Width & Height (px)",
+          "Refresh Rate (Hz)",
+          "Color Depth (8-bit / 10-bit / 12-bit)",
+          "Chroma Subsampling (RGB 4:4:4 / 4:2:2 / 4:2:0)"
+        ],
+        "presets": [
+          "4K 144Hz 10-bit",
+          "1440p 240Hz 10-bit",
+          "4K 240Hz OLED",
+          "1080p 360Hz Esports"
+        ],
+        "calculation_logic": "Compute CVT-RB v2 approx video data rate Gbps (Width * Height * Hz * 3 * bpc * chromaFactor * 1.05 / 1e9) and evaluate compatibility matrix across HDMI 2.0 (14.4 Gbps), HDMI 2.1 (42.0 Gbps), DP 1.2 (17.28 Gbps), DP 1.4 (25.92 Gbps), and DP 2.1 UHBR20 (77.37 Gbps) with Native / DSC Needed / Unsupported statuses.",
+        "outputs": [
+          "Required Video Bandwidth (Gbps)",
+          "HDMI 2.0/2.1 & DP 1.2/1.4/2.1 Compatibility Table",
+          "DSC Compression Recommendation"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-01",
+      "slug": "ai-system-prompt-builder",
+      "title": "Structured AI System Prompt Builder (ChatGPT, Claude & Gemini)",
+      "category": "ai-prompts",
+      "search_query": "ai system prompt builder generator structured template",
+      "spec": {
+        "inputs": [
+          "Role / Persona text input",
+          "Target Audience & Tone selectors",
+          "Output Format selector (Markdown Table, Bullet Brief, JSON, Step-by-Step SOP)",
+          "Guardrail checkboxes (No Hallucinated Stats, Flag Missing Info as [VERIFY], Concise Zero-Fluff, Ask Clarifying Questions First)"
+        ],
+        "presets": [
+          "Senior Data Analyst",
+          "Executive Communications Editor",
+          "Strict Code Reviewer"
+        ],
+        "calculation_logic": "Assemble a clean, section-structured system prompt with Role, Context, Format, and Hard Rules blocks, estimate token count in real time, and provide a 1-click Copy button.",
+        "outputs": [
+          "Formatted System Prompt preview",
+          "Word & Estimated Token Count",
+          "1-click Copy button"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-02",
+      "slug": "ai-json-schema-prompt-generator",
+      "title": "JSON Schema & Structured LLM Output Prompt Generator",
+      "category": "ai-prompts",
+      "search_query": "json schema generator for openai gemini structured output prompt",
+      "spec": {
+        "inputs": [
+          "Schema Name & Task Description",
+          "Up to 5 configurable fields (field name, type: string/number/boolean/array, description, required checkbox)"
+        ],
+        "presets": [
+          "Invoice Data Extraction",
+          "Support Ticket Triage",
+          "Meeting Action Item Extractor"
+        ],
+        "calculation_logic": "Generate valid Draft-7 JSON Schema with additionalProperties: false and required array, plus a ready-to-paste LLM prompt instructing the model to return ONLY valid JSON matching the schema.",
+        "outputs": [
+          "Valid JSON Schema output",
+          "Ready-to-paste Structured Output Prompt",
+          "Copy Schema & Copy Prompt buttons"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-03",
+      "slug": "ai-context-window-fit-calculator",
+      "title": "LLM Context Window Fit & Document Chunking Calculator",
+      "category": "ai-prompts",
+      "search_query": "llm context window calculator how many pages fit in 128k 1m tokens",
+      "spec": {
+        "inputs": [
+          "Input mode: Paste Text OR Estimate by Pages/Documents",
+          "Pages count & Words per page (default 450)",
+          "Reserved output tokens & System prompt tokens"
+        ],
+        "presets": [
+          "20-Page PDF Report",
+          "250-Page Handbook",
+          "Full Codebase (500K words)"
+        ],
+        "calculation_logic": "Calculate total input + overhead tokens, compare % fill across standard LLM context windows (32K, 128K, 200K, 1M, 2M tokens) showing Fits / Tight / Needs Chunking status and recommended chunk count.",
+        "outputs": [
+          "Total Estimated Tokens",
+          "Context Window Compatibility Table (32K to 2M)",
+          "Recommended Chunks for 128K Window"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-04",
+      "slug": "ai-email-prompt-customizer",
+      "title": "Workplace Email AI Prompt Customizer",
+      "category": "ai-prompts",
+      "search_query": "ai prompt generator for professional work emails follow up decline",
+      "spec": {
+        "inputs": [
+          "Email scenario selector (Polite Follow-Up, Firm Deadline Reminder, Graceful Decline, Client Escalation, Executive Recap)",
+          "Recipient role & Tone selector",
+          "Max word count (75 / 120 / 180 words) & Key facts textarea"
+        ],
+        "presets": [
+          "Polite Proposal Follow-Up",
+          "Decline Scope Creep Professionally",
+          "Urgent Project Escalation"
+        ],
+        "calculation_logic": "Generate a tailored, anti-fluff copy-paste prompt asking the AI for 2 subject lines and a tight email matching the chosen scenario, word limit, and recipient seniority without corporate cliches.",
+        "outputs": [
+          "Copy-ready Email Prompt",
+          "Prompt Word & Token Count",
+          "1-click Copy button"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-05",
+      "slug": "ai-prompt-pii-redactor-sanitizer",
+      "title": "AI Prompt PII Redactor & Sensitive Data Masker",
+      "category": "ai-prompts",
+      "search_query": "redact remove pii emails phone numbers before pasting into chatgpt",
+      "spec": {
+        "inputs": [
+          "Source text textarea",
+          "Checkboxes for Emails, Phone Numbers, IPv4 Addresses, Credit Card/Long IDs, and API Keys/Tokens"
+        ],
+        "presets": [
+          "Customer Support Ticket",
+          "Server Error Log With IPs & Keys",
+          "Sales Contract Snippet"
+        ],
+        "calculation_logic": "Run deterministic regex redaction locally in browser replacing each unique match with consistent numbered placeholders ([EMAIL_1], [PHONE_1], [IP_1], [KEY_1]) so entity relationships stay intact for the LLM, plus show redaction counts by type.",
+        "outputs": [
+          "Sanitized AI-safe text with Copy button",
+          "Redactions count by category",
+          "Local-only privacy confirmation"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-06",
+      "slug": "ai-csv-to-markdown-prompt-formatter",
+      "title": "Excel / CSV to AI-Friendly Markdown & JSON Converter",
+      "category": "ai-prompts",
+      "search_query": "convert excel table csv to markdown or json for llm prompt",
+      "spec": {
+        "inputs": [
+          "Paste TSV (from Excel) or CSV textarea",
+          "Output format toggle (Markdown Table / Compact JSON / Key-Value Records)",
+          "First row is header checkbox"
+        ],
+        "presets": [
+          "Q4 Sales Table (CSV)",
+          "Excel Tab-Pasted KPIs",
+          "Support Backlog Rows"
+        ],
+        "calculation_logic": "Auto-detect tab vs comma delimiter, parse rows safely handling quoted fields, format as clean aligned Markdown table, minified JSON array, or bullet records, and compare estimated token counts across all 3 formats.",
+        "outputs": [
+          "Formatted AI-ready output with Copy button",
+          "Row & Column counts",
+          "Estimated Token comparison across formats"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-07",
+      "slug": "ai-few-shot-prompt-assembler",
+      "title": "Few-Shot AI Prompt Assembler (XML & Markdown)",
+      "category": "ai-prompts",
+      "search_query": "few shot prompt builder xml tags examples template generator",
+      "spec": {
+        "inputs": [
+          "Task Instruction textarea",
+          "3 editable Input -> Expected Output example pairs",
+          "Live Target Input textarea",
+          "Wrapper format selector (XML Tags / Markdown Headings)"
+        ],
+        "presets": [
+          "Support Ticket Sentiment Classifier",
+          "Messy Address Normalizer",
+          "Jargon to Plain-English Rewriter"
+        ],
+        "calculation_logic": "Combine instructions, non-empty example pairs, and final query into a clean XML-delimited (<instructions>, <examples>, <input>) or Markdown few-shot prompt with live token estimate and Copy button.",
+        "outputs": [
+          "Assembled Few-Shot Prompt",
+          "Example Count & Est. Tokens",
+          "1-click Copy button"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-08",
+      "slug": "ai-rag-chunk-vector-storage-calculator",
+      "title": "RAG Chunk Count, Embedding & Vector Storage Calculator",
+      "category": "ai-prompts",
+      "search_query": "rag chunk size overlap vector database ram storage calculator",
+      "spec": {
+        "inputs": [
+          "Document count & Average words per document",
+          "Chunk size (tokens) & Overlap percentage (%)",
+          "Embedding dimension selector (768 / 1536 / 3072) & Float precision (Float32 / Float16 / Int8)"
+        ],
+        "presets": [
+          "Internal Wiki (500 docs, 1536d)",
+          "Enterprise Knowledge Base (10K docs)",
+          "Compact Quantized Index (Int8)"
+        ],
+        "calculation_logic": "Estimate total corpus tokens, effective stride = chunk * (1 - overlap/100), total chunk count, raw vector storage MB/GB + HNSW ~1.5x RAM estimate, and approximate one-time embedding cost.",
+        "outputs": [
+          "Total Chunks & Total Corpus Tokens",
+          "Raw Vector Size & Estimated HNSW RAM",
+          "Est. One-Time Embedding Cost"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-09",
+      "slug": "ai-meeting-notes-prompt-builder",
+      "title": "Meeting Notes & Action Items AI Prompt Builder",
+      "category": "ai-prompts",
+      "search_query": "ai prompt builder for meeting minutes action items transcript summary",
+      "spec": {
+        "inputs": [
+          "Meeting type selector (Weekly Sync, Client Discovery, Project Kickoff, Incident Postmortem)",
+          "Output module checkboxes (Executive TL;DR, Action Item Table, Decision Log, Open Risks, Follow-Up Email)",
+          "Optional raw transcript / notes snippet"
+        ],
+        "presets": [
+          "Weekly Team Standup",
+          "Client Discovery Call",
+          "Incident Postmortem Review"
+        ],
+        "calculation_logic": "Assemble a crisp, copy-ready meeting summarization prompt combining only the selected output modules with strict anti-hallucination rules (never invent owners/dates; mark [TBD]) and live word/token stats.",
+        "outputs": [
+          "Ready-to-paste Meeting Prompt",
+          "Selected Output Sections & Est. Tokens",
+          "1-click Copy button"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-10",
+      "slug": "ai-prompt-diff-token-delta-checker",
+      "title": "AI Prompt Diff & Token Cost Delta Checker",
+      "category": "ai-prompts",
+      "search_query": "compare two ai prompts token count difference cost savings calculator",
+      "spec": {
+        "inputs": [
+          "Prompt Version A (Before) textarea",
+          "Prompt Version B (After) textarea",
+          "Monthly request volume & Model input rate ($ per 1M tokens)"
+        ],
+        "presets": [
+          "Wordy vs Compressed System Prompt",
+          "Expanded Few-Shot Addition",
+          "JSON Schema Tightening"
+        ],
+        "calculation_logic": "Compute word, character, and estimated token counts for both prompts, calculate token delta & percentage reduction/increase, estimate monthly API cost difference, and show a line-by-line added/removed diff preview.",
+        "outputs": [
+          "Token Delta (V1 vs V2 & % Change)",
+          "Monthly Cost Impact ($)",
+          "Line-by-line Added / Removed Summary"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
+  "tools": [
+    {
+      "title": "VLOOKUP to XLOOKUP Formula Converter",
+      "slug": "vlookup-to-xlookup-converter",
+      "url": "/calculators/vlookup-to-xlookup-converter/",
+      "category": "calculators",
+      "category_label": "Free Tool · Excel",
+      "topic_category": "excel",
+      "rss_feed": "excel",
+      "description": "Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.",
+      "reading_time": "Interactive Tool",
+      "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror",
+      "top_tpl": "tool_vlookup_top.html",
+      "bottom_tpl": "tool_vlookup_bottom.html",
+      "script": "/assets/js/tool-vlookup-xlookup.js",
+      "date": "2026-12-25",
+      "pin_title": "Free VLOOKUP to XLOOKUP Formula Converter",
+      "pin_subtitle": "Paste any legacy VLOOKUP and get an instant modern XLOOKUP formula",
+      "pin_bullets": [
+        "Auto-calculates exact lookup and return column ranges",
+        "Unwraps IFERROR/IFNA into XLOOKUP's built-in fallback",
+        "Shows step-by-step argument mapping with 1-click Copy"
+      ]
+    },
+    {
+      "title": "List to CSV Cleaner & Delimiter Formatter",
+      "slug": "list-to-csv-cleaner",
+      "url": "/calculators/list-to-csv-cleaner/",
+      "category": "calculators",
+      "category_label": "Free Tool · Excel",
+      "topic_category": "excel",
+      "rss_feed": "excel",
+      "description": "Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes.",
+      "reading_time": "Interactive Tool",
+      "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join",
+      "top_tpl": "tool_csv_top.html",
+      "bottom_tpl": "tool_csv_bottom.html",
+      "script": "/assets/js/tool-list-csv.js",
+      "date": "2026-12-25",
+      "pin_title": "Free List to CSV Cleaner & Deduplicator Tool",
+      "pin_subtitle": "Clean messy spreadsheets, remove duplicates & format CSV or SQL IN lists",
+      "pin_bullets": [
+        "Remove duplicates, empty rows & extra spaces in 1 click",
+        "Join with commas, semicolons, pipes, tabs, or custom text",
+        "Wrap items in single or double quotes for Excel & SQL"
+      ]
+    },
+    {
+      "title": "Windows 11 Repair Script Builder (PowerShell & CMD)",
+      "slug": "windows-11-repair-script-builder",
+      "url": "/calculators/windows-11-repair-script-builder/",
+      "category": "calculators",
+      "category_label": "Free Tool · Windows 11",
+      "topic_category": "windows-11",
+      "rss_feed": "windows",
+      "description": "Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.",
+      "reading_time": "Interactive Tool",
+      "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer",
+      "top_tpl": "tool_win11_script_top.html",
+      "bottom_tpl": "tool_win11_script_bottom.html",
+      "script": "/assets/js/tool-win11-repair.js",
+      "date": "2026-12-25",
+      "pin_title": "Windows 11 Repair Script Builder (.ps1 & .bat)",
+      "pin_subtitle": "Generate custom SFC, DISM, DNS & Update fix scripts by checkboxes",
+      "pin_bullets": [
+        "Toggle DISM, SFC, Network Reset, Update Cache & Explorer",
+        "Switch cleanly between PowerShell (.ps1) & CMD (.bat)",
+        "Built-in Admin check with 1-click Copy or script download"
+      ]
+    },
+    {
+      "title": "Monitor PPI & Windows 11 Scaling Calculator",
+      "slug": "monitor-ppi-scaling-calculator",
+      "url": "/calculators/monitor-ppi-scaling-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · Windows 11",
+      "topic_category": "windows-11",
+      "rss_feed": "windows",
+      "description": "Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24\" 1080p, 27\" 1440p, 32\" 4K, and laptops.",
+      "reading_time": "Interactive Tool",
+      "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina",
+      "top_tpl": "tool_ppi_top.html",
+      "bottom_tpl": "tool_ppi_bottom.html",
+      "script": "/assets/js/tool-monitor-ppi.js",
+      "date": "2026-12-25",
+      "pin_title": "Monitor PPI & Windows 11 Display Scaling Calculator",
+      "pin_subtitle": "Find exact PPI and the sharpest Windows 11 DPI % for any screen",
+      "pin_bullets": [
+        "1-click presets for 24\" 1080p, 27\" 1440p, 32\" 4K & ultrawide",
+        "Recommends optimal Windows 11 scaling (100% to 250%)",
+        "Shows effective desktop workspace, dot pitch & Retina check"
+      ]
+    },
+    {
+      "title": "AI Token Counter & LLM API Cost Calculator",
+      "slug": "ai-token-cost-calculator",
+      "url": "/calculators/ai-token-cost-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · AI Prompts",
+      "topic_category": "ai-prompts",
+      "rss_feed": "ai",
+      "description": "Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.",
+      "reading_time": "Interactive Tool",
+      "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words",
+      "top_tpl": "tool_ai_token_top.html",
+      "bottom_tpl": "tool_ai_token_bottom.html",
+      "script": "/assets/js/tool-ai-tokens.js",
+      "date": "2026-12-25",
+      "pin_title": "Free AI Token Counter & LLM API Cost Calculator",
+      "pin_subtitle": "Estimate prompt tokens and compare API costs across top AI models",
+      "pin_bullets": [
+        "Instant word, character & token counts for prose or code",
+        "Live cost table for Gemini, GPT-4o, Claude & DeepSeek",
+        "Projects per-request, 1K-run & monthly API budgets fast"
+      ]
+    },
+    {
+      "title": "PC Power Consumption & Electricity Cost Calculator",
+      "slug": "pc-power-calculator",
+      "url": "/calculators/pc-power-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · Windows 11",
+      "topic_category": "windows-11",
+      "rss_feed": "windows",
+      "description": "Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.",
+      "reading_time": "Interactive Tool",
+      "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill",
+      "top_tpl": "calc_pc_top.html",
+      "bottom_tpl": "calc_pc_bottom.html",
+      "script": "/assets/js/calc-pc-power.js",
+      "date": "2026-12-24",
+      "pin_title": "PC Power Consumption & Electricity Cost Calculator",
+      "pin_subtitle": "Calculate monthly & yearly PC electricity costs accurately",
+      "pin_bullets": [
+        "1-click presets for Laptop, Office, Gaming & 24/7 Server",
+        "Accounts for 80 PLUS PSU efficiency & monitor draw",
+        "Instant daily, monthly, yearly kWh, bill & CO2 breakdown"
+      ]
+    },
+    {
+      "title": "Percentage Calculator & Excel Formula Helper",
+      "slug": "percentage-calculator",
+      "url": "/calculators/percentage-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · Excel",
+      "topic_category": "excel",
+      "rss_feed": "excel",
+      "description": "Compute X% of Y, share of total, percentage increase/decrease, discounts, markups, and reverse tax with live Excel formulas.",
+      "reading_time": "Interactive Tool",
+      "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel",
+      "top_tpl": "calc_pct_top.html",
+      "bottom_tpl": "calc_pct_bottom.html",
+      "script": "/assets/js/calc-percentage.js",
+      "date": "2026-12-24",
+      "pin_title": "Free Percentage Calculator & Excel Formula Cheat Sheet",
+      "pin_subtitle": "Instant percent math + copy-ready Excel formulas",
+      "pin_bullets": [
+        "Compute X% of Y and share of total in real time",
+        "Instant % increase, decrease, discounts & reverse VAT",
+        "Shows the exact matching Excel formula for every mode"
+      ]
+    }
+  ]
+}
