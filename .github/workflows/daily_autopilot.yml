@@ -2,8 +2,8 @@ name: Daily DeskCheatSheet Autopilot
 
 on:
   schedule:
-    # Run once daily at 12:00 UTC
-    - cron: '0 12 * * *'
+    # Run once daily at 12:17 UTC (off-peak minute to avoid :00 GitHub Actions queue spikes)
+    - cron: '17 12 * * *'
   workflow_dispatch:
 
 permissions:
