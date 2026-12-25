@@ -139,8 +139,31 @@ def _format_duration(seconds: Optional[float]) -> str:
     return f"{secs} сек"
 
 
+_TRAILING_CONNECTORS = {
+    "&", "and", "or", "in", "for", "of", "to", "with", "on", "the", "a", "an",
+    "и", "в", "на", "с", "для",
+}
+
+
+def _shorten_title(title: str, max_len: int = 54) -> str:
+    """Shorten display link label only without mutating source data or slicing HTML entities."""
+    clean = " ".join(str(title or "").split())
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[: max_len - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    words = cut.split()
+    while len(words) > 2 and words[-1].rstrip(".,:;!?").lower() in _TRAILING_CONNECTORS:
+        words.pop()
+    result = " ".join(words).rstrip(".,:;!?&/- ")
+    return (result or clean[: max_len - 1].rstrip()) + "…"
+
+
 def _shorten_path(path: str, max_len: int = 34) -> str:
     p = str(path or "/").strip() or "/"
+    if p == "/":
+        return "Главная"
     if len(p) <= max_len:
         return p
     return p[: max_len - 1].rstrip("/") + "…"
@@ -710,13 +733,13 @@ def format_russian_report(
         released_lines: List[str] = []
         if str(tool.get("status") or "") == "published":
             t_cat = CAT_SHORT.get(str(tool.get("category") or ""), str(tool.get("category") or "Tool"))
-            t_title = str(tool.get("title") or tool.get("slug") or "Инструмент")
-            released_lines.append(f"🛠 {_link(tool.get('url', ''), t_title)} <code>{_esc(t_cat)}</code>")
+            t_title = _shorten_title(str(tool.get("title") or tool.get("slug") or "Инструмент"))
+            released_lines.append(f"🛠 <code>{_esc(t_cat)}</code> · {_link(tool.get('url', ''), t_title)}")
         for a in articles:
             if a.get("status") == "published":
                 a_cat = CAT_SHORT.get(str(a.get("category") or ""), str(a.get("category") or "Guide"))
-                a_title = str(a.get("title") or a.get("slug") or "Статья")
-                released_lines.append(f"📝 {_link(a.get('url', ''), a_title)} <code>{_esc(a_cat)}</code>")
+                a_title = _shorten_title(str(a.get("title") or a.get("slug") or "Статья"))
+                released_lines.append(f"📝 <code>{_esc(a_cat)}</code> · {_link(a.get('url', ''), a_title)}")
         if released_lines:
             lines.extend(released_lines)
         else:
