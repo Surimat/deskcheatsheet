@@ -559,7 +559,7 @@ def _format_indexnow_compact(indexnow_status: str, indexnow_urls: str, deploy_no
     st = (indexnow_status or "").strip()
     urls = (indexnow_urls or "").strip()
     if st in ("200", "202"):
-        url_part = f" ({_esc(urls)} URL)" if urls.isdigit() and int(urls) > 0 else ""
+        url_part = f" · {_esc(urls)} URL" if urls.isdigit() and int(urls) > 0 else ""
         return f"HTTP {_esc(st)}{url_part}"
     if st == "0":
         return "ошибка сети"
@@ -574,11 +574,11 @@ def _format_qa_compact(tool: Dict[str, Any]) -> str:
     t_status = str(tool.get("status") or "skipped")
     attempts = int(tool.get("attempts") or 1)
     if t_status == "published":
-        return f"{attempts}/3 попыток, десктоп + моб. OK"
+        return f"PASS · {attempts}/3 попыток"
     if t_status == "rolled_back":
-        return f"откат после {attempts}/3 попыток"
+        return f"FAIL · {attempts}/3 попыток (откат)"
     if t_status == "failed":
-        return f"сбой после {attempts}/3 попыток"
+        return f"FAIL · {attempts}/3 попыток"
     return "пропущен"
 
 
@@ -607,10 +607,10 @@ def format_russian_report(
     health_failed = list((health or {}).get("failed") or [])
     has_job_failure = pub_norm in ("failure", "cancelled") or dep_norm in ("failure", "cancelled")
     has_missing_report = report is None
-    has_errors = has_job_failure or bool(errors) or has_missing_report
+    # Status is based on actual check outcomes, never on retry count when final QA passed
+    has_errors = has_job_failure or bool(errors) or has_missing_report or bool(health_failed)
     has_warnings = (
         bool(warnings)
-        or bool(health_failed)
         or tool.get("status") in ("rolled_back", "failed")
         or any(a.get("status") in ("failed", "skipped") for a in articles)
     )
@@ -618,116 +618,110 @@ def format_russian_report(
     dt_msk = _parse_msk_datetime((report or {}).get("generated_at"))
     date_msk = dt_msk.strftime("%d.%m.%Y")
     time_msk = dt_msk.strftime("%H:%M МСК")
-    full_msk = f"{date_msk}, {time_msk}"
 
     if has_errors:
         dot = "🔴"
-        subtitle = "Есть сбои в запуске"
+        subtitle = "Есть сбои"
     elif has_warnings:
         dot = "🟡"
         subtitle = "Есть предупреждения"
     else:
         dot = "🟢"
-        subtitle = "Все работает штатно"
+        subtitle = "Все системы работают"
 
     test_suffix = " (тест)" if is_test else ""
     lines: List[str] = [
-        f"<b>{dot} DeskCheatSheet | {date_msk}{test_suffix}</b>",
+        f"{dot} <b>DeskCheatSheet</b> · {date_msk}{test_suffix}",
         f"<i>{subtitle} · {time_msk}</i>",
     ]
 
-    # 2. Problems block (ONLY shown when there are failures, QA rollbacks, Health Check errors, or warnings)
+    # Problems block immediately below header (ONLY when real errors, QA rollbacks, or Health Check failures exist)
     problems: List[str] = []
     if has_missing_report:
-        problems.append("Файл сводки daily_report.json не создан (сбой до завершения cloud_daily.py)")
+        problems.append("Файл сводки daily_report.json не создан (сбой до завершения cloud_daily.py).")
     if pub_norm in ("failure", "cancelled"):
-        problems.append(f"Джоб publish-daily завершился со статусом: {JOB_STATUS_SHORT.get(pub_norm, pub_norm)}")
+        problems.append(f"Сборка publish-daily завершилась со статусом: {JOB_STATUS_SHORT.get(pub_norm, pub_norm)}.")
     if dep_norm in ("failure", "cancelled"):
-        problems.append(f"Джоб deploy-pages завершился со статусом: {JOB_STATUS_SHORT.get(dep_norm, dep_norm)}")
+        problems.append(f"Деплой deploy-pages завершился со статусом: {JOB_STATUS_SHORT.get(dep_norm, dep_norm)}.")
     for item in health_failed[:5]:
-        problems.append(f"Health Check: {item.get('label', '')} ({item.get('reason', 'ошибка')})")
+        problems.append(f"Health Check: {item.get('label', '')} ({item.get('reason', 'ошибка')}).")
     if tool.get("status") in ("rolled_back", "failed"):
         t_name = str(tool.get("title") or tool.get("slug") or "Инструмент")
         t_reason = str(tool.get("rollback_reason") or "не прошел Playwright QA")[:150]
-        problems.append(f"Инструмент {t_name} откатан ({tool.get('attempts', 3)}/3): {t_reason}")
+        problems.append(f"Инструмент {t_name} откатан ({tool.get('attempts', 3)}/3): {t_reason}.")
     for a in articles:
         if a.get("status") in ("failed", "skipped"):
             a_name = str(a.get("title") or a.get("category") or "Статья")
             a_reason = str(a.get("reason") or "не прошла валидацию")[:120]
-            problems.append(f"Статья {a_name}: {a_reason}")
+            problems.append(f"Статья {a_name}: {a_reason}.")
     for err in errors[:4]:
         problems.append(f"Ошибка: {str(err)[:180]}")
     for w in warnings[:4]:
         w_text = str(w)[:180]
-        # Avoid duplicating tool rollback line if already covered cleanly above
         if tool.get("status") in ("rolled_back", "failed") and "откатан" in w_text.lower():
             continue
         problems.append(w_text)
 
     if problems:
+        prob_dot = "🔴" if has_errors else "🟡"
         lines.append("")
-        lines.append("<b>⚠️ Проблемы</b>")
+        lines.append(f"{prob_dot} <b>Требует внимания</b>")
         for p in problems[:8]:
-            lines.append(f"• {_esc(p)}")
+            lines.append(f"- {_esc(p)}")
         if run_url:
-            lines.append(_link(run_url, "Открыть лог GitHub Actions"))
+            lines.append(f"- {_link(run_url, 'Открыть лог GitHub Actions')}")
 
-    # 3. Traffic (Cloudflare Web Analytics)
+    # Traffic (Cloudflare Web Analytics)
     if analytics is not None:
         lines.append("")
-        lines.append("<b>📈 Трафик</b>")
+        lines.append("📈 <b>Трафик</b>")
         a_status = str(analytics.get("status") or "error")
         if a_status == "ok":
             v24 = int(analytics.get("visits_24h") or 0)
             pv24 = int(analytics.get("pageviews_24h") or 0)
             v7 = int(analytics.get("visits_7d") or 0)
             pv7 = int(analytics.get("pageviews_7d") or 0)
+            v7_word = _plural_ru(v7, "визит", "визита", "визитов")
+            pv7_word = _plural_ru(pv7, "просмотр", "просмотра", "просмотров")
             if v24 == 0 and pv24 == 0:
-                v7_word = _plural_ru(v7, "визит", "визита", "визитов")
-                pv7_word = _plural_ru(pv7, "просмотр", "просмотра", "просмотров")
-                lines.append(f"За 24 ч: 0 визитов (за 7 дн.: {v7} {v7_word}, {pv7} {pv7_word})")
+                lines.append(f"24 часа: 0 визитов · 7 дней: {v7} {v7_word}, {pv7} {pv7_word}")
             else:
                 v24_word = _plural_ru(v24, "визит", "визита", "визитов")
                 pv24_word = _plural_ru(pv24, "просмотр", "просмотра", "просмотров")
-                lines.append(
-                    f"За 24 ч: <b>{v24}</b> {v24_word} / <b>{pv24}</b> {pv24_word} (за 7 дн.: {v7} / {pv7})"
-                )
-                refs = analytics.get("top_referers") or []
+                lines.append(f"24 часа: <b>{v24} {v24_word}</b> · {pv24} {pv24_word}")
+                lines.append(f"7 дней: {v7} {v7_word} · {pv7} {pv7_word}")
+                refs = [str(r).strip() for r, _ in (analytics.get("top_referers") or []) if str(r).strip()][:3]
                 if refs:
-                    ref_str = ", ".join(f"{_esc(r)} ({c})" for r, c in refs[:3])
-                    lines.append(f"Источники: {ref_str}")
-                paths = analytics.get("top_paths") or []
+                    lines.append("Источники: " + ", ".join(_esc(r) for r in refs))
+                paths = [str(p).strip() for p, _ in (analytics.get("top_paths") or []) if str(p).strip()][:3]
                 if paths:
-                    path_str = ", ".join(f"<code>{_esc(_shorten_path(p))}</code> ({c})" for p, c in paths[:3])
-                    lines.append(f"Страницы: {path_str}")
-                countries = analytics.get("top_countries") or []
+                    lines.append("Страницы: " + ", ".join(_esc(_shorten_path(p)) for p in paths))
+                countries = [str(cn).strip() for cn, _ in (analytics.get("top_countries") or []) if str(cn).strip()][:3]
                 if countries:
-                    ctry_str = ", ".join(f"{_esc(cn)} ({c})" for cn, c in countries[:3])
-                    lines.append(f"Страны: {ctry_str}")
+                    lines.append("Страны: " + ", ".join(_esc(cn) for cn in countries))
         else:
-            note = str(analytics.get("note") or "API временно недоступен")
+            note = str(analytics.get("note") or "Cloudflare Web Analytics временно недоступен")
             lines.append(_esc(note))
 
-    # 4. Released today (without duplicating RSS or long QA line)
+    # Released today + Site totals
     if report is not None:
         lines.append("")
-        lines.append("<b>✨ Вышло сегодня</b>")
+        lines.append("✨ <b>Вышло сегодня</b>")
         released_lines: List[str] = []
         if str(tool.get("status") or "") == "published":
             t_cat = CAT_SHORT.get(str(tool.get("category") or ""), str(tool.get("category") or "Tool"))
             t_title = str(tool.get("title") or tool.get("slug") or "Инструмент")
-            released_lines.append(f"🛠 {_link(tool.get('url', ''), t_title)} ({_esc(t_cat)})")
+            released_lines.append(f"🛠 {_link(tool.get('url', ''), t_title)} <code>{_esc(t_cat)}</code>")
         for a in articles:
             if a.get("status") == "published":
                 a_cat = CAT_SHORT.get(str(a.get("category") or ""), str(a.get("category") or "Guide"))
                 a_title = str(a.get("title") or a.get("slug") or "Статья")
-                released_lines.append(f"📝 {_link(a.get('url', ''), a_title)} ({_esc(a_cat)})")
+                released_lines.append(f"📝 {_link(a.get('url', ''), a_title)} <code>{_esc(a_cat)}</code>")
         if released_lines:
             lines.extend(released_lines)
         else:
-            lines.append("Новых публикаций в этом запуске нет")
+            lines.append("Новых публикаций сегодня нет")
 
-        # 5. Site totals + queue runway (1 compact line)
         tools_cnt = int(totals.get("tools") or 0)
         articles_cnt = int(totals.get("articles") or 0)
         tools_left = int(queues.get("tools_total") or 0)
@@ -735,29 +729,30 @@ def format_russian_report(
         runway_days = min(tools_left, topics_left // 2)
         tools_word = _plural_ru(tools_cnt, "инструмент", "инструмента", "инструментов")
         articles_word = _plural_ru(articles_cnt, "статья", "статьи", "статей")
+        days_word = _plural_ru(runway_days, "день", "дня", "дней")
+
         lines.append("")
-        lines.append(
-            f"📦 <b>Итого на сайте:</b> {tools_cnt} {tools_word}, {articles_cnt} {articles_word} · "
-            f"запас очередей ~{runway_days} дн."
-        )
+        lines.append("📦 <b>Сайт</b>")
+        lines.append(f"{tools_cnt} {tools_word} · {articles_cnt} {articles_word}")
+        lines.append(f"Запас очереди: <b>примерно {runway_days} {days_word}</b>")
 
-    # 6. Expandable technical details block (<blockquote expandable>)
-    tech_lines: List[str] = ["<b>Технические детали</b>"]
+    # Expandable technical details block (<blockquote expandable>)
+    tech_body: List[str] = []
 
-    # Health + Deploy + IndexNow summary line
-    summary_parts: List[str] = []
+    top_tech_parts: List[str] = []
     if health is not None:
         h_ok = int(health.get("passed") or 0)
         h_total = int(health.get("total") or 0)
-        summary_parts.append(f"Сайт: {h_ok}/{h_total} OK")
+        top_tech_parts.append(f"Сайт: {h_ok}/{h_total} OK")
     dep_short = JOB_STATUS_SHORT.get(dep_norm, dep_norm)
-    summary_parts.append(f"Деплой: {_esc(dep_short)}")
+    top_tech_parts.append(f"Деплой: {_esc(dep_short)}")
+    tech_body.append(" · ".join(top_tech_parts))
+
     idx_short = _format_indexnow_compact(indexnow_status, indexnow_urls, dep_norm)
-    summary_parts.append(f"IndexNow: {idx_short}")
-    tech_lines.append(" · ".join(summary_parts))
+    tech_body.append(f"IndexNow: {idx_short}")
 
     if report is not None:
-        tech_lines.append(f"QA инструмента: {_esc(_format_qa_compact(tool))}")
+        tech_body.append(f"QA инструмента: {_esc(_format_qa_compact(tool))}")
 
         if rss_released:
             rss_links = []
@@ -765,9 +760,7 @@ def format_russian_report(
                 feed_raw = str(item.get("feed") or "")
                 short_lbl = FEED_SHORT.get(feed_raw, feed_raw or "RSS")
                 rss_links.append(_link(item.get("url", ""), short_lbl))
-            tech_lines.append("Pinterest RSS: " + ", ".join(rss_links))
-        else:
-            tech_lines.append("Pinterest RSS: новых записей нет")
+            tech_body.append("Pinterest RSS: " + " · ".join(rss_links))
 
         llms_links = totals.get("llms_links")
         if llms_links is None:
@@ -775,7 +768,7 @@ def format_russian_report(
         og_images = totals.get("og_images")
         if og_images is None:
             og_images = count_og_images(BASE_DIR / "dist" / "og")
-        tech_lines.append(f"Артефакты: llms.txt ({int(llms_links)}), OG-карточки ({int(og_images)})")
+        tech_body.append(f"Артефакты: llms.txt ({int(llms_links)}) · OG ({int(og_images)})")
 
         t_cat_map = queues.get("tools_by_category") or {}
         a_cat_map = queues.get("topics_by_category") or {}
@@ -783,34 +776,27 @@ def format_russian_report(
         a_left = int(queues.get("topics_total") or 0)
         t_sub = f"E:{t_cat_map.get('excel', 0)}, W:{t_cat_map.get('windows-11', 0)}, A:{t_cat_map.get('ai-prompts', 0)}"
         a_sub = f"E:{a_cat_map.get('excel', 0)}, W:{a_cat_map.get('windows-11', 0)}, A:{a_cat_map.get('ai-prompts', 0)}"
-        refill_note = ""
-        if queues.get("tools_refilled") or queues.get("topics_refilled"):
-            refill_note = f" (+{queues.get('tools_refilled', 0)}/{queues.get('topics_refilled', 0)})"
-        tech_lines.append(f"Очереди: инстр. {t_left} ({t_sub}), темы {a_left} ({a_sub}){_esc(refill_note)}")
+        t_refill = f" (+{queues.get('tools_refilled', 0)})" if queues.get("tools_refilled") else ""
+        a_refill = f" (+{queues.get('topics_refilled', 0)})" if queues.get("topics_refilled") else ""
+        tech_body.append(f"Очередь инструментов: {t_left} ({t_sub}){_esc(t_refill)}")
+        tech_body.append(f"Очередь тем: {a_left} ({a_sub}){_esc(a_refill)}")
 
     dur_display = _format_duration((report or {}).get("duration_seconds"))
-    time_tech = f"Время: {full_msk}"
     if dur_display:
-        time_tech += f" · длительность: {_esc(dur_display)}"
-    tech_lines.append(time_tech)
+        tech_body.append(f"Время выполнения: {_esc(dur_display)}")
 
-    if run_url:
-        tech_lines.append(_link(run_url, "Открыть лог GitHub Actions"))
+    def _assemble(body_lines: List[str]) -> str:
+        inner_parts = ["<b>Технические детали</b>", "", "\n".join(body_lines)]
+        if run_url:
+            inner_parts.extend(["", _link(run_url, "Открыть лог GitHub Actions")])
+        block = "<blockquote expandable>" + "\n".join(inner_parts) + "</blockquote>"
+        return "\n".join(lines + ["", block])
 
-    lines.append("")
-    lines.append("<blockquote expandable>" + "\n".join(tech_lines) + "</blockquote>")
-
-    text = "\n".join(lines)
-    if len(text) > 3950:
-        # Preserve valid HTML by trimming before the expandable block if ever needed
-        marker = "<blockquote expandable>"
-        idx = text.find(marker)
-        if idx > 0 and idx < 3600:
-            head = text[:idx].rstrip()
-            tail = text[idx + len(marker) : -len("</blockquote>")][: 3850 - len(head)]
-            text = head + "\n\n" + marker + tail.rstrip() + "…</blockquote>"
-        else:
-            text = text[:3900] + "…"
+    text = _assemble(tech_body)
+    # Trim whole technical lines from the end if ever over Telegram's 4096-char limit so HTML stays 100% valid
+    while len(text) > 3950 and len(tech_body) > 1:
+        tech_body.pop()
+        text = _assemble(tech_body)
     return text
 
 
