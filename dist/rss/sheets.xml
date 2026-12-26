@@ -5,7 +5,16 @@
     <link>https://deskcheatsheet.pages.dev/google-sheets/</link>
     <description>Copy-ready Google Sheets QUERY, IMPORTRANGE, ARRAYFORMULA, and error-fix guides plus browser formula builders.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:54:13 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:02:17 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sheets.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Google Sheets QUERY Formula Builder &amp; Cheat Sheet</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/</link>
+      <description>Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping. Try this free browser tool now — no sign-up required! #GoogleSheets #Spreadsheets #GoogleWorkspace #QueryFormula #Productivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:02:17 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/google-sheets-query-formula-builder.png" length="124132" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/google-sheets-query-formula-builder.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
   </channel>
 </rss>

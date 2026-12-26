@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "Google Sheets QUERY Formula Builder & Syntax Helper",
+      "slug": "google-sheets-query-formula-builder",
+      "url": "/calculators/google-sheets-query-formula-builder/",
+      "category": "calculators",
+      "category_label": "Free Tool · Google Sheets",
+      "topic_category": "google-sheets",
+      "rss_feed": "sheets",
+      "description": "Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.",
+      "reading_time": "Interactive Tool",
+      "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language",
+      "source_dir": "tools/google-sheets-query-formula-builder",
+      "script": "/assets/js/tools/google-sheets-query-formula-builder.js",
+      "date": "2026-12-26",
+      "source": "gemini",
+      "pin_title": "Google Sheets QUERY Formula Builder & Cheat Sheet",
+      "pin_subtitle": "Build SELECT, WHERE, GROUP BY & ORDER BY formulas visually with zero syntax errors.",
+      "pin_bullets": [
+        "Assemble valid =QUERY() formulas with SELECT, WHERE, GROUP BY, and LIMIT",
+        "Auto-format single-quoted strings and date 'YYYY-MM-DD' literals cleanly",
+        "Toggle IMPORTRANGE() wrapper and switch columns to Col1, Col2 syntax"
+      ]
+    },
+    {
       "title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
       "slug": "windows-11-psu-wattage-calculator",
       "url": "/calculators/windows-11-psu-wattage-calculator/",

@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/windows-11/</link>
     <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:02:20 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:02:18 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Monitor PPI &amp; Windows 11 Display Scaling Calculator</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/monitor-ppi-scaling-calculator/</link>
+      <description>Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24&quot; 1080p, 27&quot; 1440p, 32&quot; 4K, and laptops. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/monitor-ppi-scaling-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:02:18 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/monitor-ppi-scaling-calculator.png" length="113131" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/monitor-ppi-scaling-calculator.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>PC Power Supply (PSU) Wattage Calculator</title>
       <link>https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/</link>

@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/sql-regex/</link>
     <description>Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:02:21 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:02:19 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sql.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG &amp; Running Totals</title>
+      <link>https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/</link>
+      <description>Master SQL window functions quickly with this cheat sheet covering OVER, PARTITION BY, ROW_NUMBER, DENSE_RANK, LAG, and running totals. Save this cheat sheet for fast desk reference! #SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:02:19 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/sql-window-functions-row-number-rank-lag-lead.png" length="108763" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/sql-window-functions-row-number-rank-lag-lead.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL &amp; Anti-Join Examples</title>
       <link>https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/</link>

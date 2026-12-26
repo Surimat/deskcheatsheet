@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset) | DeskCheatSheet</title>
+  <meta name="description" content="Learn how to instantly fix printer offline errors and clear stuck print queues in Windows 11 using Print Spooler commands and PowerShell.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/windows-11-printer-offline-print-spooler-fix/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset) | DeskCheatSheet">
+  <meta property="og:description" content="Learn how to instantly fix printer offline errors and clear stuck print queues in Windows 11 using Print Spooler commands and PowerShell.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/windows-11-printer-offline-print-spooler-fix/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/windows-11-printer-offline-print-spooler-fix.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/windows-11-printer-offline-print-spooler-fix.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "description": "Learn how to instantly fix printer offline errors and clear stuck print queues in Windows 11 using Print Spooler commands and PowerShell.", "image": "https://deskcheatsheet.pages.dev/og/windows-11-printer-offline-print-spooler-fix.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/windows-11-printer-offline-print-spooler-fix/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Windows 11 printer keep showing offline?", "acceptedAnswer": {"@type": "Answer", "text": "Printers frequently show offline due to temporary network drops, DHCP IP address changes, or unstable WSD (Web Services for Devices) ports. Switching your printer port configuration from WSD to a standard TCP/IP address permanently resolves intermittent offline status issues."}}, {"@type": "Question", "name": "How do I clear a print queue that won't delete in Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "Standard deletion attempts fail when print files are locked by the active print spooler process. You must stop the spooler service via Command Prompt using net stop spooler, clear the files from C:\\Windows\\System32\\spool\\PRINTERS, and restart the service using net start spooler."}}, {"@type": "Question", "name": "What command restarts the print spooler in Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "The command to stop the spooler is net stop spooler and the command to start it is net start spooler. These commands must be executed inside an elevated Command Prompt or Windows Terminal running with administrator privileges."}}, {"@type": "Question", "name": "Can I automate clearing stuck print jobs in Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can write the required commands into a plain text file, save it with a .bat extension, and run it as administrator whenever a print job jams. This eliminates the need to manually navigate through system directories or service management panels."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link is-active" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/windows-11/">Windows 11 Fixes</a>
+  </nav>
+  <span class="badge badge--windows-11">Windows 11 Fixes</span>
+  <h1>Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)</h1>
+  <p class="content-lead">Learn how to instantly fix printer offline errors and clear stuck print queues in Windows 11 using Print Spooler commands and PowerShell.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-26">2026-12-26</time></span>
+    <span>&middot;</span>
+    <span>5 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-reference-printer-troubleshooting-commands">Quick Reference: Printer Troubleshooting Commands</a></li><li><a href="#step-1-clear-the-stuck-print-queue-via-command-line">Step 1: Clear the Stuck Print Queue via Command Line</a></li><li><a href="#step-2-diagnose-active-jobs-using-powershell">Step 2: Diagnose Active Jobs Using PowerShell</a></li><li><a href="#step-3-reset-printer-services-via-servicesmsc">Step 3: Reset Printer Services via services.msc</a></li><li><a href="#troubleshooting-common-mistakes">Troubleshooting Common Mistakes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Printers frequently drop offline or trap print jobs inside corrupted Windows 11 queues due to communication timeouts or crashed spooler services. This technical reference provides exact command-line operations, PowerShell diagnostics, and file directory purges to restore normal printing operations immediately.</p>
+<h2 id="quick-reference-printer-troubleshooting-commands">Quick Reference: Printer Troubleshooting Commands</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Interface</th><th>Command or Tool</th><th>Purpose</th></tr></thead><tbody><tr><td>Stop Service</td><td>Command Prompt</td><td><code>net stop spooler</code></td><td>Safely terminates active print spooler service</td></tr><tr><td>Start Service</td><td>Command Prompt</td><td><code>net start spooler</code></td><td>Restarts the print spooler service</td></tr><tr><td>Clear Queue Path</td><td>File Explorer</td><td><code>C:\Windows\System32\spool\PRINTERS</code></td><td>Directory holding stuck print job files</td></tr><tr><td>Audit Jobs</td><td>PowerShell</td><td><code>Get-PrintJob</code></td><td>Lists active queued documents on target printers</td></tr><tr><td>Service Manager</td><td>GUI Run Menu</td><td><code>services.msc</code></td><td>Opens Windows Service Management console</td></tr></tbody></table></div>
+<h2 id="step-1-clear-the-stuck-print-queue-via-command-line">Step 1: Clear the Stuck Print Queue via Command Line</h2>
+<p>When a document becomes permanently stuck, deleting it via the standard Windows settings UI often fails. You must manually clear the spooler cache files using administrative command prompt privileges to force the system to release all locked resources.</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/windows-11-repair-script-builder/">Windows 11 Repair Script Builder (PowerShell &amp; CMD)</a></div><p class="tool-cta-banner__desc">Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/windows-11-repair-script-builder/">Open Free Tool &rarr;</a></aside>
+
+<ol><li>Press <code>Win + X</code> and select <strong>Terminal (Admin)</strong> or <strong>Command Prompt (Admin)</strong>.</li><li>Stop the Print Spooler service by running the following command:</li></ol>
+<pre><code class="language-cmd">net stop spooler</code></pre>
+<ol start="3"><li>Navigate to the local spooler file repository and delete all pending print job files safely:</li></ol>
+<pre><code class="language-cmd">del /Q /F /S &quot;C:\Windows\System32\spool\PRINTERS\*.*&quot;</code></pre>
+<ol start="4"><li>Restart the Print Spooler service to resume normal printer communication:</li></ol>
+<pre><code class="language-cmd">net start spooler</code></pre>
+<h2 id="step-2-diagnose-active-jobs-using-powershell">Step 2: Diagnose Active Jobs Using PowerShell</h2>
+<p>If the printer remains unresponsive after clearing the cache directory, query the Windows print subsystem directly using PowerShell to verify active print queues across network or local connections.</p>
+<ol><li>Open PowerShell as an administrator.</li><li>Run the following command to list all current print jobs on your default printer:</li></ol>
+<pre><code class="language-powershell">Get-Printer | Get-PrintJob</code></pre>
+<ol start="3"><li>If specific stubborn jobs persist, remove them explicitly by piping the job object directly to the deletion cmdlet.</li></ol></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-3-reset-printer-services-via-servicesmsc">Step 3: Reset Printer Services via services.msc</h2>
+<p>For persistent offline states, manual service management ensures dependent dependencies reload correctly alongside the spooler daemon.</p>
+<ol><li>Press <code>Win + R</code>, type <code>services.msc</code>, and press Enter.</li><li>Scroll down and locate <strong>Print Spooler</strong>.</li><li>Right-click the service and select <strong>Restart</strong>.</li><li>Set the <strong>Startup type</strong> to <strong>Automatic</strong> if it is currently set to manual to guarantee reliability.</li></ol>
+<h2 id="troubleshooting-common-mistakes">Troubleshooting Common Mistakes</h2>
+<div class="table-wrap"><table><thead><tr><th>Common Mistake</th><th>Root Cause</th><th>Corrective Action</th></tr></thead><tbody><tr><td>Access Denied error on delete</td><td>Spooler service is still running in memory</td><td>Ensure <code>net stop spooler</code> runs successfully before deleting files in <code>C:\Windows\System32\spool\PRINTERS</code> directory.</td></tr><tr><td>Printer immediately goes offline</td><td>WSD port timeout or dynamic IP shift</td><td>Reconfigure the printer to use a static TCP/IP port instead of Web Services for Devices.</td></tr><tr><td>Jobs reappear after reboot</td><td>Corrupted print driver queue cache</td><td>Reinstall the printer driver package completely after purging the spooler.</td></tr></tbody></table></div>
+<blockquote><p><strong>Pro Tip:</strong> Create a desktop batch script containing <code>net stop spooler</code>, <code>del /Q /F /S &quot;C:\Windows\System32\spool\PRINTERS\*.*&quot;</code>, and <code>net start spooler</code> to instantly fix any future stuck print queue with a single double-click.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-does-my-windows-11-printer-keep-showing-offline">Why does my Windows 11 printer keep showing offline?</h3>
+<p>Printers frequently show offline due to temporary network drops, DHCP IP address changes, or unstable WSD (Web Services for Devices) ports. Switching your printer port configuration from WSD to a standard TCP/IP address permanently resolves intermittent offline status issues.</p>
+<h3 id="how-do-i-clear-a-print-queue-that-wont-delete-in-windows-11">How do I clear a print queue that won&#x27;t delete in Windows 11?</h3>
+<p>Standard deletion attempts fail when print files are locked by the active print spooler process. You must stop the spooler service via Command Prompt using <code>net stop spooler</code>, clear the files from <code>C:\Windows\System32\spool\PRINTERS</code>, and restart the service using <code>net start spooler</code>.</p>
+<h3 id="what-command-restarts-the-print-spooler-in-windows-11">What command restarts the print spooler in Windows 11?</h3>
+<p>The command to stop the spooler is <code>net stop spooler</code> and the command to start it is <code>net start spooler</code>. These commands must be executed inside an elevated Command Prompt or Windows Terminal running with administrator privileges.</p>
+<h3 id="can-i-automate-clearing-stuck-print-jobs-in-windows-11">Can I automate clearing stuck print jobs in Windows 11?</h3>
+<p>Yes, you can write the required commands into a plain text file, save it with a <code>.bat</code> extension, and run it as administrator whenever a print job jams. This eliminates the need to manually navigate through system directories or service management panels.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-wifi-connected-no-internet-fix/">Fix Wi-Fi Connected But No Internet in Windows 11</a></h3><p>Fix Windows 11 &#x27;Connected, no internet&#x27; Wi-Fi errors fast using ipconfig, Winsock reset, custom DNS (1.1.1.1 / 8.8.8.8), and wireless adapter power fixes.</p><a class="article-card__cta" href="/articles/windows-11-wifi-connected-no-internet-fix/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/windows-11-update-stuck-error-0x8007000d/">Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)</a></h3><p>Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.</p><a class="article-card__cta" href="/articles/windows-11-update-stuck-error-0x8007000d/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--windows-11">Windows 11 Fixes</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/windows-11-keyboard-shortcuts-cheat-sheet/">Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference</a></h3><p>Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.</p><a class="article-card__cta" href="/articles/windows-11-keyboard-shortcuts-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY", "url": "/articles/google-sheets-query-function-complete-cheat-sheet/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets query function query function cheat sheet google sheets sql query query select where group by google sheets query syntax"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "url": "/articles/windows-11-printer-offline-print-spooler-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 printer offline stuck print queue windows 11 reset print spooler print spooler commands fix printer offline windows 11"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals", "url": "/articles/sql-window-functions-row-number-rank-lag-lead/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)", "url": "/articles/vs-code-multi-cursor-column-selection-guide/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "/calculators/google-sheets-query-formula-builder/", "category": "calculators", "category_label": "Free Tool · Google Sheets", "reading_time": "Interactive Tool", "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

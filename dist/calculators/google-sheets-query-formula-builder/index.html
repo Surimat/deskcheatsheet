@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Sheets QUERY Formula Builder &amp; Syntax Helper | DeskCheatSheet</title>
+  <meta name="description" content="Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Google Sheets QUERY Formula Builder &amp; Syntax Helper | DeskCheatSheet">
+  <meta property="og:description" content="Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/google-sheets-query-formula-builder.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/google-sheets-query-formula-builder.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Google Sheets QUERY throw an error when I use A, B with IMPORTRANGE?", "acceptedAnswer": {"@type": "Answer", "text": "When the first argument to =QUERY() is a function result like IMPORTRANGE() or a curly-brace array {Sheet1!A1:D; Sheet2!A1:D}, Google Sheets no longer knows the original sheet column letters. You must use Col1, Col2, Col3 instead of A, B, C."}}, {"@type": "Question", "name": "How do I filter by date in a Google Sheets QUERY formula?", "acceptedAnswer": {"@type": "Answer", "text": "Dates must use the exact literal syntax date 'YYYY-MM-DD' with a lowercase date keyword and single quotes around the ISO date. Standard US formats like '01/15/2026' will cause a parse error or return empty results."}}, {"@type": "Question", "name": "Why do I get an AVG/SUM/COUNT error with GROUP BY?", "acceptedAnswer": {"@type": "Answer", "text": "In the Google Visualization API Query Language, if your SELECT clause includes any aggregate function (SUM, AVG, COUNT, MAX, MIN) alongside regular columns, every non-aggregated column in SELECT must also be listed in the GROUP BY clause."}}]}</script>
+</head>
+<body class="page-type-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link is-active" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/calculators/">Tools &amp; Calculators</a>
+    <span aria-hidden="true">/</span>
+    <a href="/google-sheets/">Google Sheets</a>
+  </nav>
+  <div class="tool-header-badges">
+    <span class="badge badge--calculators">Free Online Tool</span>
+    <span class="badge badge--google-sheets">Google Sheets</span>
+  </div>
+  <h1>Google Sheets QUERY Formula Builder &amp; Syntax Helper</h1>
+  <p class="content-lead">Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.</p>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <section class="calc-card" id="tool-root" aria-label="Google Sheets QUERY Formula Builder"><div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn is-active" data-preset="sales-region">Sales by Region (GROUP BY)</button><button type="button" class="preset-btn" data-preset="top-active">Top 10 Active Orders (ORDER BY + LIMIT)</button><button type="button" class="preset-btn" data-preset="date-filter">Date Filter After 2026-01-01</button><button type="button" class="preset-btn" data-preset="contains-keyword">Contains Keyword Filter</button></div><div class="calc-grid"><div class="field"><label for="q-range">Source Range</label><input type="text" id="q-range" value="A1:F500" placeholder="e.g. A1:F500"><small>Sheet range or tab name (e.g. Sales!A1:F500)</small></div><div class="field"><label for="q-select">SELECT Columns</label><input type="text" id="q-select" value="A, SUM(E), COUNT(B)" placeholder="e.g. A, B, SUM(E)"><small>Leave blank or use * for all columns</small></div><div class="field"><label for="q-where-col">WHERE Column</label><input type="text" id="q-where-col" value="C" placeholder="e.g. C or Col3"><small>Optional column to filter rows</small></div><div class="field"><label for="q-where-op">WHERE Operator</label><select id="q-where-op"><option value="">(No filter)</option><option value="=">= (equals)</option><option value="!=">!= (not equals)</option><option value="&gt;">&gt; (greater than)</option><option value="&gt;=">&gt;= (greater or equal)</option><option value="&lt;">&lt; (less than)</option><option value="&lt;=">&lt;= (less or equal)</option><option value="contains">contains (substring)</option><option value="starts with">starts with</option><option value="ends with">ends with</option><option value="is not null" selected>is not null</option><option value="is null">is null</option></select><small>Pick comparison or text match operator</small></div><div class="field"><label for="q-where-val">WHERE Value</label><input type="text" id="q-where-val" value="" placeholder="e.g. Active or 2026-01-01 or 100"><small>Auto-formatted as number, string, or date</small></div><div class="field"><label for="q-where-type">Value Type</label><select id="q-where-type"><option value="auto" selected>Auto-detect</option><option value="string">Text (single quotes)</option><option value="number">Number (unquoted)</option><option value="date">Date (date 'YYYY-MM-DD')</option></select><small>Controls how the WHERE value is quoted</small></div><div class="field"><label for="q-group">GROUP BY</label><input type="text" id="q-group" value="A" placeholder="e.g. A, B"><small>Required when mixing columns with SUM/COUNT</small></div><div class="field"><label for="q-order-col">ORDER BY Column</label><input type="text" id="q-order-col" value="SUM(E)" placeholder="e.g. SUM(E) or D"><small>Optional sort column or aggregate</small></div><div class="field"><label for="q-order-dir">Sort Direction</label><select id="q-order-dir"><option value="ASC">ASC (A-Z / Low-High)</option><option value="DESC" selected>DESC (Z-A / High-Low)</option></select><small>Sort order for ORDER BY clause</small></div><div class="field"><label for="q-limit">LIMIT Rows</label><input type="number" id="q-limit" min="0" step="1" value="" placeholder="e.g. 10"><small>Maximum rows to return (blank = all)</small></div><div class="field"><label for="q-headers">Header Rows</label><input type="number" id="q-headers" min="0" max="10" step="1" value="1"><small>Use 1 for standard header row, 0 for none</small></div><div class="field"><label for="q-import-url">IMPORTRANGE Sheet URL or ID</label><input type="text" id="q-import-url" value="https://docs.google.com/spreadsheets/d/YOUR_ID" placeholder="Spreadsheet URL or ID"><small>Used only when IMPORTRANGE wrapper is enabled</small></div></div><div class="tool-check-grid"><label class="tool-check-card"><input type="checkbox" id="q-wrap-import"><span>Wrap in <strong>IMPORTRANGE()</strong></span></label><label class="tool-check-card"><input type="checkbox" id="q-use-col"><span>Use <strong>Col1, Col2</strong> notation</span></label></div><div class="results-grid" data-tool-result aria-live="polite"><div class="result-tile result-tile--highlight"><span class="result-tile__label">Active Clauses</span><strong class="result-tile__value" id="kpi-clauses">4</strong></div><div class="result-tile"><span class="result-tile__label">Formula Length</span><strong class="result-tile__value" id="kpi-length">0</strong></div><div class="result-tile"><span class="result-tile__label">Header Rows</span><strong class="result-tile__value" id="kpi-headers">1</strong></div><div class="result-tile"><span class="result-tile__label">Syntax Warnings</span><strong class="result-tile__value" id="kpi-warnings">0</strong></div></div><div class="tool-output-panel"><div class="tool-output-header"><span class="tool-output-label">Copy-Ready Google Sheets Formula</span><div class="tool-output-actions"><button type="button" class="tool-btn tool-btn--dark" id="copy-btn">Copy Formula</button></div></div><pre class="tool-code-box" id="output-box" data-tool-result aria-live="polite"></pre></div><div id="warnings-box" class="tool-alert" role="status" aria-live="polite">No syntax warnings detected. Your QUERY clause order and literals look valid.</div><div class="tool-table-wrap"><table class="tool-table"><thead><tr><th>Clause</th><th>Generated Snippet</th><th>Purpose</th></tr></thead><tbody id="breakdown-body"></tbody></table></div></section>
+
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose"><h2>How to Use the Google Sheets QUERY Formula Builder</h2><ol><li><strong>Choose a preset or enter your range:</strong> Click one of the quick presets at the top (such as Sales by Region or Top 10 Active Orders) or type your own cell range like <code>A1:F500</code>.</li><li><strong>Pick columns to SELECT:</strong> List column letters (<code>A, B, SUM(E)</code>) or leave blank to return all columns with <code>SELECT *</code>.</li><li><strong>Configure WHERE filters:</strong> Select a column, operator, and value. The builder automatically formats strings with single quotes, leaves numbers unquoted, and wraps ISO dates as <code>date 'YYYY-MM-DD'</code>.</li><li><strong>Add GROUP BY, ORDER BY, and LIMIT:</strong> Group rows when using aggregate functions like <code>SUM()</code> or <code>COUNT()</code>, sort ascending or descending, and cap returned rows.</li><li><strong>Toggle IMPORTRANGE if needed:</strong> When querying another spreadsheet, enable the IMPORTRANGE wrapper so column references automatically remind you to use <code>Col1, Col2</code> notation.</li><li><strong>Copy and paste:</strong> Click <strong>Copy Formula</strong> and paste directly into any cell in Google Sheets.</li></ol><h2>QUERY Clause Reference &amp; Examples</h2><div class="table-wrap"><table><thead><tr><th>Use Case</th><th>Example QUERY Clause</th><th>Key Syntax Rule</th></tr></thead><tbody><tr><td>Summarize sales by region</td><td><code>SELECT A, SUM(E) WHERE C is not null GROUP BY A ORDER BY SUM(E) DESC</code></td><td>Every non-aggregated SELECT column must appear in GROUP BY.</td></tr><tr><td>Top 10 active orders</td><td><code>SELECT A, B, D, E WHERE C = 'Active' ORDER BY E DESC LIMIT 10</code></td><td>Strings use single quotes inside the double-quoted query string.</td></tr><tr><td>Filter dates after 2026-01-01</td><td><code>SELECT A, B, F WHERE F &gt; date '2026-01-01' ORDER BY F ASC</code></td><td>Dates require the lowercase <code>date</code> keyword and YYYY-MM-DD format.</td></tr><tr><td>Case-sensitive keyword search</td><td><code>SELECT A, B, D WHERE D contains 'Enterprise'</code></td><td><code>contains</code> is case-sensitive; wrap column with <code>lower()</code> if needed.</td></tr><tr><td>Cross-sheet IMPORTRANGE query</td><td><code>SELECT Col1, SUM(Col5) WHERE Col3 = 'Paid' GROUP BY Col1</code></td><td>Always use <code>Col1, Col2</code> instead of letters A, B when wrapping IMPORTRANGE.</td></tr></tbody></table></div><h2>Frequently Asked Questions</h2><h3>Why does Google Sheets QUERY throw an error when I use A, B with IMPORTRANGE?</h3><p>When the first argument to <code>=QUERY()</code> is a function result like <code>IMPORTRANGE()</code> or a curly-brace array <code>{Sheet1!A1:D; Sheet2!A1:D}</code>, Google Sheets no longer knows the original sheet column letters. You must use <code>Col1, Col2, Col3</code> instead of <code>A, B, C</code>.</p><h3>How do I filter by date in a Google Sheets QUERY formula?</h3><p>Dates must use the exact literal syntax <code>date 'YYYY-MM-DD'</code> with a lowercase <code>date</code> keyword and single quotes around the ISO date. Standard US formats like <code>'01/15/2026'</code> will cause a parse error or return empty results.</p><h3>Why do I get an AVG/SUM/COUNT error with GROUP BY?</h3><p>In the Google Visualization API Query Language, if your <code>SELECT</code> clause includes any aggregate function (<code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MAX</code>, <code>MIN</code>) alongside regular columns, every non-aggregated column in <code>SELECT</code> must also be listed in the <code>GROUP BY</code> clause.</p></article>
+
+<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-psu-wattage-calculator/">PC Power Supply (PSU) Wattage &amp; Headroom Calculator</a></h3><p>Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.</p><a class="article-card__cta" href="/calculators/windows-11-psu-wattage-calculator/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-subnet-cidr-ip-calculator/">Windows 11 IPv4 Subnet &amp; CIDR Calculator (With PowerShell Command)</a></h3><p>Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.</p><a class="article-card__cta" href="/calculators/windows-11-subnet-cidr-ip-calculator/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Excel</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/excel-column-letter-number-converter/">Excel Column Letter to Number &amp; Range Width Calculator</a></h3><p>Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.</p><a class="article-card__cta" href="/calculators/excel-column-letter-number-converter/">Open Tool &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY", "url": "/articles/google-sheets-query-function-complete-cheat-sheet/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets query function query function cheat sheet google sheets sql query query select where group by google sheets query syntax"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "url": "/articles/windows-11-printer-offline-print-spooler-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 printer offline stuck print queue windows 11 reset print spooler print spooler commands fix printer offline windows 11"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals", "url": "/articles/sql-window-functions-row-number-rank-lag-lead/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)", "url": "/articles/vs-code-multi-cursor-column-selection-guide/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "/calculators/google-sheets-query-formula-builder/", "category": "calculators", "category_label": "Free Tool · Google Sheets", "reading_time": "Interactive Tool", "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  <script src="/assets/js/tools/google-sheets-query-formula-builder.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

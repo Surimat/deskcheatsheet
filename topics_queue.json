@@ -199,9 +199,9 @@
         "Get-PrintJob",
         "services.msc"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T15:02:16Z",
+      "generated_slug": "windows-11-printer-offline-print-spooler-fix"
     },
     {
       "id": "win11-03",
@@ -1287,9 +1287,9 @@
         "GROUP BY",
         "ORDER BY"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T15:00:07Z",
+      "generated_slug": "google-sheets-query-function-complete-cheat-sheet"
     },
     {
       "id": "sheets-02",
@@ -1678,9 +1678,9 @@
         "DENSE_RANK()",
         "LAG("
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T15:02:03Z",
+      "generated_slug": "sql-window-functions-row-number-rank-lag-lead"
     },
     {
       "id": "sql-03",
@@ -2052,9 +2052,9 @@
         "Ctrl+Alt+Down",
         "Alt+Click"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T15:00:32Z",
+      "generated_slug": "vs-code-multi-cursor-column-selection-guide"
     },
     {
       "id": "dev-03",
@@ -2550,5 +2550,5 @@
       "generated_slug": null
     }
   ],
-  "next_article_category_index": 0
+  "next_article_category_index": 2
 }
