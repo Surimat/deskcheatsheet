@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/sql-regex/</link>
     <description>Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:02:19 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:49:37 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sql.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Free SQL Formatter &amp; Query Clause Inspector</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/</link>
+      <description>Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints. Try this free browser tool now — no sign-up required! #SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/</guid>
+      <pubDate>Sat, 26 Dec 2026 17:49:37 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/sql-formatter-beautifier-explain-helper.png" length="110698" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/sql-formatter-beautifier-explain-helper.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG &amp; Running Totals</title>
       <link>https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/</link>

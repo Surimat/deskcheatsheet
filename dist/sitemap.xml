@@ -73,6 +73,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/excel-sumproduct-weighted-average-conditional-math/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -93,6 +99,12 @@
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/excel-xlookup-cheat-sheet/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/google-sheets-fix-query-parse-error-formula/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -151,6 +163,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -170,6 +188,12 @@
   </url>
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/vs-code-multi-cursor-column-selection-guide/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -225,6 +249,12 @@
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

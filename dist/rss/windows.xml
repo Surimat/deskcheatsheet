@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/windows-11/</link>
     <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:02:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:49:36 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PC Power Consumption &amp; Electricity Cost Calculator</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/</link>
+      <description>Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/pc-power-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 17:49:36 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/pc-power-calculator.png" length="102614" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/pc-power-calculator.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Monitor PPI &amp; Windows 11 Display Scaling Calculator</title>
       <link>https://deskcheatsheet.pages.dev/calculators/monitor-ppi-scaling-calculator/</link>

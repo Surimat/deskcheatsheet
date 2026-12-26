@@ -7,6 +7,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## Free Interactive Online Tools
 
+- [SQL Formatter, Beautifier & Query Clause Inspector](https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/): Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.
 - [Google Sheets QUERY Formula Builder & Syntax Helper](https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/): Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.
 - [PC Power Supply (PSU) Wattage & Headroom Calculator](https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/): Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.
 - [Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)](https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/): Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.
@@ -25,6 +26,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 - [Excel Date Math Cheat Sheet: Business Days, Months & Deadlines](https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/): Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.
 - [Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas](https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/): Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.
 - [Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas](https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/): Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.
+- [Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math](https://deskcheatsheet.pages.dev/articles/excel-sumproduct-weighted-average-conditional-math/): Master Excel SUMPRODUCT for weighted averages, multi-criteria counting, and conditional math without complex array formulas. Copy-ready examples included.
 - [Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH](https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/): Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.
 - [INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas](https://deskcheatsheet.pages.dev/articles/excel-index-match-guide/): Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.
 - [SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards](https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/): Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (<>), partial text wildcards, and OR logic workarounds.
@@ -32,6 +34,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## Google Sheets Formula & QUERY Cheat Sheets
 
+- [Fix Google Sheets QUERY Parse Error (Unable to Parse String)](https://deskcheatsheet.pages.dev/articles/google-sheets-fix-query-parse-error-formula/): Learn how to instantly fix the Google Sheets QUERY parse error, resolve unable to parse query string issues, and format dates and strings properly.
 - [Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY](https://deskcheatsheet.pages.dev/articles/google-sheets-query-function-complete-cheat-sheet/): Master the Google Sheets QUERY function with copy-ready examples of SELECT, WHERE, GROUP BY, and ORDER BY clauses for rapid data manipulation.
 
 ## Windows 11 Fixes & Troubleshooting Guides
@@ -47,6 +50,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## SQL & Regex Pattern Cheat Sheets
 
+- [SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees](https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/): Master SQL CTEs and WITH RECURSIVE queries with this copy-ready cheat sheet. Learn clean subqueries, hierarchical tree traversal, and best practices.
 - [SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples](https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/): Master SQL JOINs with this copy-ready cheat sheet covering INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and anti-join examples plus common pitfalls.
 - [SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals](https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/): Master SQL window functions quickly with this cheat sheet covering OVER, PARTITION BY, ROW_NUMBER, DENSE_RANK, LAG, and running totals.
 
@@ -54,6 +58,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 - [VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor](https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/): Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings.
 - [VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)](https://deskcheatsheet.pages.dev/articles/vs-code-multi-cursor-column-selection-guide/): Master VS Code multi-cursor editing, column selections, and keyboard shortcuts to edit 100 lines at once. Speed up your coding workflow instantly.
+- [VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet](https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/): Master VS Code with this high-density cheat sheet for integrated terminal management, Git shortcuts, and advanced launch.json debugging.
 
 ## Workplace AI Prompt Cheat Sheets
 

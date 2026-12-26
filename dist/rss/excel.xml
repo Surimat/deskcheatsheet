@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/excel/</link>
     <description>Practical Excel formula cheat sheets, lookup reference tables, and instant spreadsheet calculators from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:02:16 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:49:34 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/excel.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</title>
+      <link>https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/</link>
+      <description>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds. Save this cheat sheet for fast desk reference! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/</guid>
+      <pubDate>Sat, 26 Dec 2026 17:49:34 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/excel-sumifs-countifs-cheat-sheet.png" length="112615" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/excel-sumifs-countifs-cheat-sheet.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Free Percentage Calculator &amp; Excel Formula Cheat Sheet</title>
       <link>https://deskcheatsheet.pages.dev/calculators/percentage-calculator/</link>

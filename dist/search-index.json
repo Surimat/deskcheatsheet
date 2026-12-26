@@ -32,6 +32,14 @@
     "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"
   },
   {
+    "title": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math",
+    "url": "/articles/excel-sumproduct-weighted-average-conditional-math/",
+    "category": "excel",
+    "category_label": "Excel Formulas",
+    "reading_time": "7 min read",
+    "keywords": "excel sumproduct weighted average excel sumproduct multiple criteria excel conditional math sumproduct function"
+  },
+  {
     "title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH",
     "url": "/articles/excel-text-cleaning-formulas/",
     "category": "excel",
@@ -62,6 +70,14 @@
     "category_label": "Excel Formulas",
     "reading_time": "6 min read",
     "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"
+  },
+  {
+    "title": "Fix Google Sheets QUERY Parse Error (Unable to Parse String)",
+    "url": "/articles/google-sheets-fix-query-parse-error-formula/",
+    "category": "google-sheets",
+    "category_label": "Google Sheets",
+    "reading_time": "6 min read",
+    "keywords": "google sheets query error unable to parse query string query function syntax fix query formula google sheets sql error"
   },
   {
     "title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY",
@@ -136,6 +152,14 @@
     "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"
   },
   {
+    "title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees",
+    "url": "/articles/sql-cte-with-recursive-queries-cheat-sheet/",
+    "category": "sql-regex",
+    "category_label": "SQL & Regex",
+    "reading_time": "7 min read",
+    "keywords": "sql cte with recursive recursive sql query sql hierarchical queries sql subqueries"
+  },
+  {
     "title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
     "url": "/articles/sql-joins-complete-cheat-sheet-examples/",
     "category": "sql-regex",
@@ -166,6 +190,14 @@
     "category_label": "VS Code & Terminal",
     "reading_time": "6 min read",
     "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"
+  },
+  {
+    "title": "VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet",
+    "url": "/articles/vs-code-integrated-terminal-debugging-shortcuts/",
+    "category": "dev-tools",
+    "category_label": "VS Code & Terminal",
+    "reading_time": "7 min read",
+    "keywords": "vs code terminal shortcuts git shortcuts vscode debug launch json vscode keyboard shortcuts integrated terminal commands"
   },
   {
     "title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers",
@@ -238,6 +270,14 @@
     "category_label": "Work AI Prompts",
     "reading_time": "6 min read",
     "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"
+  },
+  {
+    "title": "SQL Formatter, Beautifier & Query Clause Inspector",
+    "url": "/calculators/sql-formatter-beautifier-explain-helper/",
+    "category": "calculators",
+    "category_label": "Free Tool · SQL & Regex",
+    "reading_time": "Interactive Tool",
+    "keywords": "sql formatter online sql beautifier no login sql query clause inspector sql pretty printer sql join counter sql optimization hints format sql query browser"
   },
   {
     "title": "Google Sheets QUERY Formula Builder & Syntax Helper",

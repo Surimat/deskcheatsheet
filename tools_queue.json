@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_tool_category_index": 2,
+  "next_tool_category_index": 4,
   "description": "Curated queue of 90+ client-side vanilla JS tool ideas across 6 verticals (excel, google-sheets, windows-11, sql-regex, dev-tools, ai-prompts) consumed in round-robin rotation.",
   "tools": [
     {
@@ -1248,9 +1248,9 @@
           "Basic query optimization hints"
         ]
       },
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T17:47:03Z",
+      "generated_slug": "sql-formatter-beautifier-explain-helper"
     },
     {
       "id": "tool-sql-02",

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel SUMPRODUCT Cheat Sheet: Weighted Averages &amp; Multi-Criteria Math | DeskCheatSheet</title>
+  <meta name="description" content="Master Excel SUMPRODUCT for weighted averages, multi-criteria counting, and conditional math without complex array formulas. Copy-ready examples included.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-sumproduct-weighted-average-conditional-math/">
+  <link rel="me" href="https://mastodon.social/@deskcheatsheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel SUMPRODUCT Cheat Sheet: Weighted Averages &amp; Multi-Criteria Math | DeskCheatSheet">
+  <meta property="og:description" content="Master Excel SUMPRODUCT for weighted averages, multi-criteria counting, and conditional math without complex array formulas. Copy-ready examples included.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-sumproduct-weighted-average-conditional-math/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/excel-sumproduct-weighted-average-conditional-math.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/excel-sumproduct-weighted-average-conditional-math.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math", "description": "Master Excel SUMPRODUCT for weighted averages, multi-criteria counting, and conditional math without complex array formulas. Copy-ready examples included.", "image": "https://deskcheatsheet.pages.dev/og/excel-sumproduct-weighted-average-conditional-math.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-sumproduct-weighted-average-conditional-math/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do I need double dashes (--)?", "acceptedAnswer": {"@type": "Answer", "text": "Logical comparisons inside SUMPRODUCT generate arrays consisting of TRUE and FALSE values. While explicit mathematical multiplication automatically converts these booleans into numbers, standalone criteria blocks require the double unary operator to explicitly coerce booleans into functional ones and zeros."}}, {"@type": "Question", "name": "Can SUMPRODUCT replace SUMIFS entirely?", "acceptedAnswer": {"@type": "Answer", "text": "Functionally, SUMPRODUCT is far more versatile because it natively accepts inline text and logical functions like LEFT, MID, or ISNUMBER. However, SUMIFS remains significantly faster and more optimized when processing massive datasets with straightforward, exact-match requirements."}}, {"@type": "Question", "name": "How does SUMPRODUCT handle blank cells?", "acceptedAnswer": {"@type": "Answer", "text": "Blank cells located within numeric arrays are automatically treated by SUMPRODUCT as zero values. Conversely, empty cells residing inside text-based conditional ranges can destabilize logical evaluations, making upstream data cleaning an essential best practice."}}, {"@type": "Question", "name": "Is it necessary to press Ctrl+Shift+Enter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unlike legacy array formulas found in older Microsoft Excel builds, SUMPRODUCT is natively engineered to process multidimensional arrays without specialized keystroke combinations. Simply press the standard Enter key to commit the syntax."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel SUMPRODUCT Cheat Sheet: Weighted Averages &amp; Multi-Criteria Math</h1>
+  <p class="content-lead">Master Excel SUMPRODUCT for weighted averages, multi-criteria counting, and conditional math without complex array formulas. Copy-ready examples included.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-26">2026-12-26</time></span>
+    <span>&middot;</span>
+    <span>7 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-reference-table-sumproduct-use-cases">Quick Reference Table: SUMPRODUCT Use Cases</a></li><li><a href="#step-by-step-instructions">Step-by-Step Instructions</a></li><li><a href="#troubleshooting-common-mistakes">Troubleshooting Common Mistakes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>The Excel SUMPRODUCT function multiplies corresponding arrays or ranges together and returns the sum of those products, serving as a versatile engine for advanced data analysis. By utilizing native array processing, you can execute complex conditional calculations seamlessly without resorting to legacy Ctrl+Shift+Enter array entry.</p>
+<h2 id="quick-reference-table-sumproduct-use-cases">Quick Reference Table: SUMPRODUCT Use Cases</h2>
+<div class="table-wrap"><table><thead><tr><th>Objective</th><th>Syntax Example</th><th>Description</th><th>Complexity</th></tr></thead><tbody><tr><td>Weighted Average</td><td><code>SUMPRODUCT(A2:A10,B2:B10)/SUM(B2:B10)</code></td><td>Multiplies values by weights and divides by total weight.</td><td>Intermediate</td></tr><tr><td>Single Criteria Sum</td><td><code>=SUMPRODUCT((A2:A10=&quot;North&quot;)*(C2:C10))</code></td><td>Sums column C where column A equals North.</td><td>Intermediate</td></tr><tr><td>Multiple Criteria (AND)</td><td><code>=SUMPRODUCT((A2:A10=&quot;North&quot;)*(B2:B10=&quot;East&quot;)*(C2:C10))</code></td><td>Sums column C matching multiple conditions.</td><td>Advanced</td></tr><tr><td>Partial Text Match</td><td><code>=SUMPRODUCT(--(ISNUMBER(SEARCH(&quot;text&quot;,A2:A10)))*(B2:B10))</code></td><td>Sums values where range contains a specific substring.</td><td>Expert</td></tr></tbody></table></div>
+<h2 id="step-by-step-instructions">Step-by-Step Instructions</h2>
+<h3 id="1-calculating-a-weighted-average">1. Calculating a Weighted Average</h3>
+<p>When tracking academic grades or financial portfolios, standard averages fail because individual entries carry distinct weights. Use the ratio of the weighted sum to the total weight.</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/excel-column-letter-number-converter/">Excel Column Letter to Number &amp; Range Width Calculator</a></div><p class="tool-cta-banner__desc">Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/excel-column-letter-number-converter/">Open Free Tool &rarr;</a></aside>
+
+<ol><li>Designate your value range, such as scores located in <code>A2:A10</code>, and your weight range, such as credits located in <code>B2:B10</code>.</li><li>Input the numerator syntax to multiply each individual score by its matching weight factor and accumulate the products.</li><li>Divide this cumulative product sum directly by the total sum of the weights to normalize your final output.</li></ol>
+<pre><code class="language-excel">=SUMPRODUCT(A2:A10,B2:B10)/SUM(B2:B10)</code></pre>
+<h3 id="2-performing-multi-criteria-conditional-sums">2. Performing Multi-Criteria Conditional Sums</h3>
+<p>While <code>SUMIFS</code> accommodates multiple criteria, it cannot parse text operations or internal functions directly within its lookup ranges. <code>SUMPRODUCT</code> processes boolean logic arrays natively.</p>
+<ol><li>Enclose each discrete condition inside parentheses, evaluating a specific range against a target criterion string or value.</li><li>Link individual condition blocks together using the multiplication operator <code>*</code>, which acts explicitly as a logical AND gate.</li><li>Append the target summation data range at the tail end of your multiplication chain to complete the aggregate equation.</li></ol>
+<pre><code class="language-excel">=SUMPRODUCT((A2:A10=&quot;RegionA&quot;)*(B2:B10&gt;100)*(C2:C10))</code></pre>
+<h3 id="3-using-partial-string-matching-with-isnumber">3. Using Partial String Matching with ISNUMBER</h3>
+<p>Exact string matches often fail when processing unclean, imported datasets containing stray trailing whitespace or variable text casing.</p>
+<ol><li>Embed the <code>SEARCH</code> function inside your formula structure to locate a target text substring within an evaluated range.</li><li>Wrap the resulting position output of <code>SEARCH</code> inside an <code>ISNUMBER</code> wrapper to convert valid numeric indexes into <code>TRUE</code> and errors into <code>FALSE</code>.</li><li>Prepend the double unary operator <code>--( ... )</code> to coerce the resulting boolean array explicitly into ones and zeros so mathematical aggregation can succeed.</li></ol>
+<pre><code class="language-excel">=SUMPRODUCT(--(ISNUMBER(SEARCH(&quot;Manager&quot;,A2:A10))),B2:B10)</code></pre></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="troubleshooting-common-mistakes">Troubleshooting Common Mistakes</h2>
+<div class="table-wrap"><table><thead><tr><th>Common Error</th><th>Root Cause</th><th>Solution</th></tr></thead><tbody><tr><td><code>#VALUE!</code> Error</td><td>Array arguments possess mismatched row or column counts.</td><td>Ensure all compared ranges match precisely in dimension bounds (e.g., <code>A2:A10</code> and <code>B2:B10</code>).</td></tr><tr><td>Zero Result (<code>0</code>)</td><td>Text formatting stored in numeric cells or missing unary coercion.</td><td>Convert text-formatted numbers to standard values or apply <code>--()</code> to conditional criteria.</td></tr><tr><td>Slow Performance</td><td>Referencing entire columns like <code>A:A</code> across massive sheets.</td><td>Restrict active range boundaries to actual data limits (e.g., <code>A2:A5000</code>) to optimize speed.</td></tr></tbody></table></div>
+<blockquote><p><strong>Pro Tip:</strong> Avoid referencing entire columns like <code>A:A</code> in <code>SUMPRODUCT</code> formulas. Because it evaluates every single row in the grid up to row 1,048,576, referencing whole columns will severely degrade workbook calculation performance on large datasets.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="why-do-i-need-double-dashes-">Why do I need double dashes (--)?</h3>
+<p>Logical comparisons inside <code>SUMPRODUCT</code> generate arrays consisting of <code>TRUE</code> and <code>FALSE</code> values. While explicit mathematical multiplication automatically converts these booleans into numbers, standalone criteria blocks require the double unary operator to explicitly coerce booleans into functional ones and zeros.</p>
+<h3 id="can-sumproduct-replace-sumifs-entirely">Can SUMPRODUCT replace SUMIFS entirely?</h3>
+<p>Functionally, <code>SUMPRODUCT</code> is far more versatile because it natively accepts inline text and logical functions like <code>LEFT</code>, <code>MID</code>, or <code>ISNUMBER</code>. However, <code>SUMIFS</code> remains significantly faster and more optimized when processing massive datasets with straightforward, exact-match requirements.</p>
+<h3 id="how-does-sumproduct-handle-blank-cells">How does SUMPRODUCT handle blank cells?</h3>
+<p>Blank cells located within numeric arrays are automatically treated by <code>SUMPRODUCT</code> as zero values. Conversely, empty cells residing inside text-based conditional ranges can destabilize logical evaluations, making upstream data cleaning an essential best practice.</p>
+<h3 id="is-it-necessary-to-press-ctrlshiftenter">Is it necessary to press Ctrl+Shift+Enter?</h3>
+<p>No. Unlike legacy array formulas found in older Microsoft Excel builds, <code>SUMPRODUCT</code> is natively engineered to process multidimensional arrays without specialized keystroke combinations. Simply press the standard Enter key to commit the syntax.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-index-match-guide/">INDEX MATCH Cheat Sheet: Left Lookups, Two-Way &amp; Multi-Criteria Formulas</a></h3><p>Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions.</p><a class="article-card__cta" href="/articles/excel-index-match-guide/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-sumifs-countifs-cheat-sheet/">SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</a></h3><p>Quick reference for Excel SUMIFS and COUNTIFS with date range filters, exclusion operators (&lt;&gt;), partial text wildcards, and OR logic workarounds.</p><a class="article-card__cta" href="/articles/excel-sumifs-countifs-cheat-sheet/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math", "url": "/articles/excel-sumproduct-weighted-average-conditional-math/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "7 min read", "keywords": "excel sumproduct weighted average excel sumproduct multiple criteria excel conditional math sumproduct function"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix Google Sheets QUERY Parse Error (Unable to Parse String)", "url": "/articles/google-sheets-fix-query-parse-error-formula/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "6 min read", "keywords": "google sheets query error unable to parse query string query function syntax fix query formula google sheets sql error"}, {"title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY", "url": "/articles/google-sheets-query-function-complete-cheat-sheet/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets query function query function cheat sheet google sheets sql query query select where group by google sheets query syntax"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "url": "/articles/windows-11-printer-offline-print-spooler-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 printer offline stuck print queue windows 11 reset print spooler print spooler commands fix printer offline windows 11"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees", "url": "/articles/sql-cte-with-recursive-queries-cheat-sheet/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "7 min read", "keywords": "sql cte with recursive recursive sql query sql hierarchical queries sql subqueries"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals", "url": "/articles/sql-window-functions-row-number-rank-lag-lead/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)", "url": "/articles/vs-code-multi-cursor-column-selection-guide/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"}, {"title": "VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet", "url": "/articles/vs-code-integrated-terminal-debugging-shortcuts/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "7 min read", "keywords": "vs code terminal shortcuts git shortcuts vscode debug launch json vscode keyboard shortcuts integrated terminal commands"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "SQL Formatter, Beautifier & Query Clause Inspector", "url": "/calculators/sql-formatter-beautifier-explain-helper/", "category": "calculators", "category_label": "Free Tool · SQL & Regex", "reading_time": "Interactive Tool", "keywords": "sql formatter online sql beautifier no login sql query clause inspector sql pretty printer sql join counter sql optimization hints format sql query browser"}, {"title": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "/calculators/google-sheets-query-formula-builder/", "category": "calculators", "category_label": "Free Tool · Google Sheets", "reading_time": "Interactive Tool", "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -48,9 +48,9 @@
         "SUMPRODUCT(A2:A10,B2:B10)/SUM(B2:B10)",
         "ISNUMBER(SEARCH("
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T17:49:34Z",
+      "generated_slug": "excel-sumproduct-weighted-average-conditional-math"
     },
     {
       "id": "excel-04",
@@ -1304,9 +1304,9 @@
         "=QUERY(",
         "single quotes"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T17:48:16Z",
+      "generated_slug": "google-sheets-fix-query-parse-error-formula"
     },
     {
       "id": "sheets-03",
@@ -1695,9 +1695,9 @@
         "SELECT",
         "JOIN"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T17:49:26Z",
+      "generated_slug": "sql-cte-with-recursive-queries-cheat-sheet"
     },
     {
       "id": "sql-04",
@@ -2069,9 +2069,9 @@
         "F9",
         "F10"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T17:49:08Z",
+      "generated_slug": "vs-code-integrated-terminal-debugging-shortcuts"
     },
     {
       "id": "dev-04",
@@ -2550,5 +2550,5 @@
       "generated_slug": null
     }
   ],
-  "next_article_category_index": 2
+  "next_article_category_index": 0
 }

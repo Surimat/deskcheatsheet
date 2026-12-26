@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "SQL Formatter, Beautifier & Query Clause Inspector",
+      "slug": "sql-formatter-beautifier-explain-helper",
+      "url": "/calculators/sql-formatter-beautifier-explain-helper/",
+      "category": "calculators",
+      "category_label": "Free Tool · SQL & Regex",
+      "topic_category": "sql-regex",
+      "rss_feed": "sql",
+      "description": "Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.",
+      "reading_time": "Interactive Tool",
+      "keywords": "sql formatter online sql beautifier no login sql query clause inspector sql pretty printer sql join counter sql optimization hints format sql query browser",
+      "source_dir": "tools/sql-formatter-beautifier-explain-helper",
+      "script": "/assets/js/tools/sql-formatter-beautifier-explain-helper.js",
+      "date": "2026-12-26",
+      "source": "gemini",
+      "pin_title": "Free SQL Formatter & Query Clause Inspector",
+      "pin_subtitle": "Beautify messy SQL, extract tables, count JOINs, and spot quick index hints in-browser.",
+      "pin_bullets": [
+        "Format SQL for PostgreSQL, MySQL, SQL Server, or SQLite instantly",
+        "Switch UPPER or lower keyword casing with 2-space or 4-space indents",
+        "Inspect detected tables, JOIN counts, active clauses, and tuning hints"
+      ]
+    },
+    {
       "title": "Google Sheets QUERY Formula Builder & Syntax Helper",
       "slug": "google-sheets-query-formula-builder",
       "url": "/calculators/google-sheets-query-formula-builder/",

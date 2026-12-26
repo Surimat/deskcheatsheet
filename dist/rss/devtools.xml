@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/dev-tools/</link>
     <description>Fast reference for VS Code shortcuts, Git, Bash, PowerShell, chmod, cron, and developer CLI utilities.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 15:02:20 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:49:38 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/devtools.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>VS Code Terminal, Git &amp; Debugging Shortcuts Cheat Sheet</title>
+      <link>https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/</link>
+      <description>Master VS Code with this high-density cheat sheet for integrated terminal management, Git shortcuts, and advanced launch.json debugging. Save this cheat sheet for fast desk reference! #VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/</guid>
+      <pubDate>Sat, 26 Dec 2026 17:49:38 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/vs-code-integrated-terminal-debugging-shortcuts.png" length="120366" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/vs-code-integrated-terminal-debugging-shortcuts.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>VS Code Multi-Cursor &amp; Column Editing Cheat Sheet (Edit 100 Lines Fast)</title>
       <link>https://deskcheatsheet.pages.dev/articles/vs-code-multi-cursor-column-selection-guide/</link>

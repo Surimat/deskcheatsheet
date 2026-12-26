@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Formatter, Beautifier &amp; Query Clause Inspector | DeskCheatSheet</title>
+  <meta name="description" content="Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/">
+  <link rel="me" href="https://mastodon.social/@deskcheatsheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="SQL Formatter, Beautifier &amp; Query Clause Inspector | DeskCheatSheet">
+  <meta property="og:description" content="Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/sql-formatter-beautifier-explain-helper.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/sql-formatter-beautifier-explain-helper.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SQL Formatter, Beautifier & Query Clause Inspector", "url": "https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this SQL formatter upload my queries to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All tokenization, formatting, table extraction, and hint checks run locally in your browser using vanilla JavaScript with zero network requests."}}, {"@type": "Question", "name": "Which SQL dialects are supported?", "acceptedAnswer": {"@type": "Answer", "text": "It formats standard ANSI SQL clauses used across PostgreSQL, MySQL, SQL Server, and SQLite, and adds light dialect-specific tips such as TOP versus LIMIT."}}, {"@type": "Question", "name": "How are tables and JOINs counted?", "acceptedAnswer": {"@type": "Answer", "text": "The inspector scans FROM and JOIN clauses while ignoring string literals and comments, then deduplicates referenced table names for an accurate count."}}, {"@type": "Question", "name": "Are the optimization hints a replacement for EXPLAIN?", "acceptedAnswer": {"@type": "Answer", "text": "No. They provide quick static reminders like avoiding SELECT * or leading wildcards. Always confirm actual execution plans with your database's EXPLAIN or EXPLAIN ANALYZE command."}}]}</script>
+</head>
+<body class="page-type-calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link is-active" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link is-active" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/calculators/">Tools &amp; Calculators</a>
+    <span aria-hidden="true">/</span>
+    <a href="/sql-regex/">SQL &amp; Regex</a>
+  </nav>
+  <div class="tool-header-badges">
+    <span class="badge badge--calculators">Free Online Tool</span>
+    <span class="badge badge--sql-regex">SQL &amp; Regex</span>
+  </div>
+  <h1>SQL Formatter, Beautifier &amp; Query Clause Inspector</h1>
+  <p class="content-lead">Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.</p>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <section class="calc-card" id="tool-root" aria-label="SQL Formatter, Beautifier and Query Clause Inspector"><div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn is-active" data-preset="multijoin">Multi-JOIN Analytics Query</button><button type="button" class="preset-btn" data-preset="cte">CTE + Window Function Query</button><button type="button" class="preset-btn" data-preset="groupby">GROUP BY + HAVING Report</button><button type="button" class="preset-btn" data-preset="oneline">Messy One-Line SELECT</button></div><div class="calc-grid"><div class="field" style="grid-column: 1 / -1;"><label for="sql-input">Raw SQL Query</label><textarea id="sql-input" class="tool-textarea" rows="6" placeholder="Paste your SQL query here..."></textarea><small>Runs 100% in your browser. Nothing is uploaded or logged.</small></div><div class="field"><label for="sql-dialect">SQL Dialect</label><select id="sql-dialect"><option value="postgresql">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlserver">SQL Server</option><option value="sqlite">SQLite</option></select><small>Tailors dialect hints like LIMIT vs TOP.</small></div><div class="field"><label for="keyword-case">Keyword Case</label><select id="keyword-case"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option></select><small>Applies to SQL clauses and operators.</small></div><div class="field"><label for="indent-size">Indent Size</label><select id="indent-size"><option value="2">2 spaces</option><option value="4">4 spaces</option></select><small>Indentation for columns and conditions.</small></div></div><div class="results-grid" data-tool-result aria-live="polite"><div class="result-tile result-tile--highlight"><span class="result-label">Tables Detected</span><strong class="result-value" id="stat-tables">0</strong></div><div class="result-tile"><span class="result-label">JOIN Count</span><strong class="result-value" id="stat-joins">0</strong></div><div class="result-tile"><span class="result-label">Clauses Found</span><strong class="result-value" id="stat-clauses">0</strong></div><div class="result-tile result-tile--highlight"><span class="result-label">Optimization Hints</span><strong class="result-value" id="stat-hints">0</strong></div></div><div class="tool-output-panel"><div class="tool-output-header"><span class="tool-output-label">Formatted Copy-Ready SQL</span><div class="tool-output-actions"><button type="button" class="tool-btn tool-btn--dark" id="copy-btn">Copy</button></div></div><pre class="tool-code-box" id="output-box" data-tool-result aria-live="polite"></pre></div><div class="tool-table-wrap"><table class="tool-table"><thead><tr><th>Inspector Check</th><th>Detected Details</th></tr></thead><tbody id="inspector-body"><tr><td>Tables</td><td>None detected</td></tr><tr><td>Clauses</td><td>None detected</td></tr><tr><td>Hints</td><td>Enter a SQL query to inspect.</td></tr></tbody></table></div></section>
+
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose"><h2>How to Use the SQL Formatter &amp; Clause Inspector</h2><ol><li>Paste your raw query into the <strong>Raw SQL Query</strong> box, or click any preset button above to load a realistic example.</li><li>Choose your target <strong>SQL Dialect</strong> (PostgreSQL, MySQL, SQL Server, or SQLite) to receive dialect-aware notes.</li><li>Select your preferred <strong>Keyword Case</strong> (UPPERCASE or lowercase) and <strong>Indent Size</strong> (2 spaces or 4 spaces).</li><li>Review the four live KPI tiles for detected tables, JOIN count, active clauses, and optimization hints.</li><li>Copy the formatted SQL from the output panel using the <strong>Copy</strong> button and paste it straight into your editor, migration script, or code review.</li></ol><h2>SQL Clause Reference &amp; Optimization Examples</h2><div class="table-wrap"><table><thead><tr><th>SQL Clause / Pattern</th><th>What It Does</th><th>Common Performance Check</th></tr></thead><tbody><tr><td><code>SELECT *</code></td><td>Returns every column from referenced tables.</td><td>Specify explicit columns to reduce I/O and unlock covering indexes.</td></tr><tr><td><code>INNER / LEFT JOIN</code></td><td>Combines rows across tables on a join key.</td><td>Index foreign key columns on both sides to avoid full table scans.</td></tr><tr><td><code>WHERE ... LIKE '%term%'</code></td><td>Filters rows using a leading wildcard pattern.</td><td>Leading wildcards bypass standard B-tree indexes; consider full-text search.</td></tr><tr><td><code>GROUP BY / HAVING</code></td><td>Aggregates rows and filters grouped results.</td><td>Push non-aggregate filters into <code>WHERE</code> so fewer rows are grouped.</td></tr><tr><td><code>ORDER BY ... LIMIT</code></td><td>Sorts results and restricts returned rows.</td><td>Match index column order with <code>ORDER BY</code> to prevent expensive filesorts.</td></tr></tbody></table></div><h2>Frequently Asked Questions</h2><h3>Does this SQL formatter upload my queries to a server?</h3><p>No. All tokenization, formatting, table extraction, and hint checks run locally in your browser using vanilla JavaScript with zero network requests.</p><h3>Which SQL dialects are supported?</h3><p>It formats standard ANSI SQL clauses used across PostgreSQL, MySQL, SQL Server, and SQLite, and adds light dialect-specific tips such as TOP versus LIMIT.</p><h3>How are tables and JOINs counted?</h3><p>The inspector scans <code>FROM</code> and <code>JOIN</code> clauses while ignoring string literals and comments, then deduplicates referenced table names for an accurate count.</p><h3>Are the optimization hints a replacement for EXPLAIN?</h3><p>No. They provide quick static reminders like avoiding <code>SELECT *</code> or leading wildcards. Always confirm actual execution plans with your database's <code>EXPLAIN</code> or <code>EXPLAIN ANALYZE</code> command.</p></article>
+
+<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Google Sheets</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/google-sheets-query-formula-builder/">Google Sheets QUERY Formula Builder &amp; Syntax Helper</a></h3><p>Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.</p><a class="article-card__cta" href="/calculators/google-sheets-query-formula-builder/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-psu-wattage-calculator/">PC Power Supply (PSU) Wattage &amp; Headroom Calculator</a></h3><p>Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.</p><a class="article-card__cta" href="/calculators/windows-11-psu-wattage-calculator/">Open Tool &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-subnet-cidr-ip-calculator/">Windows 11 IPv4 Subnet &amp; CIDR Calculator (With PowerShell Command)</a></h3><p>Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.</p><a class="article-card__cta" href="/calculators/windows-11-subnet-cidr-ip-calculator/">Open Tool &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math", "url": "/articles/excel-sumproduct-weighted-average-conditional-math/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "7 min read", "keywords": "excel sumproduct weighted average excel sumproduct multiple criteria excel conditional math sumproduct function"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix Google Sheets QUERY Parse Error (Unable to Parse String)", "url": "/articles/google-sheets-fix-query-parse-error-formula/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "6 min read", "keywords": "google sheets query error unable to parse query string query function syntax fix query formula google sheets sql error"}, {"title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY", "url": "/articles/google-sheets-query-function-complete-cheat-sheet/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets query function query function cheat sheet google sheets sql query query select where group by google sheets query syntax"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "url": "/articles/windows-11-printer-offline-print-spooler-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 printer offline stuck print queue windows 11 reset print spooler print spooler commands fix printer offline windows 11"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees", "url": "/articles/sql-cte-with-recursive-queries-cheat-sheet/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "7 min read", "keywords": "sql cte with recursive recursive sql query sql hierarchical queries sql subqueries"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals", "url": "/articles/sql-window-functions-row-number-rank-lag-lead/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)", "url": "/articles/vs-code-multi-cursor-column-selection-guide/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"}, {"title": "VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet", "url": "/articles/vs-code-integrated-terminal-debugging-shortcuts/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "7 min read", "keywords": "vs code terminal shortcuts git shortcuts vscode debug launch json vscode keyboard shortcuts integrated terminal commands"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "SQL Formatter, Beautifier & Query Clause Inspector", "url": "/calculators/sql-formatter-beautifier-explain-helper/", "category": "calculators", "category_label": "Free Tool · SQL & Regex", "reading_time": "Interactive Tool", "keywords": "sql formatter online sql beautifier no login sql query clause inspector sql pretty printer sql join counter sql optimization hints format sql query browser"}, {"title": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "/calculators/google-sheets-query-formula-builder/", "category": "calculators", "category_label": "Free Tool · Google Sheets", "reading_time": "Interactive Tool", "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  <script src="/assets/js/tools/sql-formatter-beautifier-explain-helper.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
