@@ -80,6 +80,14 @@
     "keywords": "google sheets query error unable to parse query string query function syntax fix query formula google sheets sql error"
   },
   {
+    "title": "Google Sheets IMPORTRANGE Cheat Sheet: Combine Tabs & QUERY",
+    "url": "/articles/google-sheets-importrange-cheat-sheet-permissions/",
+    "category": "google-sheets",
+    "category_label": "Google Sheets",
+    "reading_time": "7 min read",
+    "keywords": "google sheets importrange importrange with query combine multiple sheets importrange error fix vstack importrange"
+  },
+  {
     "title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY",
     "url": "/articles/google-sheets-query-function-complete-cheat-sheet/",
     "category": "google-sheets",
@@ -152,12 +160,28 @@
     "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"
   },
   {
+    "title": "Windows 11 SFC & DISM Repair Cheat Sheet: Fix Corrupted System Files",
+    "url": "/articles/windows-11-sfc-dism-corrupted-system-files-fix/",
+    "category": "windows-11",
+    "category_label": "Windows 11 Fixes",
+    "reading_time": "6 min read",
+    "keywords": "windows 11 sfc scannow and dism restorehealth commands fix corrupted system files windows 11 dism online cleanup image restorehealth sfc scannow command line repair windows 11 repair tool"
+  },
+  {
     "title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees",
     "url": "/articles/sql-cte-with-recursive-queries-cheat-sheet/",
     "category": "sql-regex",
     "category_label": "SQL & Regex",
     "reading_time": "7 min read",
     "keywords": "sql cte with recursive recursive sql query sql hierarchical queries sql subqueries"
+  },
+  {
+    "title": "SQL GROUP BY, HAVING, ROLLUP & Conditional Aggregation Cheat Sheet",
+    "url": "/articles/sql-group-by-having-rollup-cheat-sheet/",
+    "category": "sql-regex",
+    "category_label": "SQL & Regex",
+    "reading_time": "7 min read",
+    "keywords": "SQL GROUP BY SQL HAVING clause SQL ROLLUP conditional aggregation COUNT DISTINCT SQL"
   },
   {
     "title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
@@ -174,6 +198,14 @@
     "category_label": "SQL & Regex",
     "reading_time": "6 min read",
     "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"
+  },
+  {
+    "title": "Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log",
+    "url": "/articles/git-commands-cheat-sheet-everyday-workflow/",
+    "category": "dev-tools",
+    "category_label": "VS Code & Terminal",
+    "reading_time": "6 min read",
+    "keywords": "git commands cheat sheet git branch git stash git rebase git log git workflow"
   },
   {
     "title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
@@ -270,6 +302,14 @@
     "category_label": "Work AI Prompts",
     "reading_time": "6 min read",
     "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"
+  },
+  {
+    "title": "Cron Expression Builder, Human Explainer & Next Run Simulator",
+    "url": "/calculators/cron-expression-builder-explainer/",
+    "category": "calculators",
+    "category_label": "Free Tool · VS Code & Terminal",
+    "reading_time": "Interactive Tool",
+    "keywords": "cron expression generator cron explainer cron schedule builder next cron run time cron parser online github actions cron tester"
   },
   {
     "title": "SQL Formatter, Beautifier & Query Clause Inspector",

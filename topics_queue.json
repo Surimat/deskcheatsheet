@@ -216,9 +216,9 @@
         "chkdsk C: /f /r",
         "CBS.log"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T21:50:17Z",
+      "generated_slug": "windows-11-sfc-dism-corrupted-system-files-fix"
     },
     {
       "id": "win11-04",
@@ -1321,9 +1321,9 @@
         "VSTACK",
         "#REF!"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T21:49:05Z",
+      "generated_slug": "google-sheets-importrange-cheat-sheet-permissions"
     },
     {
       "id": "sheets-04",
@@ -1712,9 +1712,9 @@
         "SUM(CASE WHEN",
         "ROLLUP"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T21:49:51Z",
+      "generated_slug": "sql-group-by-having-rollup-cheat-sheet"
     },
     {
       "id": "sql-05",
@@ -2086,9 +2086,9 @@
         "git log --oneline",
         "git cherry-pick"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T21:49:44Z",
+      "generated_slug": "git-commands-cheat-sheet-everyday-workflow"
     },
     {
       "id": "dev-05",
@@ -2550,5 +2550,5 @@
       "generated_slug": null
     }
   ],
-  "next_article_category_index": 0
+  "next_article_category_index": 3
 }

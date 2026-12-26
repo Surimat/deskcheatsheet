@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "Cron Expression Builder, Human Explainer & Next Run Simulator",
+      "slug": "cron-expression-builder-explainer",
+      "url": "/calculators/cron-expression-builder-explainer/",
+      "category": "calculators",
+      "category_label": "Free Tool · VS Code & Terminal",
+      "topic_category": "dev-tools",
+      "rss_feed": "devtools",
+      "description": "Build, test, and explain standard 5-field cron expressions instantly. Translate cron strings to plain English and simulate the next 5 execution run timestamps.",
+      "reading_time": "Interactive Tool",
+      "keywords": "cron expression generator cron explainer cron schedule builder next cron run time cron parser online github actions cron tester",
+      "source_dir": "tools/cron-expression-builder-explainer",
+      "script": "/assets/js/tools/cron-expression-builder-explainer.js",
+      "date": "2026-12-26",
+      "source": "gemini",
+      "pin_title": "Cron Expression Builder & Human Explainer",
+      "pin_subtitle": "Translate cron expressions to plain English & simulate next runs instantly.",
+      "pin_bullets": [
+        "Instant 5-field cron expression builder & visual editor",
+        "Human-readable plain English schedule translations",
+        "Live simulator for the next 5 exact execution runs"
+      ]
+    },
+    {
       "title": "SQL Formatter, Beautifier & Query Clause Inspector",
       "slug": "sql-formatter-beautifier-explain-helper",
       "url": "/calculators/sql-formatter-beautifier-explain-helper/",

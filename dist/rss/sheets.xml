@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/google-sheets/</link>
     <description>Copy-ready Google Sheets QUERY, IMPORTRANGE, ARRAYFORMULA, and error-fix guides plus browser formula builders.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:49:35 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:50:18 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sheets.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Google Sheets IMPORTRANGE Cheat Sheet: Combine Tabs &amp; QUERY</title>
+      <link>https://deskcheatsheet.pages.dev/articles/google-sheets-importrange-cheat-sheet-permissions/</link>
+      <description>Master Google Sheets IMPORTRANGE with QUERY and VSTACK. Learn syntax, fix #REF! permission errors, and combine multiple sheets instantly. Save this cheat sheet for fast desk reference! #GoogleSheets #Spreadsheets #GoogleWorkspace #QueryFormula #Productivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/google-sheets-importrange-cheat-sheet-permissions/</guid>
+      <pubDate>Sat, 26 Dec 2026 21:50:18 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/google-sheets-importrange-cheat-sheet-permissions.png" length="129999" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/google-sheets-importrange-cheat-sheet-permissions.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Fix Google Sheets QUERY Parse Error (Unable to Parse String)</title>
       <link>https://deskcheatsheet.pages.dev/articles/google-sheets-fix-query-parse-error-formula/</link>

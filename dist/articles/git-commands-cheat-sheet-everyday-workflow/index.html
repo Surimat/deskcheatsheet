@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase &amp; Log | DeskCheatSheet</title>
+  <meta name="description" content="Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/">
+  <link rel="me" href="https://mastodon.social/@deskcheatsheet" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase &amp; Log | DeskCheatSheet">
+  <meta property="og:description" content="Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/git-commands-cheat-sheet-everyday-workflow.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase &amp; Log | DeskCheatSheet">
+  <meta name="twitter:description" content="Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/git-commands-cheat-sheet-everyday-workflow.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log", "description": "Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.", "image": "https://deskcheatsheet.pages.dev/og/git-commands-cheat-sheet-everyday-workflow.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "DeskCheatSheet", "url": "https://deskcheatsheet.pages.dev/"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet", "url": "https://deskcheatsheet.pages.dev/", "logo": {"@type": "ImageObject", "url": "https://deskcheatsheet.pages.dev/assets/img/favicon.svg"}}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deskcheatsheet.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "VS Code & Terminal", "item": "https://deskcheatsheet.pages.dev/dev-tools/"}, {"@type": "ListItem", "position": 3, "name": "Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log", "item": "https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between git switch and git checkout?", "acceptedAnswer": {"@type": "Answer", "text": "git switch was introduced in Git 2.23 to handle branch switching and creation exclusively, separating it from file-level restoration tasks handled by git checkout. Using git switch reduces syntax ambiguity and prevents accidental file resets."}}, {"@type": "Question", "name": "How do I undo the last commit without losing my code?", "acceptedAnswer": {"@type": "Answer", "text": "Run git reset --soft HEAD~1 to remove the most recent commit while keeping all your modified files staged and ready in your working directory. If you want to unstage the changes as well, use git reset HEAD~1."}}, {"@type": "Question", "name": "Can I recover a dropped git stash?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you accidentally delete or drop a stash, list all dangling commits in your repository object database using git fsck --unreachable | grep commit and inspect them with git log --graph --merges --oneline or git show <hash> before reapplying."}}, {"@type": "Question", "name": "Why should I use interactive rebase before merging?", "acceptedAnswer": {"@type": "Answer", "text": "Interactive rebase allows you to squash redundant \"typo fix\" or \"WIP\" commits into a single clean commit with a descriptive message. This practice maintains a pristine, readable git history that makes code reviews and future debugging significantly easier."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn is-active"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item is-active" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link is-active" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/dev-tools/">VS Code &amp; Terminal</a>
+  </nav>
+  <span class="badge badge--dev-tools">VS Code &amp; Terminal</span>
+  <h1>Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase &amp; Log</h1>
+  <p class="content-lead">Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-26">2026-12-26</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-reference-everyday-git-operations">Quick Reference: Everyday Git Operations</a></li><li><a href="#step-by-step-daily-workflows">Step-by-Step Daily Workflows</a></li><li><a href="#common-git-troubleshooting">Common Git Troubleshooting</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Efficient version control relies on mastering a core set of daily Git commands for context switching, history cleaning, and code integration. This cheat sheet delivers direct, production-ready sequences to keep your repository clean and your workflow frictionless.</p>
+<h2 id="quick-reference-everyday-git-operations">Quick Reference: Everyday Git Operations</h2>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Command</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td>Switch &amp; Create</td><td><code>git switch -c &lt;branch&gt;</code></td><td>Create and switch to a new feature branch</td><td><code>git switch -c feature/auth</code></td></tr><tr><td>Save Changes</td><td><code>git stash push -m &lt;msg&gt;</code></td><td>Temporarily shelve uncommitted work with a label</td><td><code>git stash push -m &quot;WIP login UI&quot;</code></td></tr><tr><td>Clean History</td><td><code>git rebase -i &lt;commit&gt;</code></td><td>Interactively combine, edit, or reorder commits</td><td><code>git rebase -i HEAD~3</code></td></tr><tr><td>Compact Log</td><td><code>git log --oneline</code></td><td>View abbreviated, single-line commit history</td><td><code>git log --oneline -n 10</code></td></tr><tr><td>Apply Commit</td><td><code>git cherry-pick &lt;hash&gt;</code></td><td>Port a specific commit into your current branch</td><td><code>git cherry-pick a1b2c3d</code></td></tr></tbody></table></div>
+<h2 id="step-by-step-daily-workflows">Step-by-Step Daily Workflows</h2>
+<h3 id="1-feature-branch-creation-and-management">1. Feature Branch Creation and Management</h3>
+<p>Isolating new work prevents polluting the main codebase with untested changes. Use modern switch commands to manage your branches cleanly.</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/cron-expression-builder-explainer/">Cron Expression Builder, Human Explainer &amp; Next Run Simulator</a></div><p class="tool-cta-banner__desc">Build, test, and explain standard 5-field cron expressions instantly. Translate cron strings to plain English and simulate the next 5 execution run timestamps.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/cron-expression-builder-explainer/">Open Free Tool &rarr;</a></aside>
+
+<pre><code class="language-bash">git switch main
+git pull origin main
+git switch -c feature/payment-gateway</code></pre>
+<h3 id="2-stashing-unfinished-work-safely">2. Stashing Unfinished Work Safely</h3>
+<p>When an urgent bug forces you to switch context instantly, save your working directory state without committing half-baked code.</p>
+<pre><code class="language-bash">git stash push -m &quot;Saving incomplete checkout form&quot;
+git status
+# Complete your hotfix, then restore your work:
+git stash list
+git stash pop stash@{0}</code></pre>
+<h3 id="3-cleaning-commit-history-with-rebase">3. Cleaning Commit History with Rebase</h3>
+<p>Combine messy, granular work-in-progress commits into a single cohesive commit before opening a pull request.</p>
+<pre><code class="language-bash">git log --oneline
+git rebase -i HEAD~4
+# In the editor, change &#x27;pick&#x27; to &#x27;squash&#x27; or &#x27;s&#x27; for intermediate commits
+git push origin feature/payment-gateway --force-with-lease</code></pre>
+<h3 id="4-extracting-specific-changes-with-cherry-pick">4. Extracting Specific Changes with Cherry-Pick</h3>
+<p>Apply a specific bug fix commit from another branch directly into your current release branch without merging the entire feature tree.</p>
+<pre><code class="language-bash">git switch release/v1.2
+git log --oneline --all --grep=&quot;fix&quot;
+git cherry-pick 9f8e7d6</code></pre></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="common-git-troubleshooting">Common Git Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Issue</th><th>Root Cause</th><th>Corrective Action</th></tr></thead><tbody><tr><td>Detached HEAD state</td><td>Checking out a raw commit hash instead of a branch</td><td>Run <code>git switch -c recovery-branch</code> to save your state.</td></tr><tr><td>Rebase conflicts</td><td>Overlapping changes between your branch and upstream</td><td>Resolve conflicts in files, run <code>git add .</code>, then <code>git rebase --continue</code>.</td></tr><tr><td>Stash stash@{0} conflicts</td><td>Applying a stash to a divergent codebase</td><td>Use <code>git stash branch new-branch-name</code> to resolve safely in a sandbox.</td></tr></tbody></table></div>
+<blockquote><p><strong>Pro Tip:</strong> Always use <code>git push origin &lt;branch&gt; --force-with-lease</code> instead of standard <code>--force</code> during rebases. This safeguard ensures you never overwrite a teammate&#x27;s remote work if they pushed updates while you were rebasing.</p></blockquote>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-is-the-difference-between-git-switch-and-git-checkout">What is the difference between git switch and git checkout?</h3>
+<p><code>git switch</code> was introduced in Git 2.23 to handle branch switching and creation exclusively, separating it from file-level restoration tasks handled by <code>git checkout</code>. Using <code>git switch</code> reduces syntax ambiguity and prevents accidental file resets.</p>
+<h3 id="how-do-i-undo-the-last-commit-without-losing-my-code">How do I undo the last commit without losing my code?</h3>
+<p>Run <code>git reset --soft HEAD~1</code> to remove the most recent commit while keeping all your modified files staged and ready in your working directory. If you want to unstage the changes as well, use <code>git reset HEAD~1</code>.</p>
+<h3 id="can-i-recover-a-dropped-git-stash">Can I recover a dropped git stash?</h3>
+<p>Yes. If you accidentally delete or drop a stash, list all dangling commits in your repository object database using <code>git fsck --unreachable | grep commit</code> and inspect them with <code>git log --graph --merges --oneline</code> or <code>git show &lt;hash&gt;</code> before reapplying.</p>
+<h3 id="why-should-i-use-interactive-rebase-before-merging">Why should I use interactive rebase before merging?</h3>
+<p>Interactive rebase allows you to squash redundant &quot;typo fix&quot; or &quot;WIP&quot; commits into a single clean commit with a descriptive message. This practice maintains a pristine, readable git history that makes code reviews and future debugging significantly easier.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--dev-tools">VS Code &amp; Terminal</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/">VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation &amp; Multi-Cursor</a></h3><p>Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings.</p><a class="article-card__cta" href="/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--dev-tools">VS Code &amp; Terminal</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/vs-code-multi-cursor-column-selection-guide/">VS Code Multi-Cursor &amp; Column Editing Cheat Sheet (Edit 100 Lines Fast)</a></h3><p>Master VS Code multi-cursor editing, column selections, and keyboard shortcuts to edit 100 lines at once. Speed up your coding workflow instantly.</p><a class="article-card__cta" href="/articles/vs-code-multi-cursor-column-selection-guide/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--dev-tools">VS Code &amp; Terminal</span><span class="article-card__time">7 min read</span></div><h3><a href="/articles/vs-code-integrated-terminal-debugging-shortcuts/">VS Code Terminal, Git &amp; Debugging Shortcuts Cheat Sheet</a></h3><p>Master VS Code with this high-density cheat sheet for integrated terminal management, Git shortcuts, and advanced launch.json debugging.</p><a class="article-card__cta" href="/articles/vs-code-integrated-terminal-debugging-shortcuts/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel, Google Sheets, Windows 11, SQL &amp; Regex, VS Code &amp; Terminal, AI prompts, and free browser tools.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel SUMPRODUCT Cheat Sheet: Weighted Averages & Multi-Criteria Math", "url": "/articles/excel-sumproduct-weighted-average-conditional-math/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "7 min read", "keywords": "excel sumproduct weighted average excel sumproduct multiple criteria excel conditional math sumproduct function"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix Google Sheets QUERY Parse Error (Unable to Parse String)", "url": "/articles/google-sheets-fix-query-parse-error-formula/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "6 min read", "keywords": "google sheets query error unable to parse query string query function syntax fix query formula google sheets sql error"}, {"title": "Google Sheets IMPORTRANGE Cheat Sheet: Combine Tabs & QUERY", "url": "/articles/google-sheets-importrange-cheat-sheet-permissions/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets importrange importrange with query combine multiple sheets importrange error fix vstack importrange"}, {"title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY", "url": "/articles/google-sheets-query-function-complete-cheat-sheet/", "category": "google-sheets", "category_label": "Google Sheets", "reading_time": "7 min read", "keywords": "google sheets query function query function cheat sheet google sheets sql query query select where group by google sheets query syntax"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Printer Offline or Stuck Queue in Windows 11 (Spooler Reset)", "url": "/articles/windows-11-printer-offline-print-spooler-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 printer offline stuck print queue windows 11 reset print spooler print spooler commands fix printer offline windows 11"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "Windows 11 SFC & DISM Repair Cheat Sheet: Fix Corrupted System Files", "url": "/articles/windows-11-sfc-dism-corrupted-system-files-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 sfc scannow and dism restorehealth commands fix corrupted system files windows 11 dism online cleanup image restorehealth sfc scannow command line repair windows 11 repair tool"}, {"title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees", "url": "/articles/sql-cte-with-recursive-queries-cheat-sheet/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "7 min read", "keywords": "sql cte with recursive recursive sql query sql hierarchical queries sql subqueries"}, {"title": "SQL GROUP BY, HAVING, ROLLUP & Conditional Aggregation Cheat Sheet", "url": "/articles/sql-group-by-having-rollup-cheat-sheet/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "7 min read", "keywords": "SQL GROUP BY SQL HAVING clause SQL ROLLUP conditional aggregation COUNT DISTINCT SQL"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals", "url": "/articles/sql-window-functions-row-number-rank-lag-lead/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql window functions row_number partition by sql lag function sql dense rank running totals sql"}, {"title": "Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log", "url": "/articles/git-commands-cheat-sheet-everyday-workflow/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "git commands cheat sheet git branch git stash git rebase git log git workflow"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)", "url": "/articles/vs-code-multi-cursor-column-selection-guide/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code multi cursor column selection shortcut vs code edit multiple lines vs code shortcuts cheat sheet visual studio code productivity"}, {"title": "VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet", "url": "/articles/vs-code-integrated-terminal-debugging-shortcuts/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "7 min read", "keywords": "vs code terminal shortcuts git shortcuts vscode debug launch json vscode keyboard shortcuts integrated terminal commands"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "Cron Expression Builder, Human Explainer & Next Run Simulator", "url": "/calculators/cron-expression-builder-explainer/", "category": "calculators", "category_label": "Free Tool · VS Code & Terminal", "reading_time": "Interactive Tool", "keywords": "cron expression generator cron explainer cron schedule builder next cron run time cron parser online github actions cron tester"}, {"title": "SQL Formatter, Beautifier & Query Clause Inspector", "url": "/calculators/sql-formatter-beautifier-explain-helper/", "category": "calculators", "category_label": "Free Tool · SQL & Regex", "reading_time": "Interactive Tool", "keywords": "sql formatter online sql beautifier no login sql query clause inspector sql pretty printer sql join counter sql optimization hints format sql query browser"}, {"title": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "/calculators/google-sheets-query-formula-builder/", "category": "calculators", "category_label": "Free Tool · Google Sheets", "reading_time": "Interactive Tool", "keywords": "google sheets query formula builder google sheets query select where group by query function syntax helper google sheets query date literal google sheets query importrange sheets visualization api query language"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=5" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -7,6 +7,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## Free Interactive Online Tools
 
+- [Cron Expression Builder, Human Explainer & Next Run Simulator](https://deskcheatsheet.pages.dev/calculators/cron-expression-builder-explainer/): Build, test, and explain standard 5-field cron expressions instantly. Translate cron strings to plain English and simulate the next 5 execution run timestamps.
 - [SQL Formatter, Beautifier & Query Clause Inspector](https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/): Free client-side SQL formatter and beautifier. Pretty-print queries, choose keyword case and indent size, extract tables, count JOINs, and get index hints.
 - [Google Sheets QUERY Formula Builder & Syntax Helper](https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/): Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.
 - [PC Power Supply (PSU) Wattage & Headroom Calculator](https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/): Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.
@@ -35,6 +36,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 ## Google Sheets Formula & QUERY Cheat Sheets
 
 - [Fix Google Sheets QUERY Parse Error (Unable to Parse String)](https://deskcheatsheet.pages.dev/articles/google-sheets-fix-query-parse-error-formula/): Learn how to instantly fix the Google Sheets QUERY parse error, resolve unable to parse query string issues, and format dates and strings properly.
+- [Google Sheets IMPORTRANGE Cheat Sheet: Combine Tabs & QUERY](https://deskcheatsheet.pages.dev/articles/google-sheets-importrange-cheat-sheet-permissions/): Master Google Sheets IMPORTRANGE with QUERY and VSTACK. Learn syntax, fix #REF! permission errors, and combine multiple sheets instantly.
 - [Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY](https://deskcheatsheet.pages.dev/articles/google-sheets-query-function-complete-cheat-sheet/): Master the Google Sheets QUERY function with copy-ready examples of SELECT, WHERE, GROUP BY, and ORDER BY clauses for rapid data manipulation.
 
 ## Windows 11 Fixes & Troubleshooting Guides
@@ -47,15 +49,18 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 - [Fix Wi-Fi Connected But No Internet in Windows 11](https://deskcheatsheet.pages.dev/articles/windows-11-wifi-connected-no-internet-fix/): Fix Windows 11 'Connected, no internet' Wi-Fi errors fast using ipconfig, Winsock reset, custom DNS (1.1.1.1 / 8.8.8.8), and wireless adapter power fixes.
 - [Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)](https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/): Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.
 - [Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference](https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/): Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.
+- [Windows 11 SFC & DISM Repair Cheat Sheet: Fix Corrupted System Files](https://deskcheatsheet.pages.dev/articles/windows-11-sfc-dism-corrupted-system-files-fix/): Master Windows 11 system repair using sfc /scannow and DISM commands to quickly diagnose, isolate, and fix corrupted operating system files.
 
 ## SQL & Regex Pattern Cheat Sheets
 
 - [SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees](https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/): Master SQL CTEs and WITH RECURSIVE queries with this copy-ready cheat sheet. Learn clean subqueries, hierarchical tree traversal, and best practices.
+- [SQL GROUP BY, HAVING, ROLLUP & Conditional Aggregation Cheat Sheet](https://deskcheatsheet.pages.dev/articles/sql-group-by-having-rollup-cheat-sheet/): Master advanced SQL aggregation using GROUP BY, HAVING filters, ROLLUP subtotals, and conditional CASE WHEN metrics for efficient reporting.
 - [SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples](https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/): Master SQL JOINs with this copy-ready cheat sheet covering INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and anti-join examples plus common pitfalls.
 - [SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals](https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/): Master SQL window functions quickly with this cheat sheet covering OVER, PARTITION BY, ROW_NUMBER, DENSE_RANK, LAG, and running totals.
 
 ## VS Code & Terminal Cheat Sheets
 
+- [Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log](https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/): Master everyday Git workflows with this zero-fluff cheat sheet covering branch management, stashing, interactive rebasing, log filtering, and cherry-picking.
 - [VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor](https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/): Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings.
 - [VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)](https://deskcheatsheet.pages.dev/articles/vs-code-multi-cursor-column-selection-guide/): Master VS Code multi-cursor editing, column selections, and keyboard shortcuts to edit 100 lines at once. Speed up your coding workflow instantly.
 - [VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet](https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/): Master VS Code with this high-density cheat sheet for integrated terminal management, Git shortcuts, and advanced launch.json debugging.

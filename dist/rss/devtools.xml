@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/dev-tools/</link>
     <description>Fast reference for VS Code shortcuts, Git, Bash, PowerShell, chmod, cron, and developer CLI utilities.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:49:38 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:50:21 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/devtools.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cron Expression Builder &amp; Human Explainer</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/cron-expression-builder-explainer/</link>
+      <description>Build, test, and explain standard 5-field cron expressions instantly. Translate cron strings to plain English and simulate the next 5 execution run timestamps. Try this free browser tool now — no sign-up required! #VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/cron-expression-builder-explainer/</guid>
+      <pubDate>Sat, 26 Dec 2026 21:50:21 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/cron-expression-builder-explainer.png" length="95869" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/cron-expression-builder-explainer.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>VS Code Terminal, Git &amp; Debugging Shortcuts Cheat Sheet</title>
       <link>https://deskcheatsheet.pages.dev/articles/vs-code-integrated-terminal-debugging-shortcuts/</link>

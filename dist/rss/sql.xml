@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/sql-regex/</link>
     <description>Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:49:37 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:50:20 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sql.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SQL CTE &amp; WITH RECURSIVE Cheat Sheet: Clean Subqueries &amp; Trees</title>
+      <link>https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/</link>
+      <description>Master SQL CTEs and WITH RECURSIVE queries with this copy-ready cheat sheet. Learn clean subqueries, hierarchical tree traversal, and best practices. Save this cheat sheet for fast desk reference! #SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/</guid>
+      <pubDate>Sat, 26 Dec 2026 21:50:20 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/sql-cte-with-recursive-queries-cheat-sheet.png" length="100895" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/sql-cte-with-recursive-queries-cheat-sheet.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Free SQL Formatter &amp; Query Clause Inspector</title>
       <link>https://deskcheatsheet.pages.dev/calculators/sql-formatter-beautifier-explain-helper/</link>

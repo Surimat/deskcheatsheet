@@ -109,6 +109,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/google-sheets-importrange-cheat-sheet-permissions/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/google-sheets-query-function-complete-cheat-sheet/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -163,7 +169,19 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/windows-11-sfc-dism-corrupted-system-files-fix/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/sql-cte-with-recursive-queries-cheat-sheet/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/sql-group-by-having-rollup-cheat-sheet/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -176,6 +194,12 @@
   </url>
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/git-commands-cheat-sheet-everyday-workflow/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -249,6 +273,12 @@
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/calculators/cron-expression-builder-explainer/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/excel/</link>
     <description>Practical Excel formula cheat sheets, lookup reference tables, and instant spreadsheet calculators from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 17:49:34 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:50:17 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/excel.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</title>
+      <link>https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/</link>
+      <description>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER. Save this cheat sheet for fast desk reference! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/</guid>
+      <pubDate>Sat, 26 Dec 2026 21:50:17 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/excel-text-cleaning-formulas.png" length="106996" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/excel-text-cleaning-formulas.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates &amp; Wildcards</title>
       <link>https://deskcheatsheet.pages.dev/articles/excel-sumifs-countifs-cheat-sheet/</link>
