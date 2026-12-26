@@ -20,6 +20,7 @@ const SITE_URL = "https://deskcheatsheet.pages.dev";
 const GH_REPO = "Surimat/deskcheatsheet";
 const GH_WORKFLOW_FILE = "daily_autopilot.yml";
 const GH_WORKFLOW_URL = `https://github.com/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}`;
+const GH_401_HINT = "Чтобы исправить, отправь агенту: Продли GITHUB_ACTION_TOKEN по инструкции из SECRETS_GUIDE.md";
 const CF_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
 const DEFAULT_RUM_SITE_TAG = "864f03f2878c45e4b54fcefa77657a13";
 const QUEUE_LOW_WATERMARK = 20;
@@ -405,6 +406,12 @@ async function fetchLatestAutopilotRun(env) {
       8000
     );
     if (!resp.ok) {
+      if (resp.status === 401) {
+        return {
+          ok: false,
+          note: `GitHub API HTTP 401. ${GH_401_HINT}`,
+        };
+      }
       return { ok: false, note: `GitHub API HTTP ${resp.status}` };
     }
     const payload = await resp.json().catch(() => null);
@@ -600,7 +607,9 @@ async function fetchRepoJsonRaw(env, filePath) {
     8000
   );
   if (!resp.ok) {
-    throw new Error(`${filePath}: HTTP ${resp.status}`);
+    const err = new Error(`${filePath}: HTTP ${resp.status}`);
+    err.httpStatus = resp.status;
+    throw err;
   }
   const text = await resp.text();
   const parsed = JSON.parse(text);
@@ -739,13 +748,17 @@ async function handleContentQueues(env, botToken, chatId) {
     await sendHtmlMessage(botToken, chatId, lines.join("\n"));
   } catch (err) {
     const msg = err instanceof Error ? err.message : "ошибка чтения данных";
-    const text = [
+    const isGh401 = (err && err.httpStatus === 401) || /\bHTTP 401\b/.test(msg);
+    const errLines = [
       "🟡 <b>Контент и очереди</b>",
       `<i>${nowMsk.fullStr}</i>`,
       "",
       `Не удалось загрузить данные очередей (${escapeHtml(msg.slice(0, 120))}).`,
-    ].join("\n");
-    await sendHtmlMessage(botToken, chatId, text);
+    ];
+    if (isGh401) {
+      errLines.push(GH_401_HINT);
+    }
+    await sendHtmlMessage(botToken, chatId, errLines.join("\n"));
   }
 }
 
@@ -843,14 +856,17 @@ async function handleDispatchCallback(env, botToken, chatId, callbackQuery) {
     }
 
     await answerCallback(botToken, cbId, `Ошибка HTTP ${resp.status}`);
-    const failText = [
+    const failLines = [
       "🔴 <b>Не удалось запустить выпуск</b>",
       `<i>${nowMsk.fullStr}</i>`,
       "",
       `GitHub API вернул HTTP ${resp.status}. Проверьте права токена и статус workflow.`,
-      "",
-      htmlLink(GH_WORKFLOW_URL, "Открыть GitHub Actions"),
-    ].join("\n");
+    ];
+    if (resp.status === 401) {
+      failLines.push(GH_401_HINT);
+    }
+    failLines.push("", htmlLink(GH_WORKFLOW_URL, "Открыть GitHub Actions"));
+    const failText = failLines.join("\n");
     if (messageId) {
       await editHtmlMessage(botToken, chatId, messageId, failText, { inline_keyboard: [] });
     }

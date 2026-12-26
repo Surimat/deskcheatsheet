@@ -30,6 +30,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_REPORT_PATH = BASE_DIR / "daily_report.json"
+DEFAULT_MANIFEST_PATH = BASE_DIR / "secrets_manifest.json"
+DEFAULT_SECRET_WARN_DAYS = 21
 DEFAULT_SITE_URL = "https://deskcheatsheet.pages.dev"
 DEFAULT_RUM_SITE_TAG = "864f03f2878c45e4b54fcefa77657a13"
 CF_GRAPHQL_ENDPOINT = "https://api.cloudflare.com/client/v4/graphql"
@@ -225,6 +227,146 @@ def load_report(report_path: Path) -> Optional[Dict[str, Any]]:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"[Telegram] Warning: could not parse {report_path.name}: {exc}")
         return None
+
+
+def load_secrets_manifest(manifest_path: Path = DEFAULT_MANIFEST_PATH) -> Optional[Dict[str, Any]]:
+    """Safely load secrets_manifest.json; returns None on missing or malformed file without failing."""
+    if not manifest_path or not manifest_path.exists():
+        return None
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("secrets"), list):
+            return data
+        print(f"[Telegram] Warning: {manifest_path.name} has unexpected structure; skipping expiry check.")
+        return None
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"[Telegram] Warning: could not parse {manifest_path.name}: {exc}")
+        return None
+
+
+def evaluate_secrets_expiry(
+    manifest: Optional[Dict[str, Any]],
+    today_date: Optional[datetime.date] = None,
+) -> Dict[str, Any]:
+    """
+    Evaluate all entries in secrets_manifest.json that define a non-null expires_at date.
+    Never raises on malformed entries.
+    """
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("secrets"), list):
+        return {"available": False, "expired": [], "expiring": [], "upcoming": []}
+
+    ref_date = today_date or datetime.datetime.now(MSK_TZ).date()
+    default_warn = DEFAULT_SECRET_WARN_DAYS
+    try:
+        default_warn = max(1, int(manifest.get("default_warn_days_before") or DEFAULT_SECRET_WARN_DAYS))
+    except (TypeError, ValueError):
+        default_warn = DEFAULT_SECRET_WARN_DAYS
+
+    expired: List[Dict[str, Any]] = []
+    expiring: List[Dict[str, Any]] = []
+    upcoming: List[Dict[str, Any]] = []
+
+    for entry in manifest.get("secrets") or []:
+        if not isinstance(entry, dict):
+            continue
+        raw_exp = entry.get("expires_at")
+        if raw_exp is None:
+            continue
+        exp_str = str(raw_exp).strip()
+        if not exp_str:
+            continue
+        try:
+            exp_date = datetime.date.fromisoformat(exp_str)
+        except ValueError:
+            continue
+
+        name = str(entry.get("name") or "UNKNOWN_SECRET").strip() or "UNKNOWN_SECRET"
+        try:
+            warn_days = max(1, int(entry.get("warn_days_before") or default_warn))
+        except (TypeError, ValueError):
+            warn_days = default_warn
+
+        days_left = (exp_date - ref_date).days
+        breaks = str(entry.get("breaks_if_expired_ru") or "").strip().rstrip(".")
+        prompt = str(
+            entry.get("owner_prompt_ru")
+            or f"Продли секрет {name} по инструкции из SECRETS_GUIDE.md и secrets_manifest.json"
+        ).strip()
+
+        item = {
+            "name": name,
+            "expires_at": exp_str,
+            "date_ru": exp_date.strftime("%d.%m.%Y"),
+            "days_left": days_left,
+            "warn_days": warn_days,
+            "breaks_if_expired_ru": breaks,
+            "owner_prompt_ru": prompt,
+        }
+        if days_left <= 0:
+            expired.append(item)
+        elif days_left <= warn_days:
+            expiring.append(item)
+        else:
+            upcoming.append(item)
+
+    expired.sort(key=lambda x: (x["days_left"], x["name"]))
+    expiring.sort(key=lambda x: (x["days_left"], x["name"]))
+    upcoming.sort(key=lambda x: (x["days_left"], x["name"]))
+
+    return {
+        "available": True,
+        "expired": expired,
+        "expiring": expiring,
+        "upcoming": upcoming,
+    }
+
+
+def _format_secret_alert_line(item: Dict[str, Any]) -> str:
+    name = item["name"]
+    date_ru = item["date_ru"]
+    days_left = int(item["days_left"])
+    breaks = item.get("breaks_if_expired_ru") or ""
+    prompt = item.get("owner_prompt_ru") or ""
+
+    if days_left < 0:
+        overdue = abs(days_left)
+        d_word = _plural_ru(overdue, "день", "дня", "дней")
+        head = f"Секрет {name} просрочен ({date_ru}, {overdue} {d_word} назад)."
+    elif days_left == 0:
+        head = f"Секрет {name} истекает сегодня ({date_ru})."
+    else:
+        d_word = _plural_ru(days_left, "день", "дня", "дней")
+        head = f"Секрет {name} истекает {date_ru} (осталось {days_left} {d_word})."
+
+    parts = [head]
+    if breaks:
+        parts.append(f"Что сломается: {breaks}.")
+    if prompt:
+        parts.append(f'Отправь агенту: "{prompt}"')
+    return " ".join(parts)
+
+
+def _format_secrets_compact_line(secrets_status: Optional[Dict[str, Any]]) -> str:
+    if not secrets_status or not secrets_status.get("available"):
+        return ""
+    expired = list(secrets_status.get("expired") or [])
+    expiring = list(secrets_status.get("expiring") or [])
+    upcoming = list(secrets_status.get("upcoming") or [])
+
+    if expired or expiring:
+        items_str: List[str] = []
+        for it in expired:
+            items_str.append(f"{it['name']} (просрочен {it['date_ru']})")
+        for it in expiring:
+            d_left = int(it["days_left"])
+            items_str.append(f"{it['name']} (до {it['date_ru']}, {d_left} дн.)")
+        return "Ключи: требуется продление (" + ", ".join(items_str) + ")"
+
+    if upcoming:
+        nxt = upcoming[0]
+        return f"Ключи: в норме (ближайшее продление {nxt['name']} до {nxt['date_ru']})"
+
+    return "Ключи: в норме (все бессрочные)"
 
 
 def fetch_cloudflare_analytics(
@@ -647,6 +789,7 @@ def format_russian_report(
     syndication_summary: str = "",
     catalog_status: str = "",
     mastodon_status: str = "",
+    secrets_status: Optional[Dict[str, Any]] = None,
 ) -> str:
     pub_norm = (publish_status or "unknown").strip().lower()
     dep_norm = (deploy_status or "unknown").strip().lower()
@@ -660,12 +803,21 @@ def format_russian_report(
     queues = (report or {}).get("queues_remaining") or {}
 
     health_failed = list((health or {}).get("failed") or [])
+    secret_expired = list((secrets_status or {}).get("expired") or [])
+    secret_expiring = list((secrets_status or {}).get("expiring") or [])
     has_job_failure = pub_norm in ("failure", "cancelled") or dep_norm in ("failure", "cancelled")
     has_missing_report = report is None
     # Status is based on actual check outcomes, never on retry count when final QA passed
-    has_errors = has_job_failure or bool(errors) or has_missing_report or bool(health_failed)
+    has_errors = (
+        has_job_failure
+        or bool(errors)
+        or has_missing_report
+        or bool(health_failed)
+        or bool(secret_expired)
+    )
     has_warnings = (
         bool(warnings)
+        or bool(secret_expiring)
         or tool.get("status") in ("rolled_back", "failed")
         or any(a.get("status") in ("failed", "skipped") for a in articles)
     )
@@ -690,8 +842,12 @@ def format_russian_report(
         f"<i>{subtitle} · {time_msk}</i>",
     ]
 
-    # Problems block immediately below header (ONLY when real errors, QA rollbacks, or Health Check failures exist)
+    # Problems block immediately below header (ONLY when real errors, QA rollbacks, Health Check failures, or expiring secrets exist)
     problems: List[str] = []
+    for item in secret_expired:
+        problems.append(_format_secret_alert_line(item))
+    for item in secret_expiring:
+        problems.append(_format_secret_alert_line(item))
     if has_missing_report:
         problems.append("Файл сводки daily_report.json не создан (сбой до завершения cloud_daily.py).")
     if pub_norm in ("failure", "cancelled"):
@@ -830,6 +986,10 @@ def format_russian_report(
         synd_parts.append(f"GitHub: {_esc(cat_label)}")
     if synd_parts:
         tech_body.append("Синдикация: " + " · ".join(synd_parts))
+
+    secrets_line = _format_secrets_compact_line(secrets_status)
+    if secrets_line:
+        tech_body.append(_esc(secrets_line))
 
     if report is not None:
         llms_links = totals.get("llms_links")
@@ -978,6 +1138,17 @@ def main() -> None:
         help="GitHub awesome catalog sync status.",
     )
     parser.add_argument(
+        "--secrets-manifest",
+        type=Path,
+        default=DEFAULT_MANIFEST_PATH,
+        help="Path to secrets_manifest.json for secret expiry checks.",
+    )
+    parser.add_argument(
+        "--as-of-date",
+        default="",
+        help="Optional YYYY-MM-DD reference date for testing secret expiry notifications.",
+    )
+    parser.add_argument(
         "--run-url",
         default=os.environ.get("RUN_URL", ""),
         help="Direct URL to the GitHub Actions workflow run.",
@@ -1036,6 +1207,16 @@ def main() -> None:
     if not args.skip_health_check:
         health = run_live_health_check(site_url=site_url, report=report)
 
+    as_of_date: Optional[datetime.date] = None
+    if str(args.as_of_date or "").strip():
+        try:
+            as_of_date = datetime.date.fromisoformat(str(args.as_of_date).strip())
+        except ValueError:
+            print(f"[Telegram] Warning: invalid --as-of-date '{args.as_of_date}', using current MSK date.")
+
+    manifest = load_secrets_manifest(args.secrets_manifest)
+    secrets_status = evaluate_secrets_expiry(manifest, today_date=as_of_date)
+
     message = format_russian_report(
         report=report,
         publish_status=args.publish_status,
@@ -1049,6 +1230,7 @@ def main() -> None:
         syndication_summary=args.syndication_summary,
         catalog_status=args.catalog_status,
         mastodon_status=args.mastodon_status,
+        secrets_status=secrets_status,
     )
 
     if args.dry_run:

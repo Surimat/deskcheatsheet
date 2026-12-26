@@ -2,6 +2,8 @@
 
 Autonomous English-language static website providing structured, copy-ready cheat sheets for **Excel Formulas**, **Windows 11 Fixes**, **Work AI Prompts**, and **Interactive Mini-Calculators**.
 
+> **Secrets Inventory & Renewal Guide:** All 16 project secrets (GitHub Actions Secrets and Cloudflare Pages production), expiry dates, automated Telegram reminders, and the 2-minute renewal protocol for owners and AI agents are documented in [SECRETS_GUIDE.md](SECRETS_GUIDE.md) and [secrets_manifest.json](secrets_manifest.json). Never store real token values in the repository.
+
 ## Features
 
 - **Zero-dependency Python static site generator (`build.py`)**: Uses only the Python 3.9+ standard library (no Hugo, Jekyll, or Node build pipeline required).
@@ -21,6 +23,8 @@ Autonomous English-language static website providing structured, copy-ready chea
 ```text
 deskcheatsheet/
 ├── ad_config.json       # Top & middle ad slot HTML configuration
+├── SECRETS_GUIDE.md     # Secrets inventory & AI renewal protocol (no secret values)
+├── secrets_manifest.json # Machine-readable registry of secret expiry dates & metadata
 ├── build.py             # Pure Python static site generator
 ├── generate_post.py     # Gemini API article + 1000x1500 Pinterest PNG generator
 ├── requirements.txt     # Dependencies for generate_post.py
