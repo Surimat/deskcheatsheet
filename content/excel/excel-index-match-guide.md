@@ -2,7 +2,7 @@
 title: "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas"
 slug: "excel-index-match-guide"
 category: "excel"
-description: "Complete Excel INDEX MATCH cheat sheet with left lookups, 2D row-and-column matrix lookups, multi-criteria matching, and full compatibility across all Excel versions."
+description: "Complete Excel INDEX MATCH cheat sheet with left lookups, 2D matrix lookups, multi-criteria matching, and full compatibility across all Excel versions."
 date: "2026-12-24"
 reading_time: "6 min read"
 keywords:

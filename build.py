@@ -680,7 +680,7 @@ def build_llms_txt(site_url: str, articles: List[Dict[str, Any]], tools: List[Di
     lines: List[str] = [
         "# DeskCheatSheet",
         "",
-        "> Fast, zero-fluff English desk reference for Microsoft Excel formulas, Windows 11 troubleshooting scripts, practical workplace AI prompt templates, and free browser-based interactive tools.",
+        "> Fast, zero-fluff English desk reference for Excel & Google Sheets formulas, Windows 11 troubleshooting scripts, SQL & Regex patterns, VS Code & Terminal shortcuts, workplace AI prompts, and free browser-based interactive tools.",
         "",
         f"Canonical URL: {site_url}/",
         "All interactive tools run 100% client-side in the browser with no sign-up or external tracking cookies.",
@@ -736,6 +736,36 @@ def build_llms_txt(site_url: str, articles: List[Dict[str, Any]], tools: List[Di
 def json_ld_tag(payload: Dict[str, Any]) -> str:
     dumped = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">{dumped}</script>'
+
+
+def build_breadcrumb_ld(site_url: str, items: List[Tuple[str, str]]) -> str:
+    """Build a Schema.org BreadcrumbList JSON-LD script block with sequential positions."""
+    return json_ld_tag(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "name": name,
+                    "item": f"{site_url}{path}",
+                }
+                for idx, (name, path) in enumerate(items, start=1)
+            ],
+        }
+    )
+
+
+def normalize_meta_desc(text: str, max_len: int = 165) -> str:
+    """Collapse whitespace and cleanly clamp only overlong descriptions at a word boundary."""
+    cleaned = " ".join(str(text or "").split())
+    if len(cleaned) <= max_len:
+        return cleaned
+    cut = cleaned[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,;:-—")
+    if not cut:
+        cut = cleaned[: max_len - 1].rstrip()
+    return cut + ("." if not cut.endswith((".", "!", "?")) else "")
 
 
 def load_articles() -> List[Dict[str, Any]]:
@@ -798,7 +828,8 @@ def load_articles() -> List[Dict[str, Any]]:
 def write_output(rel_path: str, content: str) -> None:
     target = DIST_DIR / rel_path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content, encoding="utf-8")
+    with target.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
 
 
 def xml_escape(text: str) -> str:
@@ -1040,6 +1071,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         active_nav: str = "",
         og_type: str = "website",
         og_image_path: str = "/og/default.png",
+        robots_meta: str = "",
         structured_data: str = "",
         extra_scripts: str = "",
         include_mid_ad: bool = True,
@@ -1061,9 +1093,12 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         }
         canonical_url = f"{site_url}{canonical_path}"
         og_image_url = f"{site_url}{og_image_path}"
+        safe_meta_desc = normalize_meta_desc(meta_desc)
+        robots_line = f"{robots_meta}\n  " if robots_meta else ""
         ctx = {
             "PAGE_TITLE": html.escape(page_title),
-            "META_DESCRIPTION": html.escape(meta_desc),
+            "META_DESCRIPTION": html.escape(safe_meta_desc),
+            "ROBOTS_META": robots_line,
             "CANONICAL_URL": html.escape(canonical_url),
             "OG_TYPE": og_type,
             "OG_IMAGE_URL": html.escape(og_image_url),
@@ -1123,26 +1158,49 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         load_template("home_bottom.html"),
         {"ALL_CARDS": all_cards_html},
     )
-    website_ld = json_ld_tag(
-        {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "DeskCheatSheet",
-            "url": f"{site_url}/",
-            "description": "Practical cheat sheets for Excel formulas, Windows 11 fixes, AI work prompts, and instant desk calculators.",
-        }
-    )
+    org_same_as = [
+        "https://github.com/Surimat/awesome-desk-cheatsheets",
+        "https://gist.github.com/Surimat",
+        "https://dev.to/deskcheatsheet",
+        "https://bsky.app/profile/deskcheatsheet.bsky.social",
+        "https://mastodon.social/@deskcheatsheet",
+        "https://www.pinterest.com/deskcheatsheet/",
+    ]
+    home_ld_blocks = [
+        json_ld_tag(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "DeskCheatSheet",
+                "url": f"{site_url}/",
+                "description": "Free cheat sheets, Excel & Google Sheets formulas, Windows 11 fixes, SQL & Regex, VS Code & Terminal, and AI prompt guides, plus interactive online tools.",
+                "inLanguage": "en",
+                "publisher": {"@type": "Organization", "name": "DeskCheatSheet", "url": f"{site_url}/"},
+            }
+        ),
+        json_ld_tag(
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "DeskCheatSheet",
+                "url": f"{site_url}/",
+                "logo": f"{site_url}/assets/img/favicon.svg",
+                "description": "Copy-ready cheat sheets and free browser tools for Excel, Google Sheets, Windows 11, SQL & Regex, VS Code & Terminal, and AI prompts.",
+                "sameAs": org_same_as,
+            }
+        ),
+    ]
 
     render_page(
         rel_path="index.html",
         canonical_path="/",
-        page_title="DeskCheatSheet — Practical Excel, Windows 11, AI Prompt & Calculator Guides",
-        meta_desc="Fast, structured English cheat sheets for Excel formulas, Windows 11 error fixes, workplace AI prompts, and interactive desk calculators.",
+        page_title="Excel & Google Sheets Guides, Windows 11 Fixes & Free Tools",
+        meta_desc="Free cheat sheets, Excel & Google Sheets formulas, Windows 11 fixes, SQL, VS Code & AI guides, plus interactive online tools. Copy-ready, no fluff.",
         page_type="home",
         page_header=home_header,
         content_top=home_top,
         content_bottom=home_bottom,
-        structured_data=website_ld,
+        structured_data="\n  ".join(home_ld_blocks),
         priority="1.0",
         changefreq="daily",
     )
@@ -1185,6 +1243,10 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                     f'<div class="card-grid">{tool_cards}</div>'
                     "</section>"
                 )
+        cat_breadcrumb_ld = build_breadcrumb_ld(
+            site_url,
+            [("Home", "/"), (info["label"], f"/{cat_slug}/")],
+        )
         render_page(
             rel_path=f"{cat_slug}/index.html",
             canonical_path=f"/{cat_slug}/",
@@ -1195,6 +1257,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             content_top=cards_markup,
             content_bottom=cat_tools_markup,
             active_nav=cat_slug,
+            structured_data=cat_breadcrumb_ld,
             include_mid_ad=bool(cat_tools_markup),
             priority="0.8",
         )
@@ -1266,11 +1329,24 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                     "image": f"{site_url}/og/{article['slug']}.png",
                     "datePublished": article["date"],
                     "dateModified": article["date"],
-                    "author": {"@type": "Organization", "name": "DeskCheatSheet"},
-                    "publisher": {"@type": "Organization", "name": "DeskCheatSheet"},
+                    "author": {"@type": "Organization", "name": "DeskCheatSheet", "url": f"{site_url}/"},
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": "DeskCheatSheet",
+                        "url": f"{site_url}/",
+                        "logo": {"@type": "ImageObject", "url": f"{site_url}/assets/img/favicon.svg"},
+                    },
                     "mainEntityOfPage": f"{site_url}{article['url']}",
                 }
-            )
+            ),
+            build_breadcrumb_ld(
+                site_url,
+                [
+                    ("Home", "/"),
+                    (article["category_label"], f"/{article['category']}/"),
+                    (article["title"], article["url"]),
+                ],
+            ),
         ]
         if article["faqs"]:
             ld_blocks.append(
@@ -1363,7 +1439,15 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                     "description": calc["description"],
                 }
-            )
+            ),
+            build_breadcrumb_ld(
+                site_url,
+                [
+                    ("Home", "/"),
+                    (CATEGORIES["calculators"]["label"], "/calculators/"),
+                    (calc["title"], calc["url"]),
+                ],
+            ),
         ]
         tool_faqs = extract_html_faqs(bottom_prose_html)
         if tool_faqs:
@@ -1405,26 +1489,20 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
 
     # 5. Required Static Pages: About, Privacy Policy, Contact, 404
     page_header_tpl = load_template("page_header.html")
+    about_desc = "Learn how DeskCheatSheet builds verified cheat sheets and free browser tools for Excel, Google Sheets, Windows 11, SQL, Regex, VS Code, and AI prompts."
     about_ld = json_ld_tag(
         {
             "@context": "https://schema.org",
             "@type": "AboutPage",
             "name": "About DeskCheatSheet",
             "url": f"{site_url}/about/",
-            "description": "Learn how DeskCheatSheet builds verified, zero-fluff cheat sheets and client-side browser tools for Excel, Google Sheets, Windows 11, SQL, Regex, VS Code, and AI prompts.",
+            "description": about_desc,
             "mainEntity": {
                 "@type": "Organization",
                 "name": "DeskCheatSheet",
                 "url": f"{site_url}/",
                 "logo": f"{site_url}/assets/img/favicon.svg",
-                "sameAs": [
-                    "https://github.com/Surimat/awesome-desk-cheatsheets",
-                    "https://gist.github.com/Surimat",
-                    "https://dev.to/deskcheatsheet",
-                    "https://bsky.app/profile/deskcheatsheet.bsky.social",
-                    "https://mastodon.social/@deskcheatsheet",
-                    "https://www.pinterest.com/deskcheatsheet/",
-                ],
+                "sameAs": org_same_as,
             },
         }
     )
@@ -1435,7 +1513,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "About",
             "Editorial",
             "About DeskCheatSheet",
-            "Learn how DeskCheatSheet builds verified, zero-fluff cheat sheets and client-side browser tools for Excel, Google Sheets, Windows 11, SQL, Regex, VS Code, and AI prompts.",
+            about_desc,
             "about_top.html",
             "about_bottom.html",
             about_ld,
@@ -1473,6 +1551,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                 "DESCRIPTION": html.escape(desc),
             },
         )
+        page_ld_parts = [p for p in (extra_ld, build_breadcrumb_ld(site_url, [("Home", "/"), (label, url_path)])) if p]
         render_page(
             rel_path=rel_path,
             canonical_path=url_path,
@@ -1482,7 +1561,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             page_header=header_html,
             content_top=load_template(top_tpl),
             content_bottom=load_template(bottom_tpl),
-            structured_data=extra_ld,
+            structured_data="\n  ".join(page_ld_parts),
             priority="0.5",
             changefreq="monthly",
         )
@@ -1501,11 +1580,12 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         rel_path="404.html",
         canonical_path="/404.html",
         page_title="404 Page Not Found | DeskCheatSheet",
-        meta_desc="Page not found on DeskCheatSheet.",
+        meta_desc="The requested DeskCheatSheet guide or free online tool could not be found. Search our cheat sheets or return to the homepage.",
         page_type="static",
         page_header=not_found_header,
         content_top='<div class="prose-shell"><p><a class="btn-primary" href="/">Back to Home</a></p></div>',
         content_bottom="",
+        robots_meta='<meta name="robots" content="noindex, follow">',
         include_top_ad=False,
         include_mid_ad=False,
         in_sitemap=False,

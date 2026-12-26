@@ -25,9 +25,12 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Sheets QUERY Formula Builder &amp; Syntax Helper | DeskCheatSheet">
+  <meta name="twitter:description" content="Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping.">
   <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/google-sheets-query-formula-builder.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google Sheets QUERY Formula Builder & Syntax Helper", "url": "https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Build error-free Google Sheets =QUERY() formulas with visual SELECT, WHERE, GROUP BY, ORDER BY, LIMIT, date literals, and IMPORTRANGE wrapping."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deskcheatsheet.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://deskcheatsheet.pages.dev/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Google Sheets QUERY Formula Builder & Syntax Helper", "item": "https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Google Sheets QUERY throw an error when I use A, B with IMPORTRANGE?", "acceptedAnswer": {"@type": "Answer", "text": "When the first argument to =QUERY() is a function result like IMPORTRANGE() or a curly-brace array {Sheet1!A1:D; Sheet2!A1:D}, Google Sheets no longer knows the original sheet column letters. You must use Col1, Col2, Col3 instead of A, B, C."}}, {"@type": "Question", "name": "How do I filter by date in a Google Sheets QUERY formula?", "acceptedAnswer": {"@type": "Answer", "text": "Dates must use the exact literal syntax date 'YYYY-MM-DD' with a lowercase date keyword and single quotes around the ISO date. Standard US formats like '01/15/2026' will cause a parse error or return empty results."}}, {"@type": "Question", "name": "Why do I get an AVG/SUM/COUNT error with GROUP BY?", "acceptedAnswer": {"@type": "Answer", "text": "In the Google Visualization API Query Language, if your SELECT clause includes any aggregate function (SUM, AVG, COUNT, MAX, MIN) alongside regular columns, every non-aggregated column in SELECT must also be listed in the GROUP BY clause."}}]}</script>
 </head>
 <body class="page-type-calculator">
@@ -194,7 +197,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">DeskCheatSheet</div>
-          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+          <p>Practical, copy-ready cheat sheets for Excel, Google Sheets, Windows 11, SQL &amp; Regex, VS Code &amp; Terminal, AI prompts, and free browser tools.</p>
         </div>
         <div class="footer-col">
           <h3>Categories</h3>

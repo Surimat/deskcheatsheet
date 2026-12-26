@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Token Counter &amp; LLM API Cost Calculator | DeskCheatSheet</title>
-  <meta name="description" content="Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.">
+  <meta name="description" content="Count words, characters, and LLM tokens for any prompt, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek.">
   <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
   <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
   <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/">
@@ -19,15 +19,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DeskCheatSheet">
   <meta property="og:title" content="AI Token Counter &amp; LLM API Cost Calculator | DeskCheatSheet">
-  <meta property="og:description" content="Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.">
+  <meta property="og:description" content="Count words, characters, and LLM tokens for any prompt, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek.">
   <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/">
   <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/ai-token-cost-calculator.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Token Counter &amp; LLM API Cost Calculator | DeskCheatSheet">
+  <meta name="twitter:description" content="Count words, characters, and LLM tokens for any prompt, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek.">
   <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/ai-token-cost-calculator.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=6">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Token Counter & LLM API Cost Calculator", "url": "https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Token Counter & LLM API Cost Calculator", "url": "https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Count words, characters, and LLM tokens for any prompt, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deskcheatsheet.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://deskcheatsheet.pages.dev/calculators/"}, {"@type": "ListItem", "position": 3, "name": "AI Token Counter & LLM API Cost Calculator", "item": "https://deskcheatsheet.pages.dev/calculators/ai-token-cost-calculator/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is a browser-based token estimate?", "acceptedAnswer": {"@type": "Answer", "text": "For English prose, a blended character-and-word heuristic typically falls within ±5% to ±10% of OpenAI o200k_base, Gemini, and Claude BPE tokenizers — accurate enough for prompt sizing and API budgeting without loading megabytes of vocabulary files."}}, {"@type": "Question", "name": "Why are output tokens more expensive than input tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Input tokens are processed in parallel during the prefill step, whereas output tokens must be generated sequentially one token at a time using GPU memory bandwidth. Keeping outputs concise (for example, structured JSON or short tables) is the fastest way to cut API spend."}}, {"@type": "Question", "name": "How can I reduce monthly LLM API costs by 50% or more?", "acceptedAnswer": {"@type": "Answer", "text": "Route simple classification, extraction, and formatting tasks to fast budget tiers (like Gemini Flash-Lite or GPT-4o mini), enable prompt caching for repeated system instructions, and use asynchronous Batch APIs when replies do not need real-time latency."}}, {"@type": "Question", "name": "Does this calculator send my pasted text to OpenAI, Google, or Anthropic?", "acceptedAnswer": {"@type": "Answer", "text": "No. All counting and cost math executes strictly inside your browser tab using vanilla JavaScript with zero external network calls."}}]}</script>
 </head>
 <body class="page-type-calculator">
@@ -155,7 +158,7 @@
     <span class="badge badge--ai-prompts">Work AI Prompts</span>
   </div>
   <h1>AI Token Counter &amp; LLM API Cost Calculator</h1>
-  <p class="content-lead">Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.</p>
+  <p class="content-lead">Count words, characters, and LLM tokens for any prompt, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek.</p>
 </header>
 
       <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
@@ -335,7 +338,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">DeskCheatSheet</div>
-          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+          <p>Practical, copy-ready cheat sheets for Excel, Google Sheets, Windows 11, SQL &amp; Regex, VS Code &amp; Terminal, AI prompts, and free browser tools.</p>
         </div>
         <div class="footer-col">
           <h3>Categories</h3>

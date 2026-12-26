@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windows 11 Repair Script Builder (PowerShell &amp; CMD) | DeskCheatSheet</title>
-  <meta name="description" content="Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.">
+  <meta name="description" content="Build a custom, safe Windows 11 repair script for DISM, SFC, DNS/network reset, Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.">
   <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
   <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
   <link rel="canonical" href="https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/">
@@ -19,15 +19,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DeskCheatSheet">
   <meta property="og:title" content="Windows 11 Repair Script Builder (PowerShell &amp; CMD) | DeskCheatSheet">
-  <meta property="og:description" content="Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.">
+  <meta property="og:description" content="Build a custom, safe Windows 11 repair script for DISM, SFC, DNS/network reset, Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.">
   <meta property="og:url" content="https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/">
   <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/windows-11-repair-script-builder.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows 11 Repair Script Builder (PowerShell &amp; CMD) | DeskCheatSheet">
+  <meta name="twitter:description" content="Build a custom, safe Windows 11 repair script for DISM, SFC, DNS/network reset, Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.">
   <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/windows-11-repair-script-builder.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=6">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Build a custom, safe Windows 11 repair script for DISM, SFC, DNS/network reset, Update cache cleanup, and Explorer restart — copy or download .ps1/.bat."}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deskcheatsheet.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://deskcheatsheet.pages.dev/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Windows 11 Repair Script Builder (PowerShell & CMD)", "item": "https://deskcheatsheet.pages.dev/calculators/windows-11-repair-script-builder/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the generated script run DISM before SFC?", "acceptedAnswer": {"@type": "Answer", "text": "SFC repairs damaged Windows files by copying clean versions from the local component store (WinSxS). Running DISM /RestoreHealth first ensures that source store itself is healthy before sfc /scannow pulls from it."}}, {"@type": "Question", "name": "Will resetting SoftwareDistribution delete my personal files or installed apps?", "acceptedAnswer": {"@type": "Answer", "text": "No. C:\\Windows\\SoftwareDistribution only stores temporary Windows Update downloads and update history logs. Renaming it with a timestamp backup lets Windows 11 rebuild a fresh folder cleanly."}}, {"@type": "Question", "name": "Why does Windows block double-clicking a downloaded .ps1 file?", "acceptedAnswer": {"@type": "Answer", "text": "Windows sets the default PowerShell execution policy to Restricted for safety. Either launch it with powershell -ExecutionPolicy Bypass -File ... from an elevated Terminal, or switch this builder to CMD Batch (.bat) and right-click → Run as administrator."}}, {"@type": "Question", "name": "Do I need an internet connection to run these repairs?", "acceptedAnswer": {"@type": "Answer", "text": "DISM /RestoreHealth uses Windows Update online to download clean replacement files if corruption is found. SFC, Network Reset, Explorer Restart, and Update Cache Reset work completely offline."}}]}</script>
 </head>
 <body class="page-type-calculator">
@@ -155,7 +158,7 @@
     <span class="badge badge--windows-11">Windows 11 Fixes</span>
   </div>
   <h1>Windows 11 Repair Script Builder (PowerShell &amp; CMD)</h1>
-  <p class="content-lead">Build a custom, safe Windows 11 repair script using checkboxes for DISM, SFC, network/DNS reset, Windows Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.</p>
+  <p class="content-lead">Build a custom, safe Windows 11 repair script for DISM, SFC, DNS/network reset, Update cache cleanup, and Explorer restart — copy or download .ps1/.bat.</p>
 </header>
 
       <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
@@ -348,7 +351,7 @@
   <p><code>DISM /RestoreHealth</code> uses Windows Update online to download clean replacement files if corruption is found. SFC, Network Reset, Explorer Restart, and Update Cache Reset work completely offline.</p>
 </article>
 
-<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/monitor-ppi-scaling-calculator/">Monitor PPI &amp; Windows 11 Scaling Calculator</a></h3><p>Calculate exact monitor pixel density (PPI), dot pitch, physical dimensions, and the sharpest Windows 11 DPI scaling percentage for 24&quot; 1080p, 27&quot; 1440p, 32&quot; 4K, and laptops.</p><a class="article-card__cta" href="/calculators/monitor-ppi-scaling-calculator/">Open Tool &rarr;</a></article>
+<section class="related-section" aria-labelledby="related-tools-heading"><h2 id="related-tools-heading">Related Tools</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/monitor-ppi-scaling-calculator/">Monitor PPI &amp; Windows 11 Scaling Calculator</a></h3><p>Calculate monitor pixel density (PPI), dot pitch, dimensions, and the sharpest Windows 11 DPI scaling percentage for 1080p, 1440p, 4K, and laptops.</p><a class="article-card__cta" href="/calculators/monitor-ppi-scaling-calculator/">Open Tool &rarr;</a></article>
 <article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/pc-power-calculator/">PC Power Consumption &amp; Electricity Cost Calculator</a></h3><p>Calculate daily, monthly, and yearly electricity costs for any PC, gaming rig, or home server including PSU efficiency and monitor wattage.</p><a class="article-card__cta" href="/calculators/pc-power-calculator/">Open Tool &rarr;</a></article>
 <article class="article-card"><div class="article-card__top"><span class="badge badge--calculators">Free Tool · Windows 11</span><span class="article-card__time">Interactive Tool</span></div><h3><a href="/calculators/windows-11-psu-wattage-calculator/">PC Power Supply (PSU) Wattage &amp; Headroom Calculator</a></h3><p>Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.</p><a class="article-card__cta" href="/calculators/windows-11-psu-wattage-calculator/">Open Tool &rarr;</a></article></div></section>
     </div>
@@ -360,7 +363,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">DeskCheatSheet</div>
-          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+          <p>Practical, copy-ready cheat sheets for Excel, Google Sheets, Windows 11, SQL &amp; Regex, VS Code &amp; Terminal, AI prompts, and free browser tools.</p>
         </div>
         <div class="footer-col">
           <h3>Categories</h3>

@@ -2,7 +2,7 @@
 title: "Fix No Sound or Audio Not Working in Windows 11"
 slug: "windows-11-audio-no-sound-fix"
 category: "windows-11"
-description: "Fix silent speakers, dead headphones, and crackling audio in Windows 11 by verifying output devices, restarting Windows Audio services, disabling enhancements, and resetting drivers."
+description: "Fix silent speakers, dead headphones, and crackling audio in Windows 11 by checking output devices, restarting audio services, and resetting drivers."
 date: "2026-12-24"
 reading_time: "5 min read"
 keywords:

@@ -345,8 +345,8 @@ def ensure_site_og_images(
     # 1. Default OG card for Home, Category hubs, and Static pages
     _track(
         render_og_card(
-            title="DeskCheatSheet — Fast Excel, Windows 11 & AI Reference",
-            subtitle="Copy-ready Excel formulas, safe Windows 11 repair scripts, work AI prompts, and free browser tools.",
+            title="Excel & Google Sheets Guides, Windows 11 Fixes & Free Tools",
+            subtitle="Copy-ready Excel, Sheets, Windows 11, SQL & Regex, VS Code & Terminal, and AI prompt guides plus free online tools.",
             category="default",
             output_path=og_dir / "default.png",
             is_tool=False,
