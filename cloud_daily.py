@@ -68,6 +68,9 @@ QUEUE_REFILL_BATCH = 24
 ARTICLES_PER_RUN = 4
 GEMINI_CALL_PAUSE_SEC = 1.8
 GEMINI_RATE_LIMIT_RETRIES = 3
+GEMINI_REQUEST_TIMEOUT_SEC = 180.0
+GEMINI_THINKING_LEVEL = os.environ.get("GEMINI_THINKING_LEVEL", "low").strip().lower()
+MAX_GENERATION_BUDGET_SEC = 38 * 60  # Stop starting new articles cleanly well before 55m job timeout
 
 DEFAULT_MODELS: Tuple[str, ...] = (
     "gemini-helium",
@@ -483,17 +486,21 @@ def _call_gemini_json(
                 time.sleep(GEMINI_CALL_PAUSE_SEC - elapsed)
             _LAST_GEMINI_CALL_AT = time.monotonic()
             try:
-                interaction = client.interactions.create(
-                    model=model_name,
-                    system_instruction=system_instruction,
-                    input=prompt,
-                    response_format={
+                req_kwargs: Dict[str, Any] = {
+                    "model": model_name,
+                    "system_instruction": system_instruction,
+                    "input": prompt,
+                    "response_format": {
                         "type": "text",
                         "mime_type": "application/json",
                         "schema": schema,
                     },
-                    store=False,
-                )
+                    "store": False,
+                    "timeout": GEMINI_REQUEST_TIMEOUT_SEC,
+                }
+                if GEMINI_THINKING_LEVEL and "flash-lite" not in model_name:
+                    req_kwargs["generation_config"] = {"thinking_level": GEMINI_THINKING_LEVEL}
+                interaction = client.interactions.create(**req_kwargs)
                 raw_text = interaction.output_text
                 if not raw_text:
                     raise RuntimeError("Empty output_text from Gemini API.")
@@ -999,6 +1006,7 @@ def _generate_articles_for_categories(
     existing_slugs: Set[str],
     site_url: str,
     report: Dict[str, Any],
+    deadline_mono: Optional[float] = None,
 ) -> List[Path]:
     created_paths: List[Path] = []
     pass1_system = (
@@ -1015,6 +1023,12 @@ def _generate_articles_for_categories(
     max_attempts = 1 + MAX_VALIDATION_RETRIES
 
     for category in categories:
+        if deadline_mono is not None and time.monotonic() >= deadline_mono:
+            msg = f"Достигнут лимит времени генерации — статья ({category}) перенесена на следующий запуск."
+            print(f"[Autopilot] Soft generation time budget reached — deferring '{category}' to next run.")
+            report["warnings"].append(msg)
+            report["articles"].append({"status": "skipped", "category": category, "reason": "лимит времени прогона"})
+            continue
         topic = select_next_queue_topic(topics_queue, category, existing_slugs)
         if not topic:
             msg = f"В topics_queue.json закончились неиспользованные темы для категории '{category}'."
@@ -1563,7 +1577,11 @@ def select_balanced_categories(
     return tool_category, article_categories, rot_idx, art_start
 
 
-def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optional[str], List[Path]]:
+def generate_daily_content(
+    site_url: str,
+    report: Dict[str, Any],
+    deadline_mono: Optional[float] = None,
+) -> Tuple[Optional[str], List[Path]]:
     """
     Run the daily generation suite:
     - Auto-refills tools_queue.json & topics_queue.json if unused < QUEUE_LOW_WATERMARK.
@@ -1651,6 +1669,7 @@ def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optio
         existing_slugs=existing_article_slugs,
         site_url=site_url,
         report=report,
+        deadline_mono=deadline_mono,
     )
 
     return new_tool_slug, created_articles
@@ -1758,6 +1777,13 @@ def _count_dist_artifacts() -> Tuple[int, int]:
 
 def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = False) -> Dict[str, Any]:
     started_mono = time.monotonic()
+    deadline_mono = started_mono + MAX_GENERATION_BUDGET_SEC
+    try:
+        import sys
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
     site_url = site_url.rstrip("/")
     domain = re.sub(r"^https?://", "", site_url).rstrip("/")
 
@@ -1788,7 +1814,9 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         new_tool_slug: Optional[str] = None
         generated_articles: List[Path] = []
         if not skip_generate:
-            new_tool_slug, generated_articles = generate_daily_content(site_url=site_url, report=report)
+            new_tool_slug, generated_articles = generate_daily_content(
+                site_url=site_url, report=report, deadline_mono=deadline_mono
+            )
         else:
             print("[Autopilot] --skip-generate set; using existing unpublished backlog.")
 
