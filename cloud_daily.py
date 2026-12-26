@@ -1484,13 +1484,93 @@ def generate_daily_tool(
     return None
 
 
+def _count_live_pages_by_category() -> Tuple[Dict[str, int], Dict[str, int], Dict[str, int]]:
+    """Count currently live articles, tools, and total pages per vertical category."""
+    article_counts: Dict[str, int] = {c: 0 for c in QUEUE_CATEGORIES}
+    tool_counts: Dict[str, int] = {c: 0 for c in QUEUE_CATEGORIES}
+
+    if CONTENT_DIR.exists():
+        for md_path in sorted(CONTENT_DIR.rglob("*.md")):
+            try:
+                meta, _ = build.parse_frontmatter(md_path.read_text(encoding="utf-8"))
+            except OSError:
+                continue
+            cat = str(meta.get("category") or md_path.parent.name).strip().lower()
+            if cat in article_counts:
+                article_counts[cat] += 1
+
+    for t in build.load_tools_registry():
+        cat = str(t.get("topic_category") or "").strip().lower()
+        if cat in tool_counts:
+            tool_counts[cat] += 1
+
+    total_counts = {c: article_counts[c] + tool_counts[c] for c in QUEUE_CATEGORIES}
+    return article_counts, tool_counts, total_counts
+
+
+def select_balanced_categories(
+    tools_queue: Dict[str, Any],
+    topics_queue: Dict[str, Any],
+    existing_tool_slugs: Set[str],
+    existing_article_slugs: Set[str],
+) -> Tuple[str, List[str], int, int]:
+    """
+    Choose 1 tool vertical and ARTICLES_PER_RUN article verticals prioritizing
+    under-populated verticals (lowest published count first), using the saved
+    round-robin cursors as deterministic tie-breakers once verticals are balanced.
+    """
+    n_cats = len(QUEUE_CATEGORIES)
+    rot_idx = int(tools_queue.get("next_tool_category_index") or 0) % n_cats
+    art_start = int(topics_queue.get("next_article_category_index") or ((rot_idx + 1) % n_cats)) % n_cats
+    article_counts, tool_counts, total_counts = _count_live_pages_by_category()
+
+    avail_tool_cats = [
+        c for c in QUEUE_CATEGORIES if select_next_queue_tool(tools_queue, c, existing_tool_slugs) is not None
+    ]
+    if avail_tool_cats:
+        tool_category = min(
+            avail_tool_cats,
+            key=lambda c: (
+                tool_counts[c],
+                total_counts[c],
+                (QUEUE_CATEGORIES.index(c) - rot_idx) % n_cats,
+            ),
+        )
+    else:
+        tool_category = QUEUE_CATEGORIES[rot_idx]
+
+    avail_art_cats = [
+        c for c in QUEUE_CATEGORIES if select_next_queue_topic(topics_queue, c, existing_article_slugs) is not None
+    ]
+    ranked_art_cats = sorted(
+        avail_art_cats,
+        key=lambda c: (
+            article_counts[c],
+            total_counts[c],
+            1 if c == tool_category else 0,
+            (QUEUE_CATEGORIES.index(c) - art_start) % n_cats,
+        ),
+    )
+    article_categories = ranked_art_cats[:ARTICLES_PER_RUN]
+    if len(article_categories) < ARTICLES_PER_RUN:
+        ordered_cats = list(QUEUE_CATEGORIES[art_start:]) + list(QUEUE_CATEGORIES[:art_start])
+        for cat in ordered_cats:
+            if len(article_categories) >= ARTICLES_PER_RUN:
+                break
+            if cat not in article_categories:
+                article_categories.append(cat)
+
+    return tool_category, article_categories, rot_idx, art_start
+
+
 def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optional[str], List[Path]]:
     """
     Run the daily generation suite:
-    - Auto-refills tools_queue.json & topics_queue.json if unused < 5.
-    - Rotates 1 tool category (excel -> windows-11 -> ai-prompts) and generates 1 tool
-      with Playwright Chromium QA + self-healing retries.
-    - Generates 2 cheat-sheet articles for the remaining 2 categories.
+    - Auto-refills tools_queue.json & topics_queue.json if unused < QUEUE_LOW_WATERMARK.
+    - Selects 1 tool vertical and ARTICLES_PER_RUN article verticals prioritizing
+      verticals with the fewest published pages (with round-robin tie-breaking).
+    - Generates 1 tool with Playwright Chromium QA + self-healing retries.
+    - Generates ARTICLES_PER_RUN cheat-sheet articles.
     Returns: (new_tool_slug_or_None, created_article_paths)
     """
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
@@ -1522,44 +1602,31 @@ def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optio
     all_slugs = existing_article_slugs | existing_tool_slugs
     all_titles = existing_article_titles + existing_tool_titles
 
-    # Step 1: Auto-refill either queue if below low watermark (< 5 unused)
+    # Step 1: Auto-refill either queue if below low watermark
     tools_refilled = maybe_refill_tools_queue(client, models_to_try, tools_queue, all_slugs, all_titles)
     topics_refilled = maybe_refill_topics_queue(client, models_to_try, topics_queue, all_slugs, all_titles)
     report["queues_remaining"]["tools_refilled"] = tools_refilled
     report["queues_remaining"]["topics_refilled"] = topics_refilled
 
-    # Step 2: Round-robin category selection across all 6 verticals (1 tool + 4 articles per run)
-    rot_idx = int(tools_queue.get("next_tool_category_index") or 0) % len(QUEUE_CATEGORIES)
-    tool_category = QUEUE_CATEGORIES[rot_idx]
-
-    art_start = int(topics_queue.get("next_article_category_index") or ((rot_idx + 1) % len(QUEUE_CATEGORIES))) % len(QUEUE_CATEGORIES)
-    ordered_cats = list(QUEUE_CATEGORIES[art_start:]) + list(QUEUE_CATEGORIES[:art_start])
-    # Prefer categories distinct from tool_category first so each run spans 5 distinct verticals
-    preferred_art_cats = [c for c in ordered_cats if c != tool_category] + [tool_category]
-    article_categories: List[str] = []
-    for cat in preferred_art_cats:
-        if select_next_queue_topic(topics_queue, cat, existing_article_slugs) is not None:
-            article_categories.append(cat)
-        if len(article_categories) >= ARTICLES_PER_RUN:
-            break
-    # Top up if any vertical was empty by filling remaining slots from any available vertical
-    if len(article_categories) < ARTICLES_PER_RUN:
-        for cat in ordered_cats:
-            if len(article_categories) >= ARTICLES_PER_RUN:
-                break
-            article_categories.append(cat)
+    # Step 2: Balanced vertical selection (lowest published page count first, round-robin tie-breaker)
+    tool_category, article_categories, rot_idx, art_start = select_balanced_categories(
+        tools_queue=tools_queue,
+        topics_queue=topics_queue,
+        existing_tool_slugs=existing_tool_slugs,
+        existing_article_slugs=existing_article_slugs,
+    )
 
     report["rotation"] = {
         "tool_category": tool_category,
         "article_categories": article_categories,
     }
     print(
-        f"[Rotation] Run plan (tool_idx={rot_idx}, art_idx={art_start}): "
+        f"[Rotation] Run plan (tool_idx={rot_idx}, art_idx={art_start}, balanced-first): "
         f"1 tool in '{tool_category}' + {len(article_categories)} articles in {article_categories}"
     )
 
     # Advance both rotation cursors for the next scheduled run
-    tools_queue["next_tool_category_index"] = (rot_idx + 1) % len(QUEUE_CATEGORIES)
+    tools_queue["next_tool_category_index"] = (QUEUE_CATEGORIES.index(tool_category) + 1) % len(QUEUE_CATEGORIES)
     save_tools_queue(tools_queue)
     topics_queue["next_article_category_index"] = (art_start + ARTICLES_PER_RUN) % len(QUEUE_CATEGORIES)
     save_topics_queue(topics_queue)
