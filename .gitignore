@@ -6,3 +6,4 @@ venv/
 .DS_Store
 Thumbs.db
 daily_report.json
+syndication_report.json

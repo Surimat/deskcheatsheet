@@ -67,8 +67,53 @@ jobs:
     uses: ./.github/workflows/deploy_pages.yml
     secrets: inherit
 
-  notify-telegram:
+  distribute-external:
     needs: [publish-daily, deploy-pages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      catalog_status: ${{ steps.catalog.outputs.catalog_status }}
+      syndication_summary: ${{ steps.syndicate.outputs.syndication_summary }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Sync public GitHub catalog (awesome-desk-cheatsheets)
+        id: catalog
+        continue-on-error: true
+        env:
+          CATALOG_GH_TOKEN: ${{ secrets.CATALOG_GH_TOKEN }}
+          SITE_URL: https://deskcheatsheet.pages.dev
+        run: python3 sync_github_catalog.py
+
+      - name: Auto-syndicate up to 2 articles to Dev.to and Hashnode
+        id: syndicate
+        continue-on-error: true
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          SITE_URL: https://deskcheatsheet.pages.dev
+        run: python3 syndicate_articles.py
+
+      - name: Commit updated syndicated_articles.json if changed
+        continue-on-error: true
+        run: |
+          git config user.name "deskcheatsheet-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add syndicated_articles.json
+          if git diff --cached --quiet; then
+            echo "No syndication state changes to commit."
+          else
+            git commit -m "chore(syndication): record Dev.to and Hashnode cross-posts"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+  notify-telegram:
+    needs: [publish-daily, deploy-pages, distribute-external]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -98,5 +143,7 @@ jobs:
           DEPLOY_STATUS: ${{ needs.deploy-pages.result }}
           INDEXNOW_STATUS: ${{ needs.deploy-pages.outputs.indexnow_status }}
           INDEXNOW_URLS: ${{ needs.deploy-pages.outputs.indexnow_urls }}
+          CATALOG_STATUS: ${{ needs.distribute-external.outputs.catalog_status }}
+          SYNDICATION_SUMMARY: ${{ needs.distribute-external.outputs.syndication_summary }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 notify_telegram.py

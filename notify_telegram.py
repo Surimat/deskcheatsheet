@@ -79,6 +79,13 @@ JOB_STATUS_SHORT: Dict[str, str] = {
     "unknown": "нет данных",
 }
 
+CATALOG_STATUS_SHORT: Dict[str, str] = {
+    "updated": "обновлен",
+    "unchanged": "актуален",
+    "error": "ошибка",
+    "skipped": "пропущен",
+}
+
 CF_RUM_GRAPHQL_QUERY = """
 query DeskCheatSheetRum($accountTag: string!, $siteTag: string!, $since24h: Time!, $since7d: Time!, $until: Time!) {
   viewer {
@@ -637,6 +644,8 @@ def format_russian_report(
     health: Optional[Dict[str, Any]] = None,
     indexnow_status: str = "",
     indexnow_urls: str = "",
+    syndication_summary: str = "",
+    catalog_status: str = "",
 ) -> str:
     pub_norm = (publish_status or "unknown").strip().lower()
     dep_norm = (deploy_status or "unknown").strip().lower()
@@ -807,6 +816,18 @@ def format_russian_report(
                 rss_links.append(_link(item.get("url", ""), short_lbl))
             tech_body.append("Pinterest RSS: " + " · ".join(rss_links))
 
+    synd_parts: List[str] = []
+    clean_synd = (syndication_summary or "").strip()
+    if clean_synd:
+        synd_parts.append(_esc(clean_synd))
+    clean_cat = (catalog_status or "").strip().lower()
+    if clean_cat:
+        cat_label = CATALOG_STATUS_SHORT.get(clean_cat, clean_cat)
+        synd_parts.append(f"GitHub: {_esc(cat_label)}")
+    if synd_parts:
+        tech_body.append("Синдикация: " + " · ".join(synd_parts))
+
+    if report is not None:
         llms_links = totals.get("llms_links")
         if llms_links is None:
             llms_links = count_llms_links(BASE_DIR / "dist" / "llms.txt")
@@ -938,6 +959,16 @@ def main() -> None:
         help="Number of URLs submitted to IndexNow.",
     )
     parser.add_argument(
+        "--syndication-summary",
+        default=os.environ.get("SYNDICATION_SUMMARY", ""),
+        help="Compact Dev.to / Hashnode syndication summary.",
+    )
+    parser.add_argument(
+        "--catalog-status",
+        default=os.environ.get("CATALOG_STATUS", ""),
+        help="GitHub awesome catalog sync status.",
+    )
+    parser.add_argument(
         "--run-url",
         default=os.environ.get("RUN_URL", ""),
         help="Direct URL to the GitHub Actions workflow run.",
@@ -1006,6 +1037,8 @@ def main() -> None:
         health=health,
         indexnow_status=args.indexnow_status,
         indexnow_urls=args.indexnow_urls,
+        syndication_summary=args.syndication_summary,
+        catalog_status=args.catalog_status,
     )
 
     if args.dry_run:

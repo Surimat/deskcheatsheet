@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T10:49:25Z",
+  "daily_counts": {
+    "2026-12-26": {
+      "devto": 2,
+      "hashnode": 0
+    }
+  },
+  "articles": {
+    "vs-code-keyboard-shortcuts-cheat-sheet-windows-mac": {
+      "title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
+      "category": "dev-tools",
+      "canonical_url": "https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/",
+      "devto": {
+        "id": 5376028,
+        "url": "https://dev.to/deskcheatsheet/vs-code-keyboard-shortcuts-cheat-sheet-editing-navigation-multi-cursor-2l9i",
+        "published_at": "2026-12-26T10:49:15Z"
+      }
+    },
+    "sql-joins-complete-cheat-sheet-examples": {
+      "title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
+      "category": "sql-regex",
+      "canonical_url": "https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/",
+      "devto": {
+        "id": 5376029,
+        "url": "https://dev.to/deskcheatsheet/sql-joins-cheat-sheet-inner-left-right-full-anti-join-examples-422m",
+        "published_at": "2026-12-26T10:49:18Z"
+      }
+    }
+  }
+}
