@@ -92,7 +92,7 @@ FEED_CONFIG: Dict[str, Dict[str, str]] = {
     },
     "sheets": {
         "content_category": "google-sheets",
-        "board": "Google Sheets Cheat Sheets",
+        "board": "Google Sheets Formulas",
         "hashtags": "#GoogleSheets #Spreadsheets #GoogleWorkspace #QueryFormula #Productivity",
     },
     "windows": {
@@ -107,7 +107,7 @@ FEED_CONFIG: Dict[str, Dict[str, str]] = {
     },
     "devtools": {
         "content_category": "dev-tools",
-        "board": "VS Code & Terminal Guides",
+        "board": "VS Code & Terminal Tips",
         "hashtags": "#VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools",
     },
     "ai": {
