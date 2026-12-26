@@ -38,6 +38,7 @@ import os
 import random
 import re
 import shutil
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -67,12 +68,19 @@ QUEUE_LOW_WATERMARK = 20
 QUEUE_REFILL_BATCH = 24
 ARTICLES_PER_RUN = 4
 GEMINI_CALL_PAUSE_SEC = 1.8
-GEMINI_RATE_LIMIT_RETRIES = 3
-GEMINI_REQUEST_TIMEOUT_SEC = 180.0
+GEMINI_RATE_LIMIT_RETRIES = 2
+GEMINI_REQUEST_TIMEOUT_SEC = 90.0
+GEMINI_HARD_WALL_TIMEOUT_SEC = 105.0
 GEMINI_THINKING_LEVEL = os.environ.get("GEMINI_THINKING_LEVEL", "low").strip().lower()
-MAX_GENERATION_BUDGET_SEC = 38 * 60  # Stop starting new articles cleanly well before 55m job timeout
+MAX_GENERATION_BUDGET_SEC = 35 * 60  # Stop starting new articles cleanly well before 55m job timeout
 
 DEFAULT_MODELS: Tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-helium",
+    "gemini-3.1-flash-lite",
+)
+
+TOOL_MODELS: Tuple[str, ...] = (
     "gemini-helium",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
@@ -451,8 +459,11 @@ def select_next_queue_tool(
 _LAST_GEMINI_CALL_AT = 0.0
 
 
-def _is_retryable_gemini_error(exc: Exception) -> bool:
+def _is_rate_limit_error(exc: Exception) -> bool:
+    """Retry on the SAME model only for transient 429/503; timeouts fail over immediately to next model."""
     msg = f"{type(exc).__name__}: {exc}".lower()
+    if "timeout" in msg or "timed out" in msg:
+        return False
     markers = (
         "429",
         "resource_exhausted",
@@ -463,9 +474,34 @@ def _is_retryable_gemini_error(exc: Exception) -> bool:
         "unavailable",
         "overloaded",
         "temporarily",
-        "timeout",
     )
     return any(m in msg for m in markers)
+
+
+def _invoke_interaction_with_hard_timeout(
+    client: Any,
+    req_kwargs: Dict[str, Any],
+    hard_timeout_sec: float,
+) -> Any:
+    """Execute client.interactions.create in a daemon thread with an unbypassable wall-clock limit."""
+    box: Dict[str, Any] = {}
+
+    def _worker() -> None:
+        try:
+            box["result"] = client.interactions.create(**req_kwargs)
+        except Exception as exc:
+            box["error"] = exc
+
+    t = threading.Thread(target=_worker, daemon=True)
+    t.start()
+    t.join(timeout=hard_timeout_sec)
+    if t.is_alive():
+        raise TimeoutError(
+            f"Hard wall-clock timeout ({hard_timeout_sec:.0f}s) exceeded on {req_kwargs.get('model')}."
+        )
+    if "error" in box:
+        raise box["error"]
+    return box.get("result")
 
 
 def _call_gemini_json(
@@ -476,8 +512,11 @@ def _call_gemini_json(
     schema: Dict[str, Any],
     label: str,
 ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    """Call Gemini Interactions API with structured JSON output, pacing, 429 backoff, and model fallback."""
+    """Call Gemini Interactions API with structured JSON output, hard timeout, 429 backoff, and fast model failover."""
     global _LAST_GEMINI_CALL_AT
+
+    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    active_client = client
 
     for model_name in models_to_try:
         for retry_idx in range(1 + GEMINI_RATE_LIMIT_RETRIES):
@@ -485,6 +524,7 @@ def _call_gemini_json(
             if _LAST_GEMINI_CALL_AT > 0 and elapsed < GEMINI_CALL_PAUSE_SEC:
                 time.sleep(GEMINI_CALL_PAUSE_SEC - elapsed)
             _LAST_GEMINI_CALL_AT = time.monotonic()
+            t0 = time.monotonic()
             try:
                 req_kwargs: Dict[str, Any] = {
                     "model": model_name,
@@ -500,21 +540,35 @@ def _call_gemini_json(
                 }
                 if GEMINI_THINKING_LEVEL and "flash-lite" not in model_name:
                     req_kwargs["generation_config"] = {"thinking_level": GEMINI_THINKING_LEVEL}
-                interaction = client.interactions.create(**req_kwargs)
-                raw_text = interaction.output_text
+                interaction = _invoke_interaction_with_hard_timeout(
+                    active_client, req_kwargs, GEMINI_HARD_WALL_TIMEOUT_SEC
+                )
+                raw_text = interaction.output_text if interaction else ""
                 if not raw_text:
                     raise RuntimeError("Empty output_text from Gemini API.")
                 parsed = json.loads(raw_text)
                 if not isinstance(parsed, dict):
                     raise RuntimeError("Gemini JSON output was not an object.")
+                print(f"[Gemini] Completed {label} via {model_name} in {time.monotonic() - t0:.1f}s.")
                 return parsed, model_name
             except Exception as exc:
                 print(
                     f"[Gemini] Warning during {label} on {model_name} "
-                    f"(try {retry_idx + 1}/{1 + GEMINI_RATE_LIMIT_RETRIES}): {type(exc).__name__}: {exc}"
+                    f"(try {retry_idx + 1}/{1 + GEMINI_RATE_LIMIT_RETRIES}, {time.monotonic() - t0:.1f}s): "
+                    f"{type(exc).__name__}: {exc}"
                 )
-                if _is_retryable_gemini_error(exc) and retry_idx < GEMINI_RATE_LIMIT_RETRIES:
-                    backoff = (10 * (2 ** retry_idx)) + random.uniform(1.0, 4.0)
+                if isinstance(exc, TimeoutError) or "timeout" in f"{type(exc).__name__} {exc}".lower():
+                    # Recreate client cleanly so a wedged HTTP/2 connection is never reused, and fail over immediately
+                    if api_key:
+                        try:
+                            from google import genai
+                            active_client = genai.Client(api_key=api_key)
+                        except Exception:
+                            pass
+                    print(f"[Gemini] Timeout on {model_name} — failing over immediately to next model.")
+                    break
+                if _is_rate_limit_error(exc) and retry_idx < GEMINI_RATE_LIMIT_RETRIES:
+                    backoff = (8 * (2 ** retry_idx)) + random.uniform(1.0, 3.0)
                     print(f"[Gemini] Rate limit / transient error — backing off {backoff:.1f}s before retry...")
                     time.sleep(backoff)
                     continue
@@ -1610,6 +1664,11 @@ def generate_daily_content(
         if env_model
         else DEFAULT_MODELS
     )
+    tool_models_to_try = (
+        (env_model,) + tuple(m for m in TOOL_MODELS if m != env_model)
+        if env_model
+        else TOOL_MODELS
+    )
     client = genai.Client(api_key=api_key)
 
     topics_queue = load_topics_queue()
@@ -1652,7 +1711,7 @@ def generate_daily_content(
     # Step 3: Generate 1 interactive tool with real Playwright QA + rollback safety
     new_tool_slug = generate_daily_tool(
         client=client,
-        models_to_try=models_to_try,
+        models_to_try=tool_models_to_try,
         tools_queue=tools_queue,
         category=tool_category,
         existing_tool_slugs=existing_tool_slugs,
