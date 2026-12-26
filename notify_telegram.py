@@ -37,18 +37,39 @@ MSK_TZ = datetime.timezone(datetime.timedelta(hours=3))
 
 CAT_SHORT: Dict[str, str] = {
     "excel": "Excel",
+    "google-sheets": "Sheets",
     "windows-11": "Win 11",
+    "sql-regex": "SQL",
+    "dev-tools": "Dev",
+    "ai-prompts": "AI",
+}
+
+CAT_COMPACT_CODE: Dict[str, str] = {
+    "excel": "Ex",
+    "google-sheets": "Sh",
+    "windows-11": "W11",
+    "sql-regex": "SQL",
+    "dev-tools": "Dev",
     "ai-prompts": "AI",
 }
 
 FEED_SHORT: Dict[str, str] = {
     "excel.xml": "Excel",
+    "sheets.xml": "Sheets",
     "windows.xml": "Win 11",
+    "sql.xml": "SQL",
+    "devtools.xml": "Dev",
     "ai.xml": "AI",
     "excel": "Excel",
+    "sheets": "Sheets",
     "windows": "Win 11",
+    "sql": "SQL",
+    "devtools": "Dev",
     "ai": "AI",
 }
+
+DAILY_TOOLS_RATE = 3
+DAILY_ARTICLES_RATE = 12
 
 JOB_STATUS_SHORT: Dict[str, str] = {
     "success": "OK",
@@ -446,15 +467,16 @@ def build_snapshot_report(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     pub_state = cloud_daily.load_published_state()
     published = [e for e in pub_state.get("published", []) if e.get("status") == "published_rss"]
 
-    # Pick latest 3 published_rss entries (1 per feed)
+    # Pick latest published_rss entries (1 per active feed across all configured feeds)
+    feed_keys = tuple(build.RSS_FEEDS.keys())
     latest_by_feed: Dict[str, Dict[str, Any]] = {}
     for entry in sorted(published, key=lambda x: str(x.get("published_at") or ""), reverse=True):
         fk = str(entry.get("rss_feed") or "")
-        if fk in ("excel", "windows", "ai") and fk not in latest_by_feed:
+        if fk in feed_keys and fk not in latest_by_feed:
             latest_by_feed[fk] = entry
 
     rss_released = []
-    for fk in ("excel", "windows", "ai"):
+    for fk in feed_keys:
         e = latest_by_feed.get(fk)
         if not e:
             continue
@@ -534,7 +556,7 @@ def build_snapshot_report(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "og_images": count_og_images(BASE_DIR / "dist" / "og"),
             "pins": len(list((BASE_DIR / "pins").glob("*.png"))) if (BASE_DIR / "pins").exists() else 0,
             "rss_counts": {
-                fk: sum(1 for e in published if e.get("rss_feed") == fk) for fk in ("excel", "windows", "ai")
+                fk: sum(1 for e in published if e.get("rss_feed") == fk) for fk in feed_keys
             },
         },
         "queues_remaining": {
@@ -749,7 +771,7 @@ def format_russian_report(
         articles_cnt = int(totals.get("articles") or 0)
         tools_left = int(queues.get("tools_total") or 0)
         topics_left = int(queues.get("topics_total") or 0)
-        runway_days = min(tools_left, topics_left // 2)
+        runway_days = min(tools_left // DAILY_TOOLS_RATE, topics_left // DAILY_ARTICLES_RATE)
         tools_word = _plural_ru(tools_cnt, "инструмент", "инструмента", "инструментов")
         articles_word = _plural_ru(articles_cnt, "статья", "статьи", "статей")
         days_word = _plural_ru(runway_days, "день", "дня", "дней")
@@ -797,12 +819,25 @@ def format_russian_report(
         a_cat_map = queues.get("topics_by_category") or {}
         t_left = int(queues.get("tools_total") or 0)
         a_left = int(queues.get("topics_total") or 0)
-        t_sub = f"E:{t_cat_map.get('excel', 0)}, W:{t_cat_map.get('windows-11', 0)}, A:{t_cat_map.get('ai-prompts', 0)}"
-        a_sub = f"E:{a_cat_map.get('excel', 0)}, W:{a_cat_map.get('windows-11', 0)}, A:{a_cat_map.get('ai-prompts', 0)}"
+
+        def _fmt_cat_breakdown(cat_map: Dict[str, Any]) -> str:
+            ordered = list(CAT_COMPACT_CODE.keys()) + [k for k in cat_map.keys() if k not in CAT_COMPACT_CODE]
+            parts = []
+            for key in ordered:
+                if key not in cat_map:
+                    continue
+                code = CAT_COMPACT_CODE.get(key, key[:4].title())
+                parts.append(f"{code}:{int(cat_map.get(key) or 0)}")
+            return ", ".join(parts)
+
+        t_sub = _fmt_cat_breakdown(t_cat_map)
+        a_sub = _fmt_cat_breakdown(a_cat_map)
         t_refill = f" (+{queues.get('tools_refilled', 0)})" if queues.get("tools_refilled") else ""
         a_refill = f" (+{queues.get('topics_refilled', 0)})" if queues.get("topics_refilled") else ""
-        tech_body.append(f"Очередь инструментов: {t_left} ({t_sub}){_esc(t_refill)}")
-        tech_body.append(f"Очередь тем: {a_left} ({a_sub}){_esc(a_refill)}")
+        t_detail = f" ({t_sub})" if t_sub else ""
+        a_detail = f" ({a_sub})" if a_sub else ""
+        tech_body.append(f"Очередь инструментов: {t_left}{t_detail}{_esc(t_refill)}")
+        tech_body.append(f"Очередь тем: {a_left}{a_detail}{_esc(a_refill)}")
 
     dur_display = _format_duration((report or {}).get("duration_seconds"))
     if dur_display:

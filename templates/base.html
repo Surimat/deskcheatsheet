@@ -10,7 +10,10 @@
   <link rel="canonical" href="{{CANONICAL_URL}}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
   <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
   <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
   <meta property="og:type" content="{{OG_TYPE}}">
   <meta property="og:site_name" content="DeskCheatSheet">
@@ -22,7 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
-  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   {{STRUCTURED_DATA}}
 </head>
 <body class="page-type-{{PAGE_TYPE}}">
@@ -42,6 +45,31 @@
         <a class="nav-link{{NAV_EXCEL}}" href="/excel/">Excel</a>
         <a class="nav-link{{NAV_WIN11}}" href="/windows-11/">Windows 11</a>
         <a class="nav-link{{NAV_AI}}" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn{{NAV_MORE}}"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item{{NAV_SHEETS}}" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item{{NAV_SQL}}" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item{{NAV_DEV}}" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
         <a class="nav-link{{NAV_CALC}}" href="/calculators/">Free Tools</a>
       </nav>
 
@@ -98,7 +126,10 @@
       </div>
       <nav class="mobile-nav-list" aria-label="Mobile categories">
         <a class="nav-link{{NAV_EXCEL}}" href="/excel/">Excel Formulas</a>
+        <a class="nav-link{{NAV_SHEETS}}" href="/google-sheets/">Google Sheets</a>
         <a class="nav-link{{NAV_WIN11}}" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link{{NAV_SQL}}" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link{{NAV_DEV}}" href="/dev-tools/">VS Code &amp; Terminal</a>
         <a class="nav-link{{NAV_AI}}" href="/ai-prompts/">Work AI Prompts</a>
         <a class="nav-link{{NAV_CALC}}" href="/calculators/">Free Tools &amp; Calculators</a>
         <a class="nav-link" href="/about/">About</a>
@@ -129,7 +160,10 @@
           <h3>Categories</h3>
           <ul class="footer-links">
             <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
             <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
             <li><a href="/ai-prompts/">Work AI Prompts</a></li>
             <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
           </ul>
@@ -152,7 +186,7 @@
   </footer>
 
   <script id="dcs-search-index" type="application/json">{{SEARCH_INDEX_JSON}}</script>
-  <script src="/assets/js/app.js?v=3" defer></script>
+  <script src="/assets/js/app.js?v=4" defer></script>
   {{EXTRA_SCRIPTS}}
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>

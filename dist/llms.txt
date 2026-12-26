@@ -53,7 +53,10 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 - [All Free Tools Directory](https://deskcheatsheet.pages.dev/calculators/): Complete directory of interactive calculators and generators.
 - [XML Sitemap](https://deskcheatsheet.pages.dev/sitemap.xml): Machine-readable index of all canonical URLs.
 - [Excel RSS Feed](https://deskcheatsheet.pages.dev/rss/excel.xml): Latest Excel cheat sheets and tools.
+- [Google Sheets RSS Feed](https://deskcheatsheet.pages.dev/rss/sheets.xml): Latest Google Sheets guides and formula tools.
 - [Windows 11 RSS Feed](https://deskcheatsheet.pages.dev/rss/windows.xml): Latest Windows 11 fixes and PC tools.
+- [SQL & Regex RSS Feed](https://deskcheatsheet.pages.dev/rss/sql.xml): Latest SQL query and regex guides and tools.
+- [VS Code & Terminal RSS Feed](https://deskcheatsheet.pages.dev/rss/devtools.xml): Latest developer shortcuts, Bash/PowerShell guides, and CLI tools.
 - [AI Prompts RSS Feed](https://deskcheatsheet.pages.dev/rss/ai.xml): Latest workplace AI prompt guides and tools.
 - [About DeskCheatSheet](https://deskcheatsheet.pages.dev/about/): Editorial standards and mission.
 - [Contact](https://deskcheatsheet.pages.dev/contact/): Submit guide corrections, tool ideas, or legal/privacy inquiries.

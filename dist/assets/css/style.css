@@ -17,8 +17,14 @@
   /* Category tones */
   --cat-excel-bg: #ecfdf5;
   --cat-excel-fg: #047857;
+  --cat-sheets-bg: #ecfdf3;
+  --cat-sheets-fg: #0f9d58;
   --cat-win-bg: #eff6ff;
   --cat-win-fg: #1d4ed8;
+  --cat-sql-bg: #fffbeb;
+  --cat-sql-fg: #d97706;
+  --cat-dev-bg: #eff6ff;
+  --cat-dev-fg: #2563eb;
   --cat-ai-bg: #f5f3ff;
   --cat-ai-fg: #6d28d9;
   --cat-calc-bg: #fffbeb;
@@ -158,6 +164,84 @@ svg {
   background: var(--accent-soft);
   color: var(--accent);
   text-decoration: none;
+}
+
+/* Desktop More Guides Dropdown */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav-caret {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 215px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 100020;
+}
+
+.nav-dropdown.is-open .nav-dropdown-menu {
+  display: flex;
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.nav-dot--sheets {
+  background: #0f9d58;
+}
+
+.nav-dot--sql {
+  background: #d97706;
+}
+
+.nav-dot--dev {
+  background: #2563eb;
 }
 
 /* Header Search */
@@ -459,9 +543,24 @@ svg {
   color: var(--cat-excel-fg);
 }
 
+.badge--google-sheets {
+  background: var(--cat-sheets-bg);
+  color: var(--cat-sheets-fg);
+}
+
 .badge--windows-11 {
   background: var(--cat-win-bg);
   color: var(--cat-win-fg);
+}
+
+.badge--sql-regex {
+  background: var(--cat-sql-bg);
+  color: var(--cat-sql-fg);
+}
+
+.badge--dev-tools {
+  background: var(--cat-dev-bg);
+  color: var(--cat-dev-fg);
 }
 
 .badge--ai-prompts {
@@ -562,7 +661,7 @@ svg {
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1680,7 +1779,7 @@ svg {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .main-nav,
   .header-search {
     display: none;

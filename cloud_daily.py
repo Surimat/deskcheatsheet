@@ -35,6 +35,7 @@ import argparse
 import datetime
 import json
 import os
+import random
 import re
 import shutil
 import time
@@ -62,8 +63,11 @@ DAILY_REPORT_PATH = BASE_DIR / "daily_report.json"
 MIN_ARTICLE_WORDS = 600
 MAX_VALIDATION_RETRIES = 2  # 1 initial attempt + up to 2 retries = 3 total attempts
 MAX_TOOL_RETRIES = 2        # 1 initial attempt + up to 2 self-healing retries = 3 total attempts
-QUEUE_LOW_WATERMARK = 5
-QUEUE_REFILL_BATCH = 15
+QUEUE_LOW_WATERMARK = 20
+QUEUE_REFILL_BATCH = 24
+ARTICLES_PER_RUN = 4
+GEMINI_CALL_PAUSE_SEC = 1.8
+GEMINI_RATE_LIMIT_RETRIES = 3
 
 DEFAULT_MODELS: Tuple[str, ...] = (
     "gemini-helium",
@@ -71,7 +75,14 @@ DEFAULT_MODELS: Tuple[str, ...] = (
     "gemini-3.1-flash-lite",
 )
 
-QUEUE_CATEGORIES: Tuple[str, ...] = ("excel", "windows-11", "ai-prompts")
+QUEUE_CATEGORIES: Tuple[str, ...] = (
+    "excel",
+    "google-sheets",
+    "windows-11",
+    "sql-regex",
+    "dev-tools",
+    "ai-prompts",
+)
 
 FEED_CONFIG: Dict[str, Dict[str, str]] = {
     "excel": {
@@ -79,10 +90,25 @@ FEED_CONFIG: Dict[str, Dict[str, str]] = {
         "board": "Excel Cheat Sheets",
         "hashtags": "#Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
     },
+    "sheets": {
+        "content_category": "google-sheets",
+        "board": "Google Sheets Cheat Sheets",
+        "hashtags": "#GoogleSheets #Spreadsheets #GoogleWorkspace #QueryFormula #Productivity",
+    },
     "windows": {
         "content_category": "windows-11",
         "board": "Windows 11 Fixes",
         "hashtags": "#Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+    },
+    "sql": {
+        "content_category": "sql-regex",
+        "board": "SQL & Regex Cheat Sheets",
+        "hashtags": "#SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet",
+    },
+    "devtools": {
+        "content_category": "dev-tools",
+        "board": "VS Code & Terminal Guides",
+        "hashtags": "#VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools",
     },
     "ai": {
         "content_category": "ai-prompts",
@@ -226,7 +252,17 @@ TOPICS_REFILL_SCHEMA: Dict[str, Any] = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "category": {"type": "string", "enum": ["excel", "windows-11", "ai-prompts"]},
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "excel",
+                            "google-sheets",
+                            "windows-11",
+                            "sql-regex",
+                            "dev-tools",
+                            "ai-prompts",
+                        ],
+                    },
                     "slug": {"type": "string"},
                     "title": {"type": "string"},
                     "search_query": {"type": "string"},
@@ -247,7 +283,17 @@ TOOLS_REFILL_SCHEMA: Dict[str, Any] = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "category": {"type": "string", "enum": ["excel", "windows-11", "ai-prompts"]},
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "excel",
+                            "google-sheets",
+                            "windows-11",
+                            "sql-regex",
+                            "dev-tools",
+                            "ai-prompts",
+                        ],
+                    },
                     "slug": {"type": "string"},
                     "title": {"type": "string"},
                     "search_query": {"type": "string"},
@@ -399,6 +445,26 @@ def select_next_queue_tool(
     return None
 
 
+_LAST_GEMINI_CALL_AT = 0.0
+
+
+def _is_retryable_gemini_error(exc: Exception) -> bool:
+    msg = f"{type(exc).__name__}: {exc}".lower()
+    markers = (
+        "429",
+        "resource_exhausted",
+        "rate limit",
+        "too many requests",
+        "quota",
+        "503",
+        "unavailable",
+        "overloaded",
+        "temporarily",
+        "timeout",
+    )
+    return any(m in msg for m in markers)
+
+
 def _call_gemini_json(
     client: Any,
     models_to_try: Tuple[str, ...],
@@ -407,29 +473,45 @@ def _call_gemini_json(
     schema: Dict[str, Any],
     label: str,
 ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    """Call Gemini Interactions API with structured JSON output and model fallback."""
+    """Call Gemini Interactions API with structured JSON output, pacing, 429 backoff, and model fallback."""
+    global _LAST_GEMINI_CALL_AT
+
     for model_name in models_to_try:
-        try:
-            interaction = client.interactions.create(
-                model=model_name,
-                system_instruction=system_instruction,
-                input=prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": schema,
-                },
-                store=False,
-            )
-            raw_text = interaction.output_text
-            if not raw_text:
-                raise RuntimeError("Empty output_text from Gemini API.")
-            parsed = json.loads(raw_text)
-            if not isinstance(parsed, dict):
-                raise RuntimeError("Gemini JSON output was not an object.")
-            return parsed, model_name
-        except Exception as exc:
-            print(f"[Gemini] Warning during {label} on {model_name}: {type(exc).__name__}: {exc}")
+        for retry_idx in range(1 + GEMINI_RATE_LIMIT_RETRIES):
+            elapsed = time.monotonic() - _LAST_GEMINI_CALL_AT
+            if _LAST_GEMINI_CALL_AT > 0 and elapsed < GEMINI_CALL_PAUSE_SEC:
+                time.sleep(GEMINI_CALL_PAUSE_SEC - elapsed)
+            _LAST_GEMINI_CALL_AT = time.monotonic()
+            try:
+                interaction = client.interactions.create(
+                    model=model_name,
+                    system_instruction=system_instruction,
+                    input=prompt,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": schema,
+                    },
+                    store=False,
+                )
+                raw_text = interaction.output_text
+                if not raw_text:
+                    raise RuntimeError("Empty output_text from Gemini API.")
+                parsed = json.loads(raw_text)
+                if not isinstance(parsed, dict):
+                    raise RuntimeError("Gemini JSON output was not an object.")
+                return parsed, model_name
+            except Exception as exc:
+                print(
+                    f"[Gemini] Warning during {label} on {model_name} "
+                    f"(try {retry_idx + 1}/{1 + GEMINI_RATE_LIMIT_RETRIES}): {type(exc).__name__}: {exc}"
+                )
+                if _is_retryable_gemini_error(exc) and retry_idx < GEMINI_RATE_LIMIT_RETRIES:
+                    backoff = (10 * (2 ** retry_idx)) + random.uniform(1.0, 4.0)
+                    print(f"[Gemini] Rate limit / transient error — backing off {backoff:.1f}s before retry...")
+                    time.sleep(backoff)
+                    continue
+                break
     return None, None
 
 
@@ -472,15 +554,16 @@ def maybe_refill_topics_queue(
 
     prompt = (
         f"Generate exactly {QUEUE_REFILL_BATCH} brand-new, narrow, high-search-demand English cheat-sheet "
-        "article topics for DeskCheatSheet: 5 for 'excel', 5 for 'windows-11', and 5 for 'ai-prompts'.\n\n"
+        "article topics for DeskCheatSheet: 4 for 'excel', 4 for 'google-sheets', 4 for 'windows-11', "
+        "4 for 'sql-regex', 4 for 'dev-tools', and 4 for 'ai-prompts'.\n\n"
         "You MUST avoid any slug or semantic overlap with existing pages/topics below:\n"
         f"{avoid_block}\n\n"
         "For each topic provide:\n"
-        "- category: 'excel' | 'windows-11' | 'ai-prompts'\n"
+        "- category: 'excel' | 'google-sheets' | 'windows-11' | 'sql-regex' | 'dev-tools' | 'ai-prompts'\n"
         "- slug: unique lowercase hyphenated URL slug\n"
         "- title: crisp English title (50-72 chars)\n"
         "- search_query: exact practical Google/Bing search query\n"
-        "- required_items: 4 to 6 exact mandatory Excel formulas, Windows 11 commands/URIs, or AI prompt placeholders."
+        "- required_items: 4 to 6 exact mandatory formulas, error codes, SQL/regex tokens, CLI commands, or prompt placeholders."
     )
     system = (
         "You are the SEO strategist for DeskCheatSheet. Propose ultra-specific, evergreen, non-overlapping "
@@ -495,7 +578,14 @@ def maybe_refill_topics_queue(
 
     added = 0
     existing_norm_titles = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in known_titles}
-    prefix_map = {"excel": "excel", "windows-11": "win11", "ai-prompts": "ai"}
+    prefix_map = {
+        "excel": "excel",
+        "google-sheets": "sheets",
+        "windows-11": "win11",
+        "sql-regex": "sql",
+        "dev-tools": "dev",
+        "ai-prompts": "ai",
+    }
     cat_seq = {
         cat: sum(1 for t in items if str(t.get("category") or "").lower() == cat)
         for cat in QUEUE_CATEGORIES
@@ -565,11 +655,13 @@ def maybe_refill_tools_queue(
     prompt = (
         f"Generate exactly {QUEUE_REFILL_BATCH} brand-new, narrow, practical 100% client-side vanilla JS "
         "interactive desk tool / calculator ideas for DeskCheatSheet (ZERO backend APIs, ZERO external libraries): "
-        "5 for 'excel', 5 for 'windows-11', and 5 for 'ai-prompts'.\n\n"
+        "4 for 'excel', 4 for 'google-sheets', 4 for 'windows-11', 4 for 'sql-regex', 4 for 'dev-tools', "
+        "and 4 for 'ai-prompts'.\n\n"
         "You MUST avoid any slug or semantic overlap with existing tools/articles below:\n"
         f"{avoid_block}\n\n"
-        "Good examples: formula converters/builders, PowerShell/CMD command builders, hardware/network calculators, "
-        "CSV/JSON/text utilities, prompt builders & token/context calculators.\n"
+        "Good examples: Excel/Google Sheets formula converters/builders, SQL formatters & JOIN builders, "
+        "Regex testers, Cron/chmod/Git/PowerShell command builders, Windows hardware/network calculators, "
+        "CSV/JSON utilities, and AI prompt/token calculators.\n"
         "Each entry must include category, unique slug, crisp title, exact search_query, and a detailed spec "
         "(inputs, presets, calculation_logic, outputs)."
     )
@@ -586,7 +678,14 @@ def maybe_refill_tools_queue(
 
     added = 0
     existing_norm_titles = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in known_titles}
-    prefix_map = {"excel": "tool-excel", "windows-11": "tool-win11", "ai-prompts": "tool-ai"}
+    prefix_map = {
+        "excel": "tool-excel",
+        "google-sheets": "tool-sheets",
+        "windows-11": "tool-win11",
+        "sql-regex": "tool-sql",
+        "dev-tools": "tool-dev",
+        "ai-prompts": "tool-ai",
+    }
     cat_seq = {
         cat: sum(1 for t in items if str(t.get("category") or "").lower() == cat)
         for cat in QUEUE_CATEGORIES
@@ -861,7 +960,7 @@ def _build_article_pass1_prompt(
         "- Start with a tight 2-sentence direct intro (no generic filler like 'In today's fast-paced world').\n"
         "- Target 850 to 1,250 words of dense, copy-ready practical reference (strict minimum: 650 words).\n"
         "- Include at least ONE detailed Markdown quick-reference table with aligned columns and real examples.\n"
-        "- Include numbered step-by-step instructions with copy-ready fenced code blocks (specify language: excel, powershell, cmd, or text).\n"
+        "- Include numbered step-by-step instructions with copy-ready fenced code blocks (specify language: excel, sql, regex, bash, powershell, cmd, json, or text).\n"
         "- Include a Troubleshooting / Common Mistakes table.\n"
         "- Include a '> **Pro Tip:**' blockquote with a genuinely useful power-user tip.\n"
         "- End with '## Frequently Asked Questions' containing exactly 4 realistic '### Question?' items with direct answers.\n"
@@ -1429,19 +1528,41 @@ def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optio
     report["queues_remaining"]["tools_refilled"] = tools_refilled
     report["queues_remaining"]["topics_refilled"] = topics_refilled
 
-    # Step 2: Round-robin category selection (1 tool category + 2 article categories)
+    # Step 2: Round-robin category selection across all 6 verticals (1 tool + 4 articles per run)
     rot_idx = int(tools_queue.get("next_tool_category_index") or 0) % len(QUEUE_CATEGORIES)
     tool_category = QUEUE_CATEGORIES[rot_idx]
-    article_categories = [c for c in QUEUE_CATEGORIES if c != tool_category]
-    report["rotation"] = {"tool_category": tool_category, "article_categories": article_categories}
+
+    art_start = int(topics_queue.get("next_article_category_index") or ((rot_idx + 1) % len(QUEUE_CATEGORIES))) % len(QUEUE_CATEGORIES)
+    ordered_cats = list(QUEUE_CATEGORIES[art_start:]) + list(QUEUE_CATEGORIES[:art_start])
+    # Prefer categories distinct from tool_category first so each run spans 5 distinct verticals
+    preferred_art_cats = [c for c in ordered_cats if c != tool_category] + [tool_category]
+    article_categories: List[str] = []
+    for cat in preferred_art_cats:
+        if select_next_queue_topic(topics_queue, cat, existing_article_slugs) is not None:
+            article_categories.append(cat)
+        if len(article_categories) >= ARTICLES_PER_RUN:
+            break
+    # Top up if any vertical was empty by filling remaining slots from any available vertical
+    if len(article_categories) < ARTICLES_PER_RUN:
+        for cat in ordered_cats:
+            if len(article_categories) >= ARTICLES_PER_RUN:
+                break
+            article_categories.append(cat)
+
+    report["rotation"] = {
+        "tool_category": tool_category,
+        "article_categories": article_categories,
+    }
     print(
-        f"[Rotation] Daily plan (index={rot_idx}): "
-        f"1 tool in '{tool_category}' + 2 articles in {article_categories}"
+        f"[Rotation] Run plan (tool_idx={rot_idx}, art_idx={art_start}): "
+        f"1 tool in '{tool_category}' + {len(article_categories)} articles in {article_categories}"
     )
 
-    # Advance rotation cursor for next daily run
+    # Advance both rotation cursors for the next scheduled run
     tools_queue["next_tool_category_index"] = (rot_idx + 1) % len(QUEUE_CATEGORIES)
     save_tools_queue(tools_queue)
+    topics_queue["next_article_category_index"] = (art_start + ARTICLES_PER_RUN) % len(QUEUE_CATEGORIES)
+    save_topics_queue(topics_queue)
 
     # Step 3: Generate 1 interactive tool with real Playwright QA + rollback safety
     new_tool_slug = generate_daily_tool(
@@ -1454,7 +1575,7 @@ def generate_daily_content(site_url: str, report: Dict[str, Any]) -> Tuple[Optio
         report=report,
     )
 
-    # Step 4: Generate 2 cheat-sheet articles for the remaining 2 categories
+    # Step 4: Generate 4 cheat-sheet / pSEO articles across distinct verticals
     created_articles = _generate_articles_for_categories(
         client=client,
         models_to_try=models_to_try,
@@ -1473,8 +1594,8 @@ def collect_unpublished_candidates(
     site_url: str,
     newly_generated_tool_slugs: Optional[Set[str]] = None,
 ) -> Dict[str, List[Dict[str, Any]]]:
-    """Collect all unpublished articles & tools grouped by RSS feed (`excel`, `windows`, `ai`)."""
-    buckets: Dict[str, List[Dict[str, Any]]] = {"excel": [], "windows": [], "ai": []}
+    """Collect all unpublished articles & tools grouped by RSS feed across all 6 feeds."""
+    buckets: Dict[str, List[Dict[str, Any]]] = {fk: [] for fk in FEED_CONFIG}
     fresh_tools = newly_generated_tool_slugs or set()
 
     # 1. Markdown articles from content/
@@ -1616,13 +1737,11 @@ def run_daily(site_url: str = build.DEFAULT_SITE_URL, skip_generate: bool = Fals
         released: List[Dict[str, Any]] = []
         base_now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
-        # Step 3: Pick exactly 1 item per feed (excel, windows, ai), render PNG pin, record published_rss
-        for idx, feed_key in enumerate(("excel", "windows", "ai")):
+        # Step 3: Pick up to 1 fresh item per feed across all 6 RSS feeds, render PNG pin, record published_rss
+        for idx, feed_key in enumerate(FEED_CONFIG.keys()):
             candidates = buckets[feed_key]
             if not candidates:
-                msg = f"Нет неопубликованных материалов для RSS-ленты '{feed_key}.xml'."
-                print(f"[Autopilot] No unpublished items remaining for feed '{feed_key}'.")
-                report["warnings"].append(msg)
+                print(f"[Autopilot] No unpublished items currently queued for feed '{feed_key}.xml'.")
                 continue
 
             item = candidates[0]

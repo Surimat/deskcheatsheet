@@ -56,6 +56,30 @@ OG_THEMES: Dict[str, Dict[str, Any]] = {
         "pill_bg": (237, 233, 254),
         "pill_fg": (91, 33, 182),
     },
+    "google-sheets": {
+        "label": "GOOGLE SHEETS GUIDE",
+        "bg_top": (8, 66, 38),
+        "bg_bottom": (15, 130, 74),
+        "accent": (15, 157, 88),
+        "pill_bg": (220, 252, 231),
+        "pill_fg": (10, 108, 59),
+    },
+    "sql-regex": {
+        "label": "SQL & REGEX GUIDE",
+        "bg_top": (78, 38, 8),
+        "bg_bottom": (160, 82, 12),
+        "accent": (217, 119, 6),
+        "pill_bg": (254, 243, 199),
+        "pill_fg": (146, 64, 14),
+    },
+    "dev-tools": {
+        "label": "VS CODE & TERMINAL",
+        "bg_top": (15, 34, 78),
+        "bg_bottom": (37, 99, 235),
+        "accent": (37, 99, 235),
+        "pill_bg": (219, 234, 254),
+        "pill_fg": (30, 64, 175),
+    },
     "calculators": {
         "label": "FREE ONLINE TOOL",
         "bg_top": (10, 48, 44),
@@ -70,6 +94,9 @@ TOOL_DOMAIN_NAMES: Dict[str, str] = {
     "excel": "EXCEL",
     "windows-11": "WINDOWS 11",
     "ai-prompts": "AI PROMPTS",
+    "google-sheets": "GOOGLE SHEETS",
+    "sql-regex": "SQL & REGEX",
+    "dev-tools": "VS CODE & TERMINAL",
 }
 
 

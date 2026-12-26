@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>DeskCheatSheet — SQL &amp; Regex Cheat Sheets &amp; Tools</title>
+    <link>https://deskcheatsheet.pages.dev/sql-regex/</link>
+    <description>Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 09:20:07 GMT</lastBuildDate>
+    <atom:link href="https://deskcheatsheet.pages.dev/rss/sql.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "next_tool_category_index": 2,
-  "description": "Curated queue of 30 narrow, client-side vanilla JS tool ideas (10 excel, 10 windows-11, 10 ai-prompts) consumed in round-robin category rotation by cloud_daily.py.",
+  "description": "Curated queue of 90+ client-side vanilla JS tool ideas across 6 verticals (excel, google-sheets, windows-11, sql-regex, dev-tools, ai-prompts) consumed in round-robin rotation.",
   "tools": [
     {
       "id": "tool-excel-01",
@@ -850,6 +850,1798 @@
           "Token Delta (V1 vs V2 & % Change)",
           "Monthly Cost Impact ($)",
           "Line-by-line Added / Removed Summary"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-01",
+      "slug": "google-sheets-query-formula-builder",
+      "title": "Google Sheets QUERY Formula Builder & Syntax Helper",
+      "category": "google-sheets",
+      "search_query": "google sheets query formula builder select where group by",
+      "spec": {
+        "inputs": [
+          "Source range (e.g. A1:F500)",
+          "Columns to SELECT (A, B, sum(E))",
+          "WHERE filter condition & operator",
+          "GROUP BY, ORDER BY, LIMIT & header rows"
+        ],
+        "presets": [
+          "Sales by Region (GROUP BY)",
+          "Top 10 Active Orders (ORDER BY + LIMIT)",
+          "Date Filter After 2026-01-01",
+          "Contains Keyword Filter"
+        ],
+        "calculation_logic": "Assemble valid Google Visualization API Query Language strings inside =QUERY(range, \"...\", headers), handling single quotes for strings, date 'YYYY-MM-DD' literals, and optional clauses.",
+        "outputs": [
+          "Copy-ready =QUERY(...) formula",
+          "Clause-by-clause breakdown",
+          "Detected date/quote warnings",
+          "IMPORTRANGE wrapper toggle"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-02",
+      "slug": "google-sheets-importrange-query-combiner",
+      "title": "Google Sheets IMPORTRANGE + QUERY Combiner",
+      "category": "google-sheets",
+      "search_query": "google sheets importrange query formula generator Col1 Col2",
+      "spec": {
+        "inputs": [
+          "Spreadsheet URL or ID",
+          "Source tab & range (e.g. Sales!A1:G)",
+          "Column filter using Col1..ColN",
+          "Optional sort & header count"
+        ],
+        "presets": [
+          "Pull Closed Deals (Col5 = 'Won')",
+          "Combine Two Sheet Tabs Vertically",
+          "Filter Non-Blank Rows (Col1 is not null)"
+        ],
+        "calculation_logic": "Extract spreadsheet ID from full Google Sheets URLs, convert A-Z column letters to Col1-ColN syntax required by IMPORTRANGE+QUERY, and generate ready-to-paste formulas.",
+        "outputs": [
+          "Extracted Sheet ID",
+          "ColN mapping preview",
+          "Copy-ready =QUERY(IMPORTRANGE(...)) formula",
+          "Permission reminder"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-03",
+      "slug": "google-sheets-regexextract-formula-builder",
+      "title": "Google Sheets REGEXEXTRACT, REGEXMATCH & REGEXREPLACE Builder",
+      "category": "google-sheets",
+      "search_query": "google sheets regexextract regexmatch regexreplace formula generator",
+      "spec": {
+        "inputs": [
+          "Cell reference (e.g. A2)",
+          "Sample text input to test live",
+          "Pattern preset or custom RE2 regex",
+          "Function selector (REGEXEXTRACT/MATCH/REPLACE) & replacement text"
+        ],
+        "presets": [
+          "Extract Email Address",
+          "Extract Domain From URL",
+          "Extract Currency Number",
+          "Strip HTML Tags (REGEXREPLACE)"
+        ],
+        "calculation_logic": "Evaluate sample text against JS regex approximating RE2, highlight matched groups live, escape quotes for Google Sheets formulas, and generate copy-ready formula.",
+        "outputs": [
+          "Live extracted match preview",
+          "Copy-ready Google Sheets formula",
+          "RE2 compatibility checklist",
+          "Character/group count"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-04",
+      "slug": "google-sheets-arrayformula-wrapper-converter",
+      "title": "Google Sheets ARRAYFORMULA Wrapper & Blank-Row Guard",
+      "category": "google-sheets",
+      "search_query": "google sheets arrayformula convert single row formula column",
+      "spec": {
+        "inputs": [
+          "Single-row formula (e.g. =B2*C2 or =IF(A2>100,\"High\",\"Low\"))",
+          "Start row & end row (blank for open-ended)",
+          "Guard column for blank-row skip (e.g. A)"
+        ],
+        "presets": [
+          "Row Multiplication (=B2*C2)",
+          "VLOOKUP Down Entire Column",
+          "Text Concatenation (=A2&\" \"&B2)",
+          "Status Tier Check (=IF(C2>=50,...))"
+        ],
+        "calculation_logic": "Upgrade row references like B2 to B2:B, wrap with =ARRAYFORMULA(IF(A2:A=\"\",\"\", ...)), and flag functions incompatible with ARRAYFORMULA like AND/OR/SUM.",
+        "outputs": [
+          "Upgraded ARRAYFORMULA output",
+          "Compatibility alerts (AND/OR -> */+)",
+          "Open-ended vs bounded toggle",
+          "Header-in-row-1 pattern"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-05",
+      "slug": "google-sheets-sparkline-chart-builder",
+      "title": "Google Sheets SPARKLINE Formula & Options Builder",
+      "category": "google-sheets",
+      "search_query": "google sheets sparkline bar line winloss options generator",
+      "spec": {
+        "inputs": [
+          "Data range (e.g. B2:M2)",
+          "Chart type (line, bar, column, winloss)",
+          "Primary/negative/axis colors & max scale",
+          "Line width & RTL toggle"
+        ],
+        "presets": [
+          "Progress Bar (0 to 100%)",
+          "Monthly Trend Line",
+          "Win/Loss KPI Strip",
+          "Mini Column Sparkline"
+        ],
+        "calculation_logic": "Generate valid Google Sheets =SPARKLINE(range, {\"charttype\",\"bar\";...}) option arrays with live SVG preview matching selected colors and values.",
+        "outputs": [
+          "Live visual sparkline preview",
+          "Copy-ready =SPARKLINE(...) formula",
+          "Options key-value summary",
+          "Color hex codes"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-06",
+      "slug": "google-sheets-conditional-format-formula-helper",
+      "title": "Google Sheets Custom Conditional Formatting Formula Builder",
+      "category": "google-sheets",
+      "search_query": "google sheets conditional formatting custom formula highlight row",
+      "spec": {
+        "inputs": [
+          "Apply-to range (e.g. A2:G100)",
+          "Trigger column letter (e.g. E)",
+          "Rule type (equals text, overdue date, duplicate, blank, greater than)",
+          "Comparison value"
+        ],
+        "presets": [
+          "Highlight Entire Row by Status",
+          "Flag Overdue Dates (<TODAY())",
+          "Highlight Duplicate Emails",
+          "Shade Rows Above Target"
+        ],
+        "calculation_logic": "Generate properly anchored =$E2=\"Done\" formulas with exact relative row and locked column references so whole-row highlighting never shifts.",
+        "outputs": [
+          "Copy-ready custom formula",
+          "Apply-to range guide",
+          "Anchor explanation ($col vs row)",
+          "Test preview rows"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-07",
+      "slug": "google-sheets-split-join-formula-builder",
+      "title": "Google Sheets SPLIT, TEXTJOIN & FLATTEN Formula Builder",
+      "category": "google-sheets",
+      "search_query": "google sheets split textjoin flatten formula generator",
+      "spec": {
+        "inputs": [
+          "Cell or range reference",
+          "Delimiter character(s)",
+          "Split by each character vs exact string",
+          "Ignore empty cells & trim options"
+        ],
+        "presets": [
+          "Split Full Name into Columns",
+          "Join Non-Empty Tags with Commas",
+          "Parse CSV Cell to Unique Sorted List"
+        ],
+        "calculation_logic": "Test live string splitting/joining on sample input and build clean =SPLIT(), =TEXTJOIN(), or =UNIQUE(FLATTEN(SPLIT(...))) formulas.",
+        "outputs": [
+          "Live split/join result preview",
+          "Copy-ready Google Sheets formula",
+          "Token count",
+          "TRIM/CLEAN wrapper option"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-08",
+      "slug": "google-sheets-apps-script-trigger-snippet-builder",
+      "title": "Google Sheets Apps Script Boilerplate & OnEdit Snippet Builder",
+      "category": "google-sheets",
+      "search_query": "google sheets apps script onedit timestamp auto sort generator",
+      "spec": {
+        "inputs": [
+          "Automation type (auto-timestamp, move row on status, clear range, custom menu)",
+          "Target sheet name",
+          "Watch column & trigger value",
+          "Output/timestamp column"
+        ],
+        "presets": [
+          "Auto Timestamp on Edit",
+          "Archive Completed Row to Done Tab",
+          "Add Custom Menu Button",
+          "Auto Sort Sheet on Edit"
+        ],
+        "calculation_logic": "Generate clean, copy-ready Google Apps Script (V8 JS) functions with safe sheet-name checks and column-index guards.",
+        "outputs": [
+          "Copy-ready Apps Script code",
+          "Setup steps (Extensions > Apps Script)",
+          "Trigger type summary",
+          "Column index reference"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-09",
+      "slug": "google-sheets-url-export-link-generator",
+      "title": "Google Sheets Direct PDF, CSV & XLSX Export URL Generator",
+      "category": "google-sheets",
+      "search_query": "google sheets direct download pdf csv xlsx url generator",
+      "spec": {
+        "inputs": [
+          "Google Sheets share URL",
+          "Export format (PDF, CSV, XLSX, TSV)",
+          "Optional sheet gid & cell range",
+          "PDF orientation, gridlines & fit-to-width"
+        ],
+        "presets": [
+          "Landscape PDF Without Gridlines",
+          "Single Tab CSV Download",
+          "Full Workbook XLSX Link",
+          "Specific Range PDF Export"
+        ],
+        "calculation_logic": "Parse spreadsheet ID and optional #gid= from pasted URL, then assemble clean /export?format=... query parameters with clickable copy output.",
+        "outputs": [
+          "Direct download URL",
+          "Parsed Sheet ID & GID",
+          "Query parameter breakdown",
+          "Sharing permission checklist"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-10",
+      "slug": "google-sheets-cell-limit-workbook-estimator",
+      "title": "Google Sheets 10 Million Cell Limit & Performance Estimator",
+      "category": "google-sheets",
+      "search_query": "google sheets 10 million cell limit calculator performance check",
+      "spec": {
+        "inputs": [
+          "Number of tabs/sheets",
+          "Average rows & columns per tab",
+          "Number of IMPORTRANGE / volatile formulas (NOW, TODAY, RAND)",
+          "Array formula count"
+        ],
+        "presets": [
+          "Medium CRM Sheet (5 tabs)",
+          "Heavy Analytics Workbook (20 tabs)",
+          "Near-Limit Log Archive (500k rows)"
+        ],
+        "calculation_logic": "Calculate total allocated cells vs Google Sheets' 10,000,000 cell cap, percent capacity used, and performance risk score with optimization tips.",
+        "outputs": [
+          "Total cells & % of 10M cap",
+          "Remaining rows available",
+          "Recalculation risk rating",
+          "Trimming recommendations"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-11",
+      "slug": "google-sheets-vlookup-to-xlookup-migrator",
+      "title": "Google Sheets VLOOKUP to XLOOKUP & INDEX MATCH Migrator",
+      "category": "google-sheets",
+      "search_query": "google sheets convert vlookup to xlookup formula online",
+      "spec": {
+        "inputs": [
+          "Existing VLOOKUP formula",
+          "Custom not-found fallback text",
+          "Target output (XLOOKUP or INDEX/MATCH)"
+        ],
+        "presets": [
+          "Basic Exact VLOOKUP",
+          "IFERROR(VLOOKUP(...)) Cleanup",
+          "Cross-Tab Sheet Lookup"
+        ],
+        "calculation_logic": "Parse VLOOKUP arguments, compute exact return column range from col_index_num, unwrap IFERROR into XLOOKUP's missing_value argument, and show both XLOOKUP and INDEX/MATCH.",
+        "outputs": [
+          "Converted XLOOKUP formula",
+          "Alternative INDEX/MATCH formula",
+          "Parsed argument table",
+          "Edge-case warnings"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sheets-12",
+      "slug": "google-sheets-date-epoch-timezone-converter",
+      "title": "Google Sheets Unix Timestamp & Timezone Formula Generator",
+      "category": "google-sheets",
+      "search_query": "google sheets convert unix timestamp to date timezone formula",
+      "spec": {
+        "inputs": [
+          "Sample Unix timestamp (seconds or ms)",
+          "Cell reference (e.g. A2)",
+          "UTC offset in hours (-12 to +14)",
+          "Output format preference"
+        ],
+        "presets": [
+          "Unix Seconds to UTC Date",
+          "Unix Milliseconds to EST (-5)",
+          "Current Time to MSK (+3)",
+          "ISO-8601 String Parser"
+        ],
+        "calculation_logic": "Compute exact converted human date live from sample Unix timestamp and output copy-ready =(A2/86400)+DATE(1970,1,1)+(offset/24) Google Sheets formulas.",
+        "outputs": [
+          "Live converted UTC & local timestamp",
+          "Copy-ready Google Sheets formula",
+          "Number format string",
+          "Seconds vs milliseconds check"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-01",
+      "slug": "sql-formatter-beautifier-explain-helper",
+      "title": "SQL Formatter, Beautifier & Query Clause Inspector",
+      "category": "sql-regex",
+      "search_query": "sql formatter beautifier online clause inspector no login",
+      "spec": {
+        "inputs": [
+          "Raw SQL query textarea",
+          "SQL dialect (PostgreSQL, MySQL, SQL Server, SQLite)",
+          "Keyword case (UPPER / lower) & indent size (2 / 4 spaces)"
+        ],
+        "presets": [
+          "Multi-JOIN Analytics Query",
+          "CTE + Window Function Query",
+          "GROUP BY + HAVING Report",
+          "Messy One-Line SELECT"
+        ],
+        "calculation_logic": "Tokenize and pretty-print SQL clauses (WITH, SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT) with clean indentation, plus extract referenced tables, JOIN count, and index/performance hints.",
+        "outputs": [
+          "Formatted copy-ready SQL",
+          "Detected tables & JOIN count",
+          "Clause checklist",
+          "Basic query optimization hints"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-02",
+      "slug": "regex-tester-live-cheat-sheet",
+      "title": "Live Regex Tester, Match Highlighter & Pattern Cheat Sheet",
+      "category": "sql-regex",
+      "search_query": "online regex tester cheat sheet javascript match groups",
+      "spec": {
+        "inputs": [
+          "Regular expression pattern input",
+          "Flags checkboxes (g, i, m, s)",
+          "Test text textarea",
+          "Common pattern presets"
+        ],
+        "presets": [
+          "Extract Emails",
+          "Match IPv4 Addresses",
+          "Parse ISO Dates (YYYY-MM-DD)",
+          "Extract URLs & Domains"
+        ],
+        "calculation_logic": "Compile RegExp safely inside try/catch with empty-match loop protection, highlight all matches, list capture groups, and explain tokens in the pattern.",
+        "outputs": [
+          "Highlighted match preview",
+          "Match count & capture group table",
+          "Token explanation list",
+          "Copy JS/Python/SQL snippet"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-03",
+      "slug": "sql-in-clause-list-formatter",
+      "title": "SQL IN (...) Clause & VALUES List Generator",
+      "category": "sql-regex",
+      "search_query": "sql in clause generator convert list to sql values",
+      "spec": {
+        "inputs": [
+          "Raw list of IDs/emails/SKUs (newline/comma separated)",
+          "Quote style (single quotes, numeric unquoted, double quotes)",
+          "Batch chunk size (e.g. 500 or 1000 for Oracle/SQL Server)",
+          "Deduplicate & trim options"
+        ],
+        "presets": [
+          "String SKUs -> IN ('A','B')",
+          "Numeric IDs -> IN (101, 102)",
+          "Chunked 1000-Item Oracle Batches",
+          "INSERT VALUES Tuple List"
+        ],
+        "calculation_logic": "Clean input items, escape internal single quotes (' -> ''), deduplicate, chunk into safe SQL batches, and generate copy-ready IN (...) or VALUES lists.",
+        "outputs": [
+          "Copy-ready SQL IN clause",
+          "Clean item count & duplicates removed",
+          "Batch count summary",
+          "Escaped-quote safety note"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-04",
+      "slug": "sql-join-visualizer-query-builder",
+      "title": "SQL JOIN Type Selector & Query Builder (INNER, LEFT, FULL, ANTI)",
+      "category": "sql-regex",
+      "search_query": "sql join query builder inner left right full anti join",
+      "spec": {
+        "inputs": [
+          "Left table & alias + join key",
+          "Right table & alias + join key",
+          "JOIN type selector (INNER, LEFT, LEFT ANTI, FULL OUTER, CROSS)",
+          "Columns to select"
+        ],
+        "presets": [
+          "Orders LEFT JOIN Customers",
+          "Find Orphan Rows (LEFT ANTI JOIN)",
+          "Strict Match (INNER JOIN)",
+          "Full Reconciliation (FULL OUTER)"
+        ],
+        "calculation_logic": "Generate dialect-safe SQL JOIN statements with clear set-diagram counts explaining which rows match and how NULLs behave.",
+        "outputs": [
+          "Copy-ready SQL JOIN query",
+          "Row inclusion summary",
+          "Sample result preview table",
+          "NULL-safety tip"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-05",
+      "slug": "sql-window-function-query-builder",
+      "title": "SQL Window Function Builder (ROW_NUMBER, RANK, LAG, Running Total)",
+      "category": "sql-regex",
+      "search_query": "sql window function generator row_number partition by running total",
+      "spec": {
+        "inputs": [
+          "Window function (ROW_NUMBER, DENSE_RANK, SUM running total, LAG, LEAD, NTILE)",
+          "Table name & value column",
+          "PARTITION BY column(s)",
+          "ORDER BY column & direction"
+        ],
+        "presets": [
+          "Deduplicate Latest Row (ROW_NUMBER)",
+          "Cumulative Revenue Running Total",
+          "Month-over-Month Delta (LAG)",
+          "Top 3 Per Category (DENSE_RANK)"
+        ],
+        "calculation_logic": "Build clean CTE-wrapped SQL window queries using OVER (PARTITION BY ... ORDER BY ...) with clear frame clause explanations.",
+        "outputs": [
+          "Copy-ready CTE + Window SQL",
+          "Clause breakdown",
+          "ROW_NUMBER vs RANK vs DENSE_RANK note",
+          "Index recommendation"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-06",
+      "slug": "sql-create-table-from-csv-json",
+      "title": "CSV / JSON to SQL CREATE TABLE & INSERT Generator",
+      "category": "sql-regex",
+      "search_query": "csv json to sql create table generator postgresql mysql sqlite",
+      "spec": {
+        "inputs": [
+          "Sample CSV or JSON array input",
+          "Target table name",
+          "SQL dialect (PostgreSQL, MySQL, SQLite, SQL Server)",
+          "Include sample INSERT statements toggle"
+        ],
+        "presets": [
+          "E-commerce Orders CSV",
+          "User Events JSON Array",
+          "Product Catalog CSV"
+        ],
+        "calculation_logic": "Infer column names, nullability, and SQL data types (INTEGER, NUMERIC, BOOLEAN, TIMESTAMP, TEXT/VARCHAR) from sample rows and emit clean DDL + INSERT SQL.",
+        "outputs": [
+          "Copy-ready CREATE TABLE SQL",
+          "Optional INSERT statements",
+          "Inferred column types table",
+          "Row & column counts"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-07",
+      "slug": "regex-glob-to-regex-converter",
+      "title": "Glob Wildcard to Regular Expression Converter",
+      "category": "sql-regex",
+      "search_query": "convert glob pattern to regex online wildcard translator",
+      "spec": {
+        "inputs": [
+          "Glob pattern (e.g. src/**/*.ts, report_202?.csv)",
+          "Test file paths list (one per line)",
+          "Case sensitivity & full-string anchor toggles"
+        ],
+        "presets": [
+          "Match Nested TypeScript Files (**/*.ts)",
+          "Single-Char Wildcard (log_202?.txt)",
+          "Character Set (img_[0-9].png)",
+          "Exclude Pattern Preview"
+        ],
+        "calculation_logic": "Translate glob syntax (*, **, ?, [abc], {a,b}) into exact anchored regex and live-test against sample file paths.",
+        "outputs": [
+          "Generated Regular Expression",
+          "Live path match/miss table",
+          "Matched count",
+          "JS & Python regex literal"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-08",
+      "slug": "sql-date-range-filter-builder",
+      "title": "SQL Date & Timestamp Filter Generator (PostgreSQL, MySQL, T-SQL)",
+      "category": "sql-regex",
+      "search_query": "sql date range query generator last 30 days sargable index",
+      "spec": {
+        "inputs": [
+          "Date/timestamp column name",
+          "Date range preset (Today, Yesterday, Last 7d, Last 30d, Current Month, Previous Month, Custom)",
+          "SQL dialect (PostgreSQL, MySQL, SQL Server, SQLite, BigQuery)"
+        ],
+        "presets": [
+          "PostgreSQL Last 30 Days (Index-Safe)",
+          "MySQL Current Month",
+          "SQL Server Previous Month",
+          "BigQuery Rolling 7 Days"
+        ],
+        "calculation_logic": "Produce index-friendly (SARGable) half-open date predicates (>= start AND < end) without wrapping the column in DATE() functions.",
+        "outputs": [
+          "Copy-ready SARGable WHERE clause",
+          "Dialect syntax comparison",
+          "Why SARGable matters note",
+          "Exact UTC/local date preview"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-09",
+      "slug": "regex-string-escape-unescape-tool",
+      "title": "Regex Special Character Escaper & Literal Builder",
+      "category": "sql-regex",
+      "search_query": "regex escape string online special characters literal",
+      "spec": {
+        "inputs": [
+          "Raw literal text (URL, file path, formula, price)",
+          "Target flavor (JavaScript, Python, PCRE/SQL, RE2/Google Sheets)",
+          "Word boundary / anchor wrappers"
+        ],
+        "presets": [
+          "Windows File Path (C:\\Users\\Docs)",
+          "URL with Query Params",
+          "Price with Dollar Sign ($19.99)",
+          "Excel Formula (=SUM(A1:A10))"
+        ],
+        "calculation_logic": "Escape all regex metacharacters cleanly, show exactly which characters were escaped, and test the resulting regex against the original string.",
+        "outputs": [
+          "Escaped regex literal",
+          "Language-ready snippet",
+          "Escaped characters count",
+          "Self-match verification"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-10",
+      "slug": "sql-case-when-pivot-builder",
+      "title": "SQL CASE WHEN Bucketing & Conditional Pivot Builder",
+      "category": "sql-regex",
+      "search_query": "sql case when generator conditional aggregation pivot",
+      "spec": {
+        "inputs": [
+          "Source column name",
+          "Mode (Value Buckets / Conditional Pivot SUM)",
+          "Threshold or category rows (condition -> label)",
+          "ELSE fallback value"
+        ],
+        "presets": [
+          "Revenue Tiers (Small/Mid/Enterprise)",
+          "Status Pivot Columns (Paid/Pending/Refunded)",
+          "Age Group Buckets",
+          "NULL to Default Coalesce"
+        ],
+        "calculation_logic": "Build clean, aligned SQL CASE WHEN ... THEN ... ELSE ... END expressions and conditional SUM(CASE WHEN ...) pivot columns.",
+        "outputs": [
+          "Copy-ready CASE WHEN SQL",
+          "Conditional COUNT/SUM pivot snippet",
+          "Branch count",
+          "NULL handling reminder"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-11",
+      "slug": "json-path-csv-inspector-formatter",
+      "title": "JSON & CSV Pretty Formatter, Validator & Path Inspector",
+      "category": "sql-regex",
+      "search_query": "json formatter validator csv inspector online client side",
+      "spec": {
+        "inputs": [
+          "JSON or CSV input textarea",
+          "Mode (Format JSON, Minify JSON, JSON to CSV, CSV to JSON)",
+          "Indent spaces (2 or 4)"
+        ],
+        "presets": [
+          "Nested API Response JSON",
+          "Flat Records Array -> CSV",
+          "Messy CSV -> Clean JSON",
+          "Invalid JSON Error Check"
+        ],
+        "calculation_logic": "Parse, validate, pretty-print, minify, and convert between JSON and CSV 100% locally in the browser with clear line/position error feedback and key statistics.",
+        "outputs": [
+          "Formatted / converted output",
+          "Keys, depth & row counts",
+          "Validation status alert",
+          "1-click copy & download"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-sql-12",
+      "slug": "sql-index-column-order-advisor",
+      "title": "SQL Composite Index Column Order & Selectivity Helper",
+      "category": "sql-regex",
+      "search_query": "sql composite index column order calculator equality range sort",
+      "spec": {
+        "inputs": [
+          "WHERE equality (=) columns",
+          "WHERE range (>, <, BETWEEN, LIKE) column",
+          "ORDER BY column(s)",
+          "SELECT covering columns (INCLUDE)"
+        ],
+        "presets": [
+          "Multi-Tenant Orders Lookup",
+          "User Feed Pagination (Equality + Date Range)",
+          "Analytics Covering Index"
+        ],
+        "calculation_logic": "Apply the Equality -> Sort -> Range (ESR) indexing rule to generate recommended CREATE INDEX statements for PostgreSQL, MySQL, and SQL Server.",
+        "outputs": [
+          "Recommended CREATE INDEX DDL",
+          "ESR rule column order breakdown",
+          "Covering INCLUDE suggestion",
+          "Common pitfalls list"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-01",
+      "slug": "cron-expression-builder-explainer",
+      "title": "Cron Expression Builder, Human Explainer & Next Run Simulator",
+      "category": "dev-tools",
+      "search_query": "cron expression generator explainer next run times online",
+      "spec": {
+        "inputs": [
+          "Minute, Hour, Day-of-Month, Month, Day-of-Week fields",
+          "Raw 5-field cron input box",
+          "Timezone label (UTC / Local)"
+        ],
+        "presets": [
+          "Every 15 Minutes (*/15 * * * *)",
+          "Daily Off-Peak (17 12 * * *)",
+          "Weekdays at 09:00 (0 9 * * 1-5)",
+          "First of Every Month (0 0 1 * *)"
+        ],
+        "calculation_logic": "Parse 5-field standard cron expressions, translate them into plain English, and compute the exact next 5 matching run timestamps client-side.",
+        "outputs": [
+          "Copy-ready 5-field cron expression",
+          "Plain-English schedule description",
+          "Next 5 execution timestamps",
+          "GitHub Actions YAML snippet"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-02",
+      "slug": "chmod-linux-permissions-calculator",
+      "title": "Linux chmod Permissions Calculator (Numeric 755 & Symbolic rwxr-xr-x)",
+      "category": "dev-tools",
+      "search_query": "chmod calculator 755 644 rwxr-xr-x linux permissions",
+      "spec": {
+        "inputs": [
+          "3x3 checkboxes for Owner/Group/Public × Read/Write/Execute",
+          "Special bits (Setuid, Setgid, Sticky)",
+          "Target path input & recursive (-R) toggle"
+        ],
+        "presets": [
+          "755 Standard Directory / Script",
+          "644 Standard File",
+          "600 Private SSH Key",
+          "700 Private Folder"
+        ],
+        "calculation_logic": "Synchronize checkboxes, 3/4-digit octal value, and symbolic string (-rwxr-xr-x) bidirectionally and emit ready-to-copy chmod commands with security warnings for 777.",
+        "outputs": [
+          "Octal value (e.g. 0755)",
+          "Symbolic notation (rwxr-xr-x)",
+          "Copy-ready chmod command",
+          "Security safety rating"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-03",
+      "slug": "powershell-one-liner-command-builder",
+      "title": "Safe PowerShell One-Liner Builder (Files, Processes, Ports & Logs)",
+      "category": "dev-tools",
+      "search_query": "powershell one liner generator find files ports processes",
+      "spec": {
+        "inputs": [
+          "Task template (Find large files, Check port owner, Search text in files, List top CPU processes, Clean old files dry-run)",
+          "Target folder / port / search pattern",
+          "Limit count & -WhatIf safe preview toggle"
+        ],
+        "presets": [
+          "Find Top 20 Largest Files",
+          "Find Process Using Port 8080",
+          "Search String Across *.log Files",
+          "Preview Files Older Than 30 Days (-WhatIf)"
+        ],
+        "calculation_logic": "Build idiomatic, safe PowerShell 5.1/7+ pipelines using Get-ChildItem, Select-String, Get-NetTCPConnection, and Sort-Object with -WhatIf protection on destructive ops.",
+        "outputs": [
+          "Copy-ready PowerShell command",
+          "Pipeline stage explanation",
+          "PS 5.1 & PS 7 compatibility note",
+          "Dry-run safety badge"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-04",
+      "slug": "git-undo-reset-command-builder",
+      "title": "Safe Git Undo, Reset, Revert & Branch Cleanup Command Builder",
+      "category": "dev-tools",
+      "search_query": "git undo commit reset revert command generator safe",
+      "spec": {
+        "inputs": [
+          "Scenario selector (Undo last commit keep changes, Unstage file, Discard uncommitted file, Revert pushed commit, Rename branch, Squash last N commits)",
+          "Target file / branch / commit count",
+          "Already pushed to remote? toggle"
+        ],
+        "presets": [
+          "Undo Last Local Commit (Soft Reset)",
+          "Safely Revert Pushed Commit",
+          "Unstage Accidentally Added File",
+          "Delete Merged Local & Remote Branch"
+        ],
+        "calculation_logic": "Select the safest Git command sequence based on whether commits were pushed, preventing force-push data loss on shared branches.",
+        "outputs": [
+          "Copy-ready Git commands",
+          "Safety level (Non-destructive vs Rewrites history)",
+          "Step-by-step effect",
+          "Recovery tip (git reflog)"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-05",
+      "slug": "curl-to-powershell-fetch-converter",
+      "title": "cURL Command Builder & PowerShell Invoke-RestMethod / JS fetch Converter",
+      "category": "dev-tools",
+      "search_query": "curl command builder convert curl to powershell fetch",
+      "spec": {
+        "inputs": [
+          "HTTP method (GET, POST, PUT, DELETE)",
+          "Endpoint URL",
+          "Headers (Authorization, Content-Type)",
+          "JSON request body"
+        ],
+        "presets": [
+          "JSON POST API Request",
+          "Bearer Token Authenticated GET",
+          "Health Check Headers Only (HEAD)",
+          "Webhook POST Payload"
+        ],
+        "calculation_logic": "Generate equivalent copy-ready commands simultaneously for Bash cURL, Windows PowerShell Invoke-RestMethod, and JavaScript fetch().",
+        "outputs": [
+          "Bash cURL command",
+          "PowerShell Invoke-RestMethod",
+          "JavaScript fetch() snippet",
+          "Escaping & quoting notes"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-06",
+      "slug": "ssh-config-keygen-command-builder",
+      "title": "SSH Keygen, Config & Port Forwarding Tunnel Builder",
+      "category": "dev-tools",
+      "search_query": "ssh config generator ed25519 keygen port forwarding tunnel",
+      "spec": {
+        "inputs": [
+          "Host alias, HostName/IP, User, Port",
+          "Key path (~/.ssh/id_ed25519)",
+          "Optional local/remote port forward (-L / -R)"
+        ],
+        "presets": [
+          "Standard Linux VPS Host",
+          "GitHub Ed25519 Key Setup",
+          "Local DB Tunnel (-L 5432)",
+          "Bastion ProxyJump Config"
+        ],
+        "calculation_logic": "Build clean ~/.ssh/config stanzas, ssh-keygen -t ed25519 commands, and one-line SSH tunnel commands with chmod 600 reminders.",
+        "outputs": [
+          "~/.ssh/config block",
+          "ssh-keygen command",
+          "Quick connect / tunnel command",
+          "Permission checklist (600/700)"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-07",
+      "slug": "tar-zip-archive-command-builder",
+      "title": "Linux tar, gzip & PowerShell Compress-Archive Command Builder",
+      "category": "dev-tools",
+      "search_query": "tar command generator create extract exclude linux archive",
+      "spec": {
+        "inputs": [
+          "Action (Create archive, Extract archive, List contents)",
+          "Compression (tar.gz, tar.xz, zip)",
+          "Archive filename, target folder & exclude patterns"
+        ],
+        "presets": [
+          "Create .tar.gz Excluding node_modules",
+          "Extract .tar.gz Into Folder",
+          "List Archive Without Extracting",
+          "Windows PowerShell Zip"
+        ],
+        "calculation_logic": "Construct exact tar flags (-czvf, -xzvf, -tzvf, --exclude) and PowerShell equivalents with flag-by-flag meanings.",
+        "outputs": [
+          "Copy-ready Linux tar command",
+          "PowerShell equivalent",
+          "Flag breakdown (-c -z -v -f)",
+          "Path safety tip"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-08",
+      "slug": "base64-url-jwt-decoder-inspector",
+      "title": "Base64, URL Encoder/Decoder & Offline JWT Payload Inspector",
+      "category": "dev-tools",
+      "search_query": "base64 url encode decode jwt decoder offline client side",
+      "spec": {
+        "inputs": [
+          "Mode tabs (Base64, URL Encode/Decode, JWT Inspector)",
+          "Input text / encoded string / JWT token"
+        ],
+        "presets": [
+          "Decode Sample JWT Header & Claims",
+          "Encode UTF-8 Text to Base64",
+          "Decode Messy Query String URL"
+        ],
+        "calculation_logic": "Perform UTF-8 safe Base64 and URL encoding/decoding, or split & decode JWT header/payload locally with expiration (exp) countdown — zero network calls.",
+        "outputs": [
+          "Decoded/encoded result",
+          "JWT header & payload JSON",
+          "Token expiration status",
+          "100% offline privacy badge"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-09",
+      "slug": "http-status-code-lookup-reference",
+      "title": "HTTP Status Code Quick Lookup & Troubleshooting Finder",
+      "category": "dev-tools",
+      "search_query": "http status code lookup 401 403 429 502 504 meanings",
+      "spec": {
+        "inputs": [
+          "Search box by code (e.g. 429, 502) or keyword (cors, timeout, redirect)",
+          "Class filter buttons (All, 2xx, 3xx, 4xx, 5xx)"
+        ],
+        "presets": [
+          "4xx Client & Auth Errors",
+          "5xx Gateway & Origin Errors",
+          "3xx Redirects (301 vs 302 vs 308)",
+          "Rate Limiting (429)"
+        ],
+        "calculation_logic": "Filter curated HTTP status reference instantly showing exact meaning, whether retryable, cache behavior, and top debugging steps.",
+        "outputs": [
+          "Filtered matching status table",
+          "Retry & cache guidance",
+          "Quick fix checklist",
+          "Count of matching codes"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-10",
+      "slug": "docker-compose-run-command-converter",
+      "title": "Docker Run Command to docker-compose.yml Converter",
+      "category": "dev-tools",
+      "search_query": "docker run to docker compose converter yaml generator",
+      "spec": {
+        "inputs": [
+          "docker run command input (image, -p ports, -e env, -v volumes, --name, --restart)",
+          "Service name & restart policy"
+        ],
+        "presets": [
+          "PostgreSQL Container",
+          "Nginx Reverse Proxy",
+          "Redis Cache with Volume",
+          "Node App with Env Vars"
+        ],
+        "calculation_logic": "Parse common docker run flags (-p, -e, -v, --name, --restart, -d, --network) and emit clean, indented docker-compose.yml YAML.",
+        "outputs": [
+          "Copy-ready docker-compose.yml",
+          "Parsed ports/volumes/env summary",
+          "Restart policy note",
+          "docker compose up -d command"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-11",
+      "slug": "vs-code-settings-json-snippet-builder",
+      "title": "VS Code settings.json & Code Snippet Generator",
+      "category": "dev-tools",
+      "search_query": "vscode settings json generator custom user snippet builder",
+      "spec": {
+        "inputs": [
+          "Mode (Clean Dev settings.json / Custom Snippet JSON)",
+          "Checkboxes (Format on save, Trim trailing whitespace, Tab size, Minimap, Auto-save, Word wrap)",
+          "Snippet prefix, description & body"
+        ],
+        "presets": [
+          "Minimalist Python/JS Setup",
+          "Format-on-Save + 2-Space Indent",
+          "Custom Console/Log Snippet"
+        ],
+        "calculation_logic": "Generate valid, properly escaped VS Code settings.json or language snippet JSON ready to paste into Command Palette > Preferences.",
+        "outputs": [
+          "Copy-ready JSON block",
+          "Where to paste instructions",
+          "Enabled options count",
+          "JSON validity badge"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-dev-12",
+      "slug": "unix-epoch-iso8601-timestamp-converter",
+      "title": "Unix Epoch, ISO-8601 & Multi-Timezone Timestamp Converter",
+      "category": "dev-tools",
+      "search_query": "unix timestamp converter iso 8601 utc local timezone",
+      "spec": {
+        "inputs": [
+          "Epoch seconds/ms OR ISO-8601 date string",
+          "Timezone selector (UTC, New York, London, Berlin, Moscow, Tokyo)"
+        ],
+        "presets": [
+          "Current Timestamp (Now)",
+          "Start of Today UTC",
+          "Milliseconds Epoch Sample",
+          "ISO-8601 with Offset"
+        ],
+        "calculation_logic": "Convert bidirectionally between Unix seconds, Unix milliseconds, ISO-8601, RFC 2822 (RSS), and human-readable target timezone strings.",
+        "outputs": [
+          "Unix seconds & milliseconds",
+          "ISO-8601 & RFC 2822 formats",
+          "Selected timezone display",
+          "Relative time delta"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-11",
+      "slug": "excel-index-match-formula-builder",
+      "title": "Excel INDEX MATCH & Two-Way Matrix Formula Builder",
+      "category": "excel",
+      "search_query": "excel index match formula generator two way lookup",
+      "spec": {
+        "inputs": [
+          "Lookup value cell (e.g. A2)",
+          "Lookup column range & return column range",
+          "Optional horizontal header lookup for 2D matrix",
+          "IFERROR fallback text"
+        ],
+        "presets": [
+          "Classic Left Lookup",
+          "2D Row + Column Matrix",
+          "Multi-Criteria INDEX MATCH",
+          "IFERROR Clean Fallback"
+        ],
+        "calculation_logic": "Generate exact =INDEX(return_range, MATCH(lookup_val, lookup_range, 0)) and 2D matrix formulas with proper $ absolute range anchors.",
+        "outputs": [
+          "Copy-ready INDEX MATCH formula",
+          "2D matrix syntax",
+          "Absolute $ lock explanation",
+          "XLOOKUP modern equivalent"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-12",
+      "slug": "excel-pivot-table-calculated-field-helper",
+      "title": "Excel Pivot Table & DAX Measure Formula Helper",
+      "category": "excel",
+      "search_query": "excel pivot table calculated field gross margin formula helper",
+      "spec": {
+        "inputs": [
+          "KPI template (Gross Margin %, YoY Growth %, Weighted Avg, Conversion Rate, Variance %)",
+          "Revenue/Numerator field name",
+          "Cost/Denominator field name"
+        ],
+        "presets": [
+          "Gross Margin %",
+          "Year-over-Year Growth %",
+          "Order Conversion Rate %",
+          "Budget vs Actual Variance %"
+        ],
+        "calculation_logic": "Generate safe Pivot Table Calculated Field formulas (quoting field names with spaces) plus equivalent Power Pivot DAX DIVIDE() measures.",
+        "outputs": [
+          "Pivot Calculated Field formula",
+          "Power Pivot DAX DIVIDE() measure",
+          "Zero-division safety tip",
+          "Formatting string (0.0%)"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-13",
+      "slug": "excel-conditional-formatting-formula-builder",
+      "title": "Excel Conditional Formatting Custom Formula Builder",
+      "category": "excel",
+      "search_query": "excel conditional formatting custom formula highlight entire row",
+      "spec": {
+        "inputs": [
+          "Applies-to range (e.g. $A$2:$H$500)",
+          "Trigger column letter",
+          "Condition (text equals, greater than, overdue date, duplicate, blank)",
+          "Comparison value"
+        ],
+        "presets": [
+          "Highlight Entire Row by Status",
+          "Flag Past Due Dates",
+          "Spot Duplicate IDs (COUNTIF)",
+          "Highlight Top 10% Values"
+        ],
+        "calculation_logic": "Build exact mixed-reference Excel conditional formatting rules (=$E2=\"Overdue\") and verify row/column $ anchor locks.",
+        "outputs": [
+          "Copy-ready Excel rule formula",
+          "Applies-to range string",
+          "Anchor lock breakdown",
+          "Rule priority tips"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-14",
+      "slug": "excel-custom-number-format-builder",
+      "title": "Excel Custom Number Format Code Builder (K/M, Currency, Signs)",
+      "category": "excel",
+      "search_query": "excel custom number format builder thousands millions k m",
+      "spec": {
+        "inputs": [
+          "Sample numeric value (e.g. 1254300)",
+          "Display scale (Exact, Thousands K, Millions M, Billions B)",
+          "Currency symbol, decimals & negative display (minus, red, parentheses)",
+          "Zero display (0, dash, hide)"
+        ],
+        "presets": [
+          "Millions with Currency ($1.3M)",
+          "Accounting Parentheses & Dash Zero",
+          "Positive/Negative Color Coding",
+          "Thousands K Compact (125K)"
+        ],
+        "calculation_logic": "Construct 4-section Excel custom format strings (positive;negative;zero;text) and live-preview how positive, negative, and zero values render.",
+        "outputs": [
+          "Copy-ready Excel format code",
+          "Live preview (pos / neg / zero)",
+          "4-section breakdown",
+          "Shortcut (Ctrl+1) note"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-15",
+      "slug": "excel-networkdays-business-deadline-calculator",
+      "title": "Excel Business Days & Project Deadline Calculator (NETWORKDAYS)",
+      "category": "excel",
+      "search_query": "excel networkdays workday calculator business days formula",
+      "spec": {
+        "inputs": [
+          "Start date & End date OR Start date + working days count",
+          "Weekend schedule (Sat/Sun, Fri/Sat, Sun only)",
+          "Optional holiday dates count"
+        ],
+        "presets": [
+          "10 Business Days Deadline",
+          "Q1 Working Days Count",
+          "International Fri-Sat Weekend"
+        ],
+        "calculation_logic": "Compute exact working days or end deadline live in JS and output copy-ready =NETWORKDAYS.INTL() and =WORKDAY.INTL() Excel formulas.",
+        "outputs": [
+          "Calculated business days / deadline",
+          "Copy-ready NETWORKDAYS.INTL formula",
+          "Copy-ready WORKDAY.INTL formula",
+          "Weekend code reference"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-16",
+      "slug": "excel-if-and-or-switch-formula-builder",
+      "title": "Excel IF, AND, OR & SWITCH Logic Formula Builder",
+      "category": "excel",
+      "search_query": "excel if and or switch formula generator multiple conditions",
+      "spec": {
+        "inputs": [
+          "Mode (IF + AND/OR, Tiered IFS, Exact SWITCH)",
+          "Cell reference & 2-4 condition/output rows",
+          "Fallback value"
+        ],
+        "presets": [
+          "Pass/Fail with 2 Criteria (IF+AND)",
+          "Discount Tiers (IFS)",
+          "Department Code Map (SWITCH)",
+          "Blank-Safe Wrapper"
+        ],
+        "calculation_logic": "Build properly parenthesized, blank-safe Excel logical formulas with live test evaluation on sample cell input.",
+        "outputs": [
+          "Copy-ready Excel formula",
+          "Live test evaluation result",
+          "Parenthesis balance check",
+          "Excel version compatibility"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-17",
+      "slug": "excel-table-structured-reference-converter",
+      "title": "Excel A1 Range to Structured Table Reference Converter",
+      "category": "excel",
+      "search_query": "excel structured table reference syntax converter @column",
+      "spec": {
+        "inputs": [
+          "Table name (e.g. tblSales)",
+          "Column header names",
+          "Formula pattern (Same-row calc, Column SUMIFS, XLOOKUP on Table)"
+        ],
+        "presets": [
+          "Same-Row Margin ([@Price]-[@Cost])",
+          "Table SUMIFS by Region",
+          "XLOOKUP Across Two Tables"
+        ],
+        "calculation_logic": "Convert standard A1 formulas into clean Excel Table structured references (tblSales[Amount], [@Status]) with automatic bracket escaping for special chars.",
+        "outputs": [
+          "Structured reference formula",
+          "Standard A1 equivalent",
+          "Special-character escaping note",
+          "Ctrl+T quick tip"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-excel-18",
+      "slug": "excel-formula-auditor-parenthesis-checker",
+      "title": "Excel Formula Parenthesis Matcher & Indentation Formatter",
+      "category": "excel",
+      "search_query": "excel formula formatter parenthesis checker pretty print",
+      "spec": {
+        "inputs": [
+          "Complex nested Excel formula input",
+          "Indent style (2 or 4 spaces)"
+        ],
+        "presets": [
+          "Deep Nested IF Formula",
+          "LET + XLOOKUP + FILTER",
+          "INDEX MATCH with Multiple Criteria"
+        ],
+        "calculation_logic": "Check balanced parentheses and string quotes in any Excel formula, highlight mismatches by position, and pretty-print nested functions across readable indented lines.",
+        "outputs": [
+          "Formatted indented formula",
+          "Parenthesis & quote balance check",
+          "Nesting depth & function list",
+          "Minified single-line copy"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-11",
+      "slug": "windows-11-error-code-decoder",
+      "title": "Windows 11 Update & System Error Code Decoder (Hex to Fix)",
+      "category": "windows-11",
+      "search_query": "windows 11 error code lookup 0x80070005 0x800f081f fix",
+      "spec": {
+        "inputs": [
+          "Hex error code search input (e.g. 0x80070005, 0x800f081f, 0x80070002)",
+          "Category filter (Windows Update, Activation, Store, BSOD)"
+        ],
+        "presets": [
+          "0x80070005 Access Denied",
+          "0x800f081f Missing Source Files",
+          "0x80070002 Missing Update Files",
+          "0x80240034 Update Interrupted"
+        ],
+        "calculation_logic": "Decode common Windows 11 hex HRESULT & NTSTATUS codes into human meaning, likely root cause, and copy-ready PowerShell/CMD remediation commands.",
+        "outputs": [
+          "Decoded meaning & category",
+          "Top root causes",
+          "Copy-ready repair commands",
+          "Safe reboot advice"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-12",
+      "slug": "windows-11-firewall-netsh-rule-builder",
+      "title": "Windows 11 Firewall Port Rule Builder (PowerShell & netsh)",
+      "category": "windows-11",
+      "search_query": "windows 11 firewall open port powershell netsh command builder",
+      "spec": {
+        "inputs": [
+          "Rule display name",
+          "Direction (Inbound/Outbound), Action (Allow/Block), Protocol (TCP/UDP)",
+          "Port number(s) & Profile (Private/Domain/Public)"
+        ],
+        "presets": [
+          "Allow Local Dev Server TCP 3000",
+          "Allow RDP TCP 3389 (Private Only)",
+          "Block Outbound App Port",
+          "Remove Existing Rule"
+        ],
+        "calculation_logic": "Generate copy-ready New-NetFirewallRule PowerShell commands and legacy netsh advfirewall equivalents with safe profile scoping warnings.",
+        "outputs": [
+          "PowerShell New-NetFirewallRule",
+          "CMD netsh command",
+          "Remove-NetFirewallRule cleanup",
+          "Security scope warning"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-13",
+      "slug": "windows-11-dns-latency-config-builder",
+      "title": "Windows 11 Custom DNS & DoH PowerShell Configurator",
+      "category": "windows-11",
+      "search_query": "windows 11 set dns powershell cloudflare google quad9 doh",
+      "spec": {
+        "inputs": [
+          "DNS provider preset (Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9 9.9.9.9, AdGuard, Custom)",
+          "Network adapter alias (e.g. Wi-Fi, Ethernet)",
+          "Include IPv6 & DNS-over-HTTPS toggle"
+        ],
+        "presets": [
+          "Cloudflare 1.1.1.1 + DoH",
+          "Google 8.8.8.8 Fast DNS",
+          "Quad9 Malware Blocking",
+          "Reset Back to DHCP Automatic"
+        ],
+        "calculation_logic": "Generate safe Set-DnsClientServerAddress, Add-DnsClientDohServerAddress, and Clear-DnsClientCache PowerShell scripts plus revert command.",
+        "outputs": [
+          "Copy-ready PowerShell script",
+          "IPv4 & IPv6 addresses",
+          "Revert-to-DHCP command",
+          "Verification nslookup test"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-14",
+      "slug": "windows-11-battery-health-wear-calculator",
+      "title": "Windows 11 Laptop Battery Wear & Health Calculator",
+      "category": "windows-11",
+      "search_query": "windows 11 battery health wear percentage calculator powercfg",
+      "spec": {
+        "inputs": [
+          "Design Capacity (mWh) from powercfg /batteryreport",
+          "Full Charge Capacity (mWh)",
+          "Cycle count & typical daily wattage draw"
+        ],
+        "presets": [
+          "Healthy Laptop (92% health)",
+          "Aging 2-Year Laptop (76% health)",
+          "Replace-Soon Battery (58% health)"
+        ],
+        "calculation_logic": "Calculate exact battery health %, wear %, lost capacity in mWh, estimated runtime at selected wattage, and replacement recommendation alongside powercfg commands.",
+        "outputs": [
+          "Battery health % & wear %",
+          "Estimated runtime hours",
+          "Replacement status rating",
+          "powercfg /batteryreport command"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-15",
+      "slug": "windows-11-wifi-speed-throughput-estimator",
+      "title": "Wi-Fi 6/6E/7 Real-World Throughput & LAN Transfer Calculator",
+      "category": "windows-11",
+      "search_query": "wifi 6 6e real world speed calculator throughput estimator",
+      "spec": {
+        "inputs": [
+          "Wi-Fi standard (Wi-Fi 5, Wi-Fi 6, Wi-Fi 6E, Wi-Fi 7, 1GbE/2.5GbE LAN)",
+          "Channel width (40/80/160 MHz) & Signal quality (Excellent/Good/Fair/Weak)",
+          "File size to transfer (GB)"
+        ],
+        "presets": [
+          "Wi-Fi 6 80MHz Good Signal",
+          "Wi-Fi 6E 160MHz Same Room",
+          "2.5GbE Wired Ethernet",
+          "Transfer 50 GB Game/Backup"
+        ],
+        "calculation_logic": "Estimate realistic TCP throughput (~55-70% of PHY rate depending on signal/protocol overhead), MB/s speed, and exact file transfer duration.",
+        "outputs": [
+          "Estimated real-world Mbps & MB/s",
+          "Transfer time for chosen file",
+          "PHY vs real-world efficiency",
+          "Bottleneck checklist"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-16",
+      "slug": "windows-11-startup-ram-budget-calculator",
+      "title": "Windows 11 RAM Usage & Upgrade Sizing Calculator",
+      "category": "windows-11",
+      "search_query": "how much ram do i need windows 11 calculator",
+      "spec": {
+        "inputs": [
+          "Workload profile (Office/Browser, Developer/Docker, Video Editing, 1440p/4K Gaming)",
+          "Browser tabs count",
+          "Heavy background apps (Teams, Slack, VS Code, VM/WSL2)"
+        ],
+        "presets": [
+          "Office + 30 Chrome Tabs",
+          "Dev + VS Code + Docker/WSL2",
+          "4K Video Editing & AI Local"
+        ],
+        "calculation_logic": "Estimate Windows 11 OS baseline + browser tabs + app memory footprint in GB and recommend optimal total RAM (16/32/64 GB) with headroom percentage.",
+        "outputs": [
+          "Estimated peak RAM (GB)",
+          "Recommended RAM tier",
+          "Free headroom %",
+          "Task Manager check tip"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-17",
+      "slug": "windows-11-env-path-cleaner-formatter",
+      "title": "Windows 11 Environment PATH Deduplicator & Inspector",
+      "category": "windows-11",
+      "search_query": "windows 11 clean path environment variable remove duplicates",
+      "spec": {
+        "inputs": [
+          "Semicolon-separated PATH string input",
+          "Remove duplicates (case-insensitive), trailing slashes & empty entries",
+          "Highlight long paths / length vs 2048-char limit"
+        ],
+        "presets": [
+          "Sample Messy Developer PATH",
+          "Duplicate Node/Python Entries",
+          "Check 2048-Char SetX Limit"
+        ],
+        "calculation_logic": "Split Windows PATH on ';', deduplicate case-insensitively, normalize slashes, report total character length vs Windows limits, and output clean PATH + safe PowerShell update snippet.",
+        "outputs": [
+          "Cleaned semicolon PATH string",
+          "Entries kept vs duplicates removed",
+          "Length vs 2048/32767 limits",
+          "Safe PowerShell backup command"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-win11-18",
+      "slug": "windows-11-symbolic-link-mklink-builder",
+      "title": "Windows 11 Symbolic Link & Junction Builder (mklink & PowerShell)",
+      "category": "windows-11",
+      "search_query": "windows 11 mklink symbolic link junction command generator",
+      "spec": {
+        "inputs": [
+          "Link type (Directory Junction /J, Directory Symlink /D, File Symlink)",
+          "New link path (where shortcut lives)",
+          "Actual target path (where files live)"
+        ],
+        "presets": [
+          "Move Game Folder to D: Drive (/J)",
+          "Sync Config File Symlink",
+          "Share Folder Across Projects (/D)"
+        ],
+        "calculation_logic": "Generate exact CMD mklink and PowerShell New-Item -ItemType commands with automatic path quoting and Admin/Developer Mode requirements.",
+        "outputs": [
+          "Copy-ready CMD mklink command",
+          "PowerShell New-Item equivalent",
+          "Safe remove command (rmdir vs del)",
+          "Admin requirement note"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-11",
+      "slug": "ai-structured-output-rubric-prompt-builder",
+      "title": "AI Evaluation Rubric & Scoring Prompt Builder",
+      "category": "ai-prompts",
+      "search_query": "ai prompt builder scoring rubric evaluation template",
+      "spec": {
+        "inputs": [
+          "Artifact type (Resume, Support Reply, Blog Draft, Code PR, Sales Call)",
+          "3-5 scoring criteria & scale (1-5 or 1-10)",
+          "Require JSON or Markdown table output toggle"
+        ],
+        "presets": [
+          "Resume ATS Audit Rubric",
+          "Customer Support QA Rubric",
+          "Code Review Checklist Rubric"
+        ],
+        "calculation_logic": "Assemble a deterministic, anti-fluff LLM evaluation prompt with explicit scoring anchors, evidence quotes, and structured output format.",
+        "outputs": [
+          "Copy-ready evaluation prompt",
+          "Criteria weight summary",
+          "Estimated prompt tokens",
+          "Anti-bias guardrails included"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-12",
+      "slug": "ai-sql-debugging-prompt-builder",
+      "title": "AI SQL Query Optimization & Debugging Prompt Generator",
+      "category": "ai-prompts",
+      "search_query": "ai prompt generator sql query debugging optimization",
+      "spec": {
+        "inputs": [
+          "SQL dialect (PostgreSQL, MySQL, BigQuery, SQL Server)",
+          "Problem type (Slow query, Wrong row count, Duplicate JOIN rows, Syntax error)",
+          "Table schema / query / error message inputs"
+        ],
+        "presets": [
+          "Fix Duplicate Rows After JOIN",
+          "Speed Up Slow GROUP BY",
+          "Debug PostgreSQL Type Cast Error"
+        ],
+        "calculation_logic": "Structure schema, sample rows, error text, and constraints into a high-signal prompt that prevents AI from inventing fake table columns.",
+        "outputs": [
+          "Copy-ready SQL debug prompt",
+          "Schema completeness checklist",
+          "Estimated token count",
+          "Safety reminder (no production PII)"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-13",
+      "slug": "ai-excel-formula-prompt-generator",
+      "title": "AI Excel & Google Sheets Formula Request Prompt Builder",
+      "category": "ai-prompts",
+      "search_query": "ai prompt builder for excel google sheets formulas",
+      "spec": {
+        "inputs": [
+          "Platform & version (Excel 365, Excel 2019, Google Sheets)",
+          "Sheet layout (Tab names & column letters)",
+          "Desired outcome & edge cases (blanks, #N/A, duplicates)"
+        ],
+        "presets": [
+          "Multi-Criteria XLOOKUP Request",
+          "Google Sheets QUERY Request",
+          "Fix Broken Nested IF Formula"
+        ],
+        "calculation_logic": "Package exact spreadsheet columns, Excel version constraints, and edge cases into a prompt that yields bug-free copy-paste formulas on the first reply.",
+        "outputs": [
+          "Copy-ready spreadsheet prompt",
+          "Version constraint summary",
+          "Edge-case checklist",
+          "Token estimate"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-14",
+      "slug": "ai-llm-batch-budget-forecaster",
+      "title": "LLM API Monthly Budget & Caching Savings Forecaster",
+      "category": "ai-prompts",
+      "search_query": "llm api monthly cost calculator prompt caching savings",
+      "spec": {
+        "inputs": [
+          "Requests per day",
+          "Avg system prompt + user input + output tokens",
+          "Prompt cache hit rate % (0-95%)",
+          "Model comparison set"
+        ],
+        "presets": [
+          "Support Bot (5,000 req/day, 80% cache)",
+          "Daily Content Pipeline (50 req/day)",
+          "Internal Doc QA (500 req/day)"
+        ],
+        "calculation_logic": "Compute monthly API cost across popular LLM pricing tiers with and without prompt caching discounts, showing monthly savings and cost per 1,000 requests.",
+        "outputs": [
+          "Monthly cost comparison table",
+          "Caching savings ($/mo & %)",
+          "Cost per 1,000 requests",
+          "Annualized spend estimate"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-15",
+      "slug": "ai-sop-workflow-prompt-builder",
+      "title": "AI Standard Operating Procedure (SOP) Prompt Generator",
+      "category": "ai-prompts",
+      "search_query": "ai prompt template standard operating procedure sop writer",
+      "spec": {
+        "inputs": [
+          "Process name & target role/audience",
+          "Tools/systems used",
+          "Compliance/safety constraints & output sections (Prerequisites, Steps, QA Checklist, Escalation)"
+        ],
+        "presets": [
+          "Employee Onboarding SOP",
+          "Weekly Financial Close SOP",
+          "Incident Triage Runbook SOP"
+        ],
+        "calculation_logic": "Generate a structured SOP drafting prompt that forces numbered actionable steps, decision trees, and verification checklists with zero fluff.",
+        "outputs": [
+          "Copy-ready SOP prompt",
+          "Included sections checklist",
+          "Estimated tokens",
+          "Placeholder reminder"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-16",
+      "slug": "ai-research-synthesis-prompt-builder",
+      "title": "Anti-Hallucination AI Research & PDF Summary Prompt Builder",
+      "category": "ai-prompts",
+      "search_query": "ai prompt pdf summarization anti hallucination citations",
+      "spec": {
+        "inputs": [
+          "Document type (PDF Report, Vendor Proposal, Legal Policy, Academic Paper)",
+          "Output format (1-Page Exec Memo, Comparison Table, Risk Matrix)",
+          "Strict citation & 'quote-or-say-not-found' rules"
+        ],
+        "presets": [
+          "Vendor Proposal Comparison",
+          "1-Page Executive Decision Brief",
+          "Contract Risk & Obligation Audit"
+        ],
+        "calculation_logic": "Assemble a grounded synthesis prompt with explicit anti-hallucination constraints requiring exact section quotes and marking missing data as 'Not stated'.",
+        "outputs": [
+          "Copy-ready grounded prompt",
+          "Anti-hallucination rules active",
+          "Word/token count",
+          "Follow-up verification prompt"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-17",
+      "slug": "ai-markdown-table-to-prompt-context",
+      "title": "Markdown & CSV Table to Compact LLM Context Converter",
+      "category": "ai-prompts",
+      "search_query": "convert csv markdown table compact llm prompt tokens",
+      "spec": {
+        "inputs": [
+          "Raw CSV or Markdown table input",
+          "Output format (Compact JSONL, Key=Val lines, Clean Markdown, YAML)",
+          "Max rows preview"
+        ],
+        "presets": [
+          "Sales KPI Table -> Compact Prompt",
+          "CSV Product List -> JSONL",
+          "Clean Messy Markdown Alignment"
+        ],
+        "calculation_logic": "Convert bulky tables into token-efficient LLM context formats and show exact character & estimated token savings side-by-side.",
+        "outputs": [
+          "Converted compact context",
+          "Before vs after token estimate",
+          "Token reduction %",
+          "1-click copy"
+        ]
+      },
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "tool-ai-18",
+      "slug": "ai-prompt-ab-checklist-scorer",
+      "title": "Prompt Quality & Clarity Pre-Flight Checker",
+      "category": "ai-prompts",
+      "search_query": "ai prompt quality checker scorer improve prompt clarity",
+      "spec": {
+        "inputs": [
+          "Draft prompt textarea",
+          "Use case (Coding, Analysis, Writing, Extraction)"
+        ],
+        "presets": [
+          "Vague One-Line Prompt (Low Score)",
+          "Well-Structured Role+Format Prompt (High Score)",
+          "Data Extraction Prompt"
+        ],
+        "calculation_logic": "Analyze any draft prompt locally for role clarity, explicit output format, constraints, examples, edge-case handling, and fluff words, outputting a 0-100 score and specific upgrade suggestions.",
+        "outputs": [
+          "Clarity score (0-100)",
+          "Missing components checklist",
+          "Estimated tokens & words",
+          "Upgraded prompt skeleton"
         ]
       },
       "used": false,

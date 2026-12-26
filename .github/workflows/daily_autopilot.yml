@@ -2,8 +2,10 @@ name: Daily DeskCheatSheet Autopilot
 
 on:
   schedule:
-    # Run once daily at 12:17 UTC (off-peak minute to avoid :00 GitHub Actions queue spikes)
+    # 3 off-peak runs per day (09:17, 15:17, 21:17 MSK = 06:17, 12:17, 18:17 UTC)
+    - cron: '17 6 * * *'
     - cron: '17 12 * * *'
+    - cron: '17 18 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,6 +18,7 @@ concurrency:
 jobs:
   publish-daily:
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,7 +34,7 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run daily content, tool QA, pin, and RSS autopilot
+      - name: Run content, tool QA, pin, and RSS autopilot (1 tool + 4 articles)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SITE_URL: https://deskcheatsheet.pages.dev
@@ -55,7 +58,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(daily): publish daily tool, cheat sheets, pins, and RSS feeds"
+            git commit -m "chore(daily): publish tool, cheat sheets, pins, and RSS feeds"
             git push origin HEAD:main
           fi
 
@@ -68,6 +71,7 @@ jobs:
     needs: [publish-daily, deploy-pages]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

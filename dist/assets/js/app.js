@@ -168,6 +168,44 @@
     }
   }
 
+  function bindNavDropdowns() {
+    var dropdowns = document.querySelectorAll("[data-nav-dropdown]");
+    if (!dropdowns.length) return;
+
+    function closeAll(except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove("is-open");
+        var b = dd.querySelector("[data-nav-dropdown-btn]");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector("[data-nav-dropdown-btn]");
+      if (!btn) return;
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var willOpen = !dd.classList.contains("is-open");
+        closeAll(dd);
+        dd.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    });
+
+    document.addEventListener("click", function (ev) {
+      var inside = false;
+      dropdowns.forEach(function (dd) {
+        if (dd.contains(ev.target)) inside = true;
+      });
+      if (!inside) closeAll(null);
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeAll(null);
+    });
+  }
+
   function bindMobileMenu() {
     var btn = document.getElementById("mobile-menu-toggle");
     var drawer = document.getElementById("mobile-drawer");
@@ -321,6 +359,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    bindNavDropdowns();
     bindMobileMenu();
     bindHomeDirectoryFilter();
     bindCopyButtons();

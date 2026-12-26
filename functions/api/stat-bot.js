@@ -22,7 +22,9 @@ const GH_WORKFLOW_FILE = "daily_autopilot.yml";
 const GH_WORKFLOW_URL = `https://github.com/${GH_REPO}/actions/workflows/${GH_WORKFLOW_FILE}`;
 const CF_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
 const DEFAULT_RUM_SITE_TAG = "864f03f2878c45e4b54fcefa77657a13";
-const QUEUE_LOW_WATERMARK = 5;
+const QUEUE_LOW_WATERMARK = 20;
+const DAILY_TOOLS_RATE = 3;
+const DAILY_ARTICLES_RATE = 12;
 
 const BTN_TRAFFIC = "📊 Трафик и сводка";
 const BTN_HEALTH = "🩺 Проверка сайта";
@@ -51,11 +53,21 @@ const HEALTH_TARGETS = [
   { path: "/rss/ai.xml", label: "/rss/ai.xml" },
 ];
 
-const QUEUE_CATEGORIES = ["excel", "windows-11", "ai-prompts"];
+const QUEUE_CATEGORIES = [
+  "excel",
+  "google-sheets",
+  "windows-11",
+  "sql-regex",
+  "dev-tools",
+  "ai-prompts",
+];
 
 const CAT_LABELS = {
   excel: "Excel",
+  "google-sheets": "Sheets",
   "windows-11": "Win 11",
+  "sql-regex": "SQL",
+  "dev-tools": "Dev",
   "ai-prompts": "AI",
 };
 
@@ -631,19 +643,35 @@ async function fetchSitemapStats() {
 }
 
 function countUnusedByCategory(items, existingSlugs) {
-  const counts = { excel: 0, "windows-11": 0, "ai-prompts": 0 };
+  const counts = {};
+  for (const cat of QUEUE_CATEGORIES) {
+    counts[cat] = 0;
+  }
   let total = 0;
   for (const item of items || []) {
     if (item && item.used) continue;
     const slug = String(item?.slug || "").trim().toLowerCase();
     if (slug && existingSlugs.has(slug)) continue;
     const cat = String(item?.category || "").trim().toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(counts, cat)) {
-      counts[cat] += 1;
-      total += 1;
-    }
+    if (!cat) continue;
+    counts[cat] = (counts[cat] || 0) + 1;
+    total += 1;
   }
   return { total, byCat: counts };
+}
+
+function formatCategoryRows(byCat) {
+  const keys = [
+    ...QUEUE_CATEGORIES,
+    ...Object.keys(byCat).filter((k) => !QUEUE_CATEGORIES.includes(k)),
+  ];
+  const parts = keys
+    .filter((k) => Object.prototype.hasOwnProperty.call(byCat, k))
+    .map((k) => `${escapeHtml(CAT_LABELS[k] || k)}: ${byCat[k] || 0}`);
+  // Split neatly into 2 compact rows (3 items per row) for narrow mobile screens
+  if (parts.length <= 3) return [parts.join(" · ")];
+  const mid = Math.ceil(parts.length / 2);
+  return [parts.slice(0, mid).join(" · "), parts.slice(mid).join(" · ")];
 }
 
 async function handleContentQueues(env, botToken, chatId) {
@@ -664,11 +692,17 @@ async function handleContentQueues(env, botToken, chatId) {
     const toolsUnused = countUnusedByCategory(toolsQueue?.tools, existingToolSlugs);
     const topicsUnused = countUnusedByCategory(topicsQueue?.topics, sitemap.articleSlugs);
 
-    const runwayFull = Math.min(toolsUnused.total, Math.floor(topicsUnused.total / 2));
-    const daysToolsToRefill = Math.max(0, toolsUnused.total - (QUEUE_LOW_WATERMARK - 1));
+    const runwayFull = Math.min(
+      Math.floor(toolsUnused.total / DAILY_TOOLS_RATE),
+      Math.floor(topicsUnused.total / DAILY_ARTICLES_RATE)
+    );
+    const daysToolsToRefill = Math.max(
+      0,
+      Math.ceil((toolsUnused.total - (QUEUE_LOW_WATERMARK - 1)) / DAILY_TOOLS_RATE)
+    );
     const daysTopicsToRefill = Math.max(
       0,
-      Math.ceil((topicsUnused.total - (QUEUE_LOW_WATERMARK - 1)) / 2)
+      Math.ceil((topicsUnused.total - (QUEUE_LOW_WATERMARK - 1)) / DAILY_ARTICLES_RATE)
     );
     const daysToRefill = Math.min(daysToolsToRefill, daysTopicsToRefill);
 
@@ -688,15 +722,16 @@ async function handleContentQueues(env, botToken, chatId) {
       `Запас до автопополнения: <b>примерно ${daysToRefill} ${refillDaysWord}</b>`,
       "",
       `🛠 <b>Очередь инструментов: ${toolsUnused.total}</b>`,
-      `Excel: ${toolsUnused.byCat.excel} · Win 11: ${toolsUnused.byCat["windows-11"]} · AI: ${toolsUnused.byCat["ai-prompts"]}`,
+      ...formatCategoryRows(toolsUnused.byCat),
       "",
       `📝 <b>Очередь тем: ${topicsUnused.total}</b>`,
-      `Excel: ${topicsUnused.byCat.excel} · Win 11: ${topicsUnused.byCat["windows-11"]} · AI: ${topicsUnused.byCat["ai-prompts"]}`,
+      ...formatCategoryRows(topicsUnused.byCat),
       "",
       `<blockquote expandable><b>Технические детали</b>
 
-URL в sitemap.xml: ${sitemap.totalUrls}
-Следующий инструмент дня: <code>${escapeHtml(nextToolCat)}</code>
+Категорий на сайте: ${QUEUE_CATEGORIES.length} · URL в sitemap: ${sitemap.totalUrls}
+Темп выпуска: ${DAILY_TOOLS_RATE} инстр. + ${DAILY_ARTICLES_RATE} статей в сутки
+Следующий инструмент: <code>${escapeHtml(nextToolCat)}</code>
 Полный запас очередей: примерно ${runwayFull} ${fullDaysWord}
 Автопополнение: при остатке менее ${QUEUE_LOW_WATERMARK} идей</blockquote>`,
     ];
@@ -720,7 +755,7 @@ async function handleDispatchPrompt(botToken, chatId) {
     "🚀 <b>Внеплановый выпуск</b>",
     `<i>${nowMsk.fullStr}</i>`,
     "",
-    "Запустить внеплановый выпуск (1 инструмент + 2 статьи)?",
+    "Запустить внеплановый выпуск (1 инструмент + 4 статьи)?",
   ].join("\n");
 
   const inlineKeyboard = {

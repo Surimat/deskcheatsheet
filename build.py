@@ -58,18 +58,42 @@ RSS_FEEDS: Dict[str, Dict[str, str]] = {
         "link_path": "/ai-prompts/",
         "description": "Copy-paste workplace AI prompt cheat sheets for emails, meeting notes, Excel analysis, SOPs, and research briefs.",
     },
+    "sheets": {
+        "filename": "sheets.xml",
+        "title": "DeskCheatSheet — Google Sheets Cheat Sheets & Tools",
+        "link_path": "/google-sheets/",
+        "description": "Copy-ready Google Sheets QUERY, IMPORTRANGE, ARRAYFORMULA, and error-fix guides plus browser formula builders.",
+    },
+    "sql": {
+        "filename": "sql.xml",
+        "title": "DeskCheatSheet — SQL & Regex Cheat Sheets & Tools",
+        "link_path": "/sql-regex/",
+        "description": "Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.",
+    },
+    "devtools": {
+        "filename": "devtools.xml",
+        "title": "DeskCheatSheet — VS Code & Terminal Cheat Sheets & Tools",
+        "link_path": "/dev-tools/",
+        "description": "Fast reference for VS Code shortcuts, Git, Bash, PowerShell, chmod, cron, and developer CLI utilities.",
+    },
 }
 
 CATEGORY_TO_RSS_FEED: Dict[str, str] = {
     "excel": "excel",
     "windows-11": "windows",
     "ai-prompts": "ai",
+    "google-sheets": "sheets",
+    "sql-regex": "sql",
+    "dev-tools": "devtools",
 }
 
 TOOL_CATEGORY_SHORT_LABEL: Dict[str, str] = {
     "excel": "Excel",
     "windows-11": "Windows 11",
     "ai-prompts": "AI Prompts",
+    "google-sheets": "Google Sheets",
+    "sql-regex": "SQL & Regex",
+    "dev-tools": "VS Code & Terminal",
 }
 
 CALCULATOR_TO_RSS_FEED: Dict[str, str] = {}
@@ -85,20 +109,44 @@ CATEGORIES: Dict[str, Dict[str, str]] = {
         "short_desc": "Copy-ready syntax tables, examples, and fixes for XLOOKUP, INDEX MATCH, SUMIFS, IF/IFS, and text functions.",
         "meta_desc": "Practical Excel formula cheat sheets with reference tables, step-by-step examples, and troubleshooting FAQs.",
     },
+    "google-sheets": {
+        "slug": "google-sheets",
+        "label": "Google Sheets",
+        "nav_key": "NAV_SHEETS",
+        "title": "Google Sheets Formula & QUERY Cheat Sheets",
+        "short_desc": "Practical Google Sheets reference for QUERY, IMPORTRANGE, ARRAYFORMULA, REGEXEXTRACT, Apps Script, and formula error fixes.",
+        "meta_desc": "Copy-ready Google Sheets formula cheat sheets covering QUERY, IMPORTRANGE, ARRAYFORMULA, regex functions, and error troubleshooting.",
+    },
     "windows-11": {
         "slug": "windows-11",
         "label": "Windows 11 Fixes",
         "nav_key": "NAV_WIN11",
         "title": "Windows 11 Troubleshooting Cheat Sheets",
-        "short_desc": "Safe PowerShell, Command Prompt, and Settings fixes for frozen taskbars, failed updates, high RAM/CPU, Wi-Fi, and sound.",
+        "short_desc": "Safe PowerShell, Command Prompt, and Settings fixes for Update error codes, BSODs, frozen taskbars, high RAM/CPU, Wi-Fi, and audio.",
         "meta_desc": "Step-by-step Windows 11 error fix guides with diagnostic tables, copyable commands, and FAQs.",
+    },
+    "sql-regex": {
+        "slug": "sql-regex",
+        "label": "SQL & Regex",
+        "nav_key": "NAV_SQL",
+        "title": "SQL & Regex Pattern Cheat Sheets",
+        "short_desc": "Instant reference for SQL JOINs, window functions, CTEs, PostgreSQL/MySQL date math, and copy-paste regular expressions.",
+        "meta_desc": "Practical SQL query and regular expression cheat sheets with syntax tables, real examples, and debugging tips.",
+    },
+    "dev-tools": {
+        "slug": "dev-tools",
+        "label": "VS Code & Terminal",
+        "nav_key": "NAV_DEV",
+        "title": "VS Code, Git, Bash & PowerShell Cheat Sheets",
+        "short_desc": "Fast keyboard shortcuts for VS Code plus safe one-liners for Git, Linux Bash, PowerShell, SSH, Docker, chmod, and cron.",
+        "meta_desc": "Developer desk cheat sheets for VS Code shortcuts, Git workflows, Bash, PowerShell, cron schedules, and CLI commands.",
     },
     "ai-prompts": {
         "slug": "ai-prompts",
         "label": "Work AI Prompts",
         "nav_key": "NAV_AI",
         "title": "Practical Work AI Prompt Cheat Sheets",
-        "short_desc": "Structured prompt templates for emails, meeting summaries, Excel analysis, SOPs, and executive research briefs.",
+        "short_desc": "Structured prompt templates for emails, meeting summaries, Excel analysis, SQL debugging, SOPs, and executive briefs.",
         "meta_desc": "Copy-paste workplace AI prompt cheat sheets with variable tables, workflows, and quality-control FAQs.",
     },
     "calculators": {
@@ -106,8 +154,8 @@ CATEGORIES: Dict[str, Dict[str, str]] = {
         "label": "Free Tools",
         "nav_key": "NAV_CALC",
         "title": "Free Interactive Desk Tools & Calculators",
-        "short_desc": "Instant browser utilities for Excel formula builders, CSV cleaning, Windows 11 repair scripts, monitor scaling, AI token costs, percentages, and PC power.",
-        "meta_desc": "Free zero-bloat browser tools and calculators for Excel formulas, Windows 11 repair scripts, monitor scaling, AI API token costs, and everyday desk math.",
+        "short_desc": "Instant client-side browser utilities for Excel, Google Sheets, Windows 11, SQL/Regex, Terminal/Dev Tools, and AI workflows.",
+        "meta_desc": "Free zero-bloat browser tools and calculators for spreadsheets, Windows 11 repair scripts, SQL, Regex, CLI commands, and AI token costs.",
     },
 }
 
@@ -646,7 +694,10 @@ def build_llms_txt(site_url: str, articles: List[Dict[str, Any]], tools: List[Di
 
     section_titles = [
         ("excel", "Excel Formula Cheat Sheets"),
+        ("google-sheets", "Google Sheets Formula & QUERY Cheat Sheets"),
         ("windows-11", "Windows 11 Fixes & Troubleshooting Guides"),
+        ("sql-regex", "SQL & Regex Pattern Cheat Sheets"),
+        ("dev-tools", "VS Code & Terminal Cheat Sheets"),
         ("ai-prompts", "Workplace AI Prompt Cheat Sheets"),
     ]
     for cat_slug, heading in section_titles:
@@ -668,7 +719,10 @@ def build_llms_txt(site_url: str, articles: List[Dict[str, Any]], tools: List[Di
             f"- [All Free Tools Directory]({site_url}/calculators/): Complete directory of interactive calculators and generators.",
             f"- [XML Sitemap]({site_url}/sitemap.xml): Machine-readable index of all canonical URLs.",
             f"- [Excel RSS Feed]({site_url}/rss/excel.xml): Latest Excel cheat sheets and tools.",
+            f"- [Google Sheets RSS Feed]({site_url}/rss/sheets.xml): Latest Google Sheets guides and formula tools.",
             f"- [Windows 11 RSS Feed]({site_url}/rss/windows.xml): Latest Windows 11 fixes and PC tools.",
+            f"- [SQL & Regex RSS Feed]({site_url}/rss/sql.xml): Latest SQL query and regex guides and tools.",
+            f"- [VS Code & Terminal RSS Feed]({site_url}/rss/devtools.xml): Latest developer shortcuts, Bash/PowerShell guides, and CLI tools.",
             f"- [AI Prompts RSS Feed]({site_url}/rss/ai.xml): Latest workplace AI prompt guides and tools.",
             f"- [About DeskCheatSheet]({site_url}/about/): Editorial standards and mission.",
             f"- [Contact]({site_url}/contact/): Submit guide corrections, tool ideas, or legal/privacy inquiries.",
@@ -728,7 +782,15 @@ def load_articles() -> List[Dict[str, Any]]:
         )
 
     # Sort deterministically by category order then title
-    cat_order = {"excel": 0, "windows-11": 1, "ai-prompts": 2, "calculators": 3}
+    cat_order = {
+        "excel": 0,
+        "google-sheets": 1,
+        "windows-11": 2,
+        "sql-regex": 3,
+        "dev-tools": 4,
+        "ai-prompts": 5,
+        "calculators": 6,
+    }
     articles.sort(key=lambda a: (cat_order.get(a["category"], 9), a["title"].lower()))
     return articles
 
@@ -989,9 +1051,13 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
     ) -> None:
         nav_flags = {
             "NAV_EXCEL": " is-active" if active_nav == "excel" else "",
+            "NAV_SHEETS": " is-active" if active_nav == "google-sheets" else "",
             "NAV_WIN11": " is-active" if active_nav == "windows-11" else "",
+            "NAV_SQL": " is-active" if active_nav == "sql-regex" else "",
+            "NAV_DEV": " is-active" if active_nav == "dev-tools" else "",
             "NAV_AI": " is-active" if active_nav == "ai-prompts" else "",
             "NAV_CALC": " is-active" if active_nav == "calculators" else "",
+            "NAV_MORE": " is-active" if active_nav in ("google-sheets", "sql-regex", "dev-tools") else "",
         }
         canonical_url = f"{site_url}{canonical_path}"
         og_image_url = f"{site_url}{og_image_path}"
@@ -1095,7 +1161,16 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             },
         )
         grid_class = "card-grid"
-        cards_markup = f'<section class="{grid_class}">' + "\n".join(build_card_html(it) for it in items) + "</section>"
+        if items:
+            cards_markup = f'<section class="{grid_class}">' + "\n".join(build_card_html(it) for it in items) + "</section>"
+        else:
+            cards_markup = (
+                '<section class="prose-shell">'
+                f'<h2>New {html.escape(info["label"])} Guides Publishing Daily</h2>'
+                f'<p>{html.escape(info["short_desc"])} Fresh copy-ready cheat sheets and interactive browser utilities for this hub are published automatically throughout the day.</p>'
+                '<p><a class="btn-primary" href="/calculators/">Browse All Free Tools &rarr;</a></p>'
+                "</section>"
+            )
         cat_tools_markup = ""
         if cat_slug != "calculators":
             matching_tools = [c for c in CALCULATORS if c.get("topic_category") == cat_slug]

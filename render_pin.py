@@ -70,6 +70,36 @@ CATEGORY_THEMES: Dict[str, Dict[str, Any]] = {
         "pill_fg": (91, 33, 182),
         "card_tint": (245, 243, 255),
     },
+    "google-sheets": {
+        "label": "GOOGLE SHEETS CHEAT SHEET",
+        "subtitle": "Copy-ready QUERY, IMPORTRANGE & array formulas for Google Sheets",
+        "header_top": (8, 72, 41),
+        "header_bottom": (15, 157, 88),
+        "accent": (15, 157, 88),
+        "pill_bg": (220, 252, 231),
+        "pill_fg": (10, 108, 59),
+        "card_tint": (240, 253, 244),
+    },
+    "sql-regex": {
+        "label": "SQL & REGEX CHEAT SHEET",
+        "subtitle": "Copy-paste SQL queries, window functions & regex patterns",
+        "header_top": (110, 48, 10),
+        "header_bottom": (217, 119, 6),
+        "accent": (217, 119, 6),
+        "pill_bg": (254, 243, 199),
+        "pill_fg": (146, 64, 14),
+        "card_tint": (255, 251, 235),
+    },
+    "dev-tools": {
+        "label": "VS CODE & TERMINAL GUIDE",
+        "subtitle": "Fast shortcuts & safe CLI one-liners for VS Code, Git & Bash",
+        "header_top": (20, 42, 102),
+        "header_bottom": (37, 99, 235),
+        "accent": (37, 99, 235),
+        "pill_bg": (219, 234, 254),
+        "pill_fg": (30, 64, 175),
+        "card_tint": (239, 246, 255),
+    },
     "calculators": {
         "label": "FREE ONLINE TOOL",
         "subtitle": "Instant browser tool with live formulas & reference tables",
@@ -86,6 +116,9 @@ TOOL_DOMAIN_TAGS: Dict[str, str] = {
     "excel": "EXCEL",
     "windows-11": "WINDOWS 11",
     "ai-prompts": "AI PROMPTS",
+    "google-sheets": "GOOGLE SHEETS",
+    "sql-regex": "SQL & REGEX",
+    "dev-tools": "VS CODE & TERMINAL",
 }
 
 

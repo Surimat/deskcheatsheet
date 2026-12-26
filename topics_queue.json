@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Curated queue of 30 narrow, non-overlapping DeskCheatSheet topics (10 Excel Formulas, 10 Windows 11 Fixes, 10 AI Prompts) consumed strictly by cloud_daily.py.",
+  "description": "Curated pSEO & evergreen queue of 150+ narrow DeskCheatSheet topics across 6 verticals (excel, google-sheets, windows-11, sql-regex, dev-tools, ai-prompts) consumed by cloud_daily.py.",
   "topics": [
     {
       "id": "excel-01",
@@ -508,6 +508,2047 @@
       "used": false,
       "used_at": null,
       "generated_slug": null
+    },
+    {
+      "id": "win11-11",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070005-access-denied-fix",
+      "title": "Fix Windows 11 Update Error 0x80070005 (Access Denied) Fast",
+      "search_query": "fix windows 11 update error 0x80070005 access denied",
+      "required_items": [
+        "0x80070005",
+        "icacls",
+        "sfc /scannow",
+        "net stop wuauserv",
+        "SoftwareDistribution"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-12",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x800f081f-source-files-fix",
+      "title": "Fix Windows 11 Error 0x800f081f (Source Files Not Found) Step-by-Step",
+      "search_query": "fix windows 11 update error 0x800f081f dism source files",
+      "required_items": [
+        "0x800f081f",
+        "DISM /Online /Cleanup-Image /RestoreHealth",
+        "sfc /scannow",
+        "NetFx3",
+        "CBS.log"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-13",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070002-update-files-missing-fix",
+      "title": "Fix Windows 11 Update Error 0x80070002 (Missing Update Files)",
+      "search_query": "fix windows 11 update error 0x80070002 missing files",
+      "required_items": [
+        "0x80070002",
+        "net stop wuauserv",
+        "net stop bits",
+        "SoftwareDistribution",
+        "w32tm /resync"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-14",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80240034-update-failed-fix",
+      "title": "Fix Windows 11 Update Error 0x80240034 (Download Interrupted)",
+      "search_query": "fix windows 11 update error 0x80240034 failed to install",
+      "required_items": [
+        "0x80240034",
+        "net stop cryptsvc",
+        "catroot2",
+        "SoftwareDistribution",
+        "DISM"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-15",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070643-winre-update-fix",
+      "title": "Fix Windows 11 Error 0x80070643 (Recovery Partition / .NET Update)",
+      "search_query": "fix windows 11 error 0x80070643 recovery partition resize",
+      "required_items": [
+        "0x80070643",
+        "reagentc /info",
+        "diskpart",
+        "shrink desired=250",
+        "reagentc /enable"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-16",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070422-service-disabled-fix",
+      "title": "Fix Windows 11 Error 0x80070422 (Windows Update Service Disabled)",
+      "search_query": "fix windows 11 error 0x80070422 service cannot be started",
+      "required_items": [
+        "0x80070422",
+        "sc config wuauserv",
+        "Start-Service wuauserv",
+        "services.msc",
+        "UsoSvc"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-17",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070057-invalid-parameter-fix",
+      "title": "Fix Windows 11 Update Error 0x80070057 (Invalid Parameter)",
+      "search_query": "fix windows 11 error 0x80070057 windows update fix",
+      "required_items": [
+        "0x80070057",
+        "chkdsk /f",
+        "sfc /scannow",
+        "SoftwareDistribution",
+        "DISM"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-18",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80073712-component-store-fix",
+      "title": "Fix Windows 11 Error 0x80073712 (Corrupted Component Store)",
+      "search_query": "fix windows 11 update error 0x80073712 component store corrupted",
+      "required_items": [
+        "0x80073712",
+        "DISM /Online /Cleanup-Image /StartComponentCleanup",
+        "RestoreHealth",
+        "sfc /scannow",
+        "WinSxS"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-19",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x800f0922-update-rollback-fix",
+      "title": "Fix Windows 11 Error 0x800f0922 (Update Undoing Changes)",
+      "search_query": "fix windows 11 error 0x800f0922 update rollback fix",
+      "required_items": [
+        "0x800f0922",
+        "AppReadiness",
+        "netsh winsock reset",
+        "DISM",
+        "System Reserved"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-20",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070070-not-enough-disk-space-fix",
+      "title": "Fix Windows 11 Error 0x80070070 (Not Enough Disk Space for Update)",
+      "search_query": "fix windows 11 error 0x80070070 not enough disk space",
+      "required_items": [
+        "0x80070070",
+        "cleanmgr",
+        "DISM /Online /Cleanup-Image /StartComponentCleanup",
+        "Windows.old",
+        "powercfg -h off"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-21",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80248007-windows-update-fix",
+      "title": "Fix Windows 11 Update Error 0x80248007 (Missing Installer Service)",
+      "search_query": "fix windows 11 update error 0x80248007 fix",
+      "required_items": [
+        "0x80248007",
+        "msiserver",
+        "net stop wuauserv",
+        "SoftwareDistribution",
+        "sfc /scannow"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-22",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070020-file-in-use-fix",
+      "title": "Fix Windows 11 Update Error 0x80070020 (Process Cannot Access File)",
+      "search_query": "fix windows 11 update error 0x80070020 sharing violation",
+      "required_items": [
+        "0x80070020",
+        "msconfig",
+        "Clean Boot",
+        "net stop wuauserv",
+        "sfc /scannow"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-23",
+      "category": "windows-11",
+      "slug": "windows-11-error-0xc1900101-driver-upgrade-fix",
+      "title": "Fix Windows 11 Error 0xC1900101 (Feature Update Driver Rollback)",
+      "search_query": "fix windows 11 error 0xc1900101 driver error upgrade",
+      "required_items": [
+        "0xC1900101",
+        "setuperr.log",
+        "pnputil /enum-drivers",
+        "DISM",
+        "Clean Boot"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-24",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80070003-path-not-found-fix",
+      "title": "Fix Windows 11 Update Error 0x80070003 (System Cannot Find Path)",
+      "search_query": "fix windows 11 update error 0x80070003 path not found",
+      "required_items": [
+        "0x80070003",
+        "SoftwareDistribution",
+        "catroot2",
+        "net stop bits",
+        "sfc /scannow"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-25",
+      "category": "windows-11",
+      "slug": "windows-11-error-0x80072ee7-cannot-reach-servers-fix",
+      "title": "Fix Windows 11 Error 0x80072ee7 (Update & Store DNS Connection)",
+      "search_query": "fix windows 11 error 0x80072ee7 dns connection fix",
+      "required_items": [
+        "0x80072ee7",
+        "ipconfig /flushdns",
+        "netsh winsock reset",
+        "1.1.1.1",
+        "hosts"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-26",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-critical-process-died-fix",
+      "title": "Fix Windows 11 BSOD CRITICAL_PROCESS_DIED (Safe Recovery Guide)",
+      "search_query": "fix windows 11 bsod critical_process_died boot loop",
+      "required_items": [
+        "CRITICAL_PROCESS_DIED",
+        "sfc /scannow",
+        "DISM",
+        "chkdsk C: /f /r",
+        "bcdedit"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-27",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-memory-management-fix",
+      "title": "Fix Windows 11 BSOD MEMORY_MANAGEMENT (RAM & Pagefile Checks)",
+      "search_query": "fix windows 11 bsod memory_management fix ram",
+      "required_items": [
+        "MEMORY_MANAGEMENT",
+        "mdsched.exe",
+        "sfc /scannow",
+        "DISM",
+        "XMP"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-28",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-irql-not-less-or-equal-fix",
+      "title": "Fix Windows 11 BSOD IRQL_NOT_LESS_OR_EQUAL (Driver Diagnostics)",
+      "search_query": "fix windows 11 bsod irql_not_less_or_equal driver fix",
+      "required_items": [
+        "IRQL_NOT_LESS_OR_EQUAL",
+        "verifier /reset",
+        "pnputil",
+        "sfc /scannow",
+        "Event Viewer"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-29",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-dpc-watchdog-violation-fix",
+      "title": "Fix Windows 11 BSOD DPC_WATCHDOG_VIOLATION (SSD & GPU Driver Fix)",
+      "search_query": "fix windows 11 bsod dpc_watchdog_violation ssd gpu fix",
+      "required_items": [
+        "DPC_WATCHDOG_VIOLATION",
+        "storahci",
+        "NVMe",
+        "sfc /scannow",
+        "powercfg"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-30",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-page-fault-in-nonpaged-area-fix",
+      "title": "Fix Windows 11 BSOD PAGE_FAULT_IN_NONPAGED_AREA Fast",
+      "search_query": "fix windows 11 bsod page_fault_in_nonpaged_area fix",
+      "required_items": [
+        "PAGE_FAULT_IN_NONPAGED_AREA",
+        "chkdsk /f /r",
+        "mdsched.exe",
+        "pagefile.sys",
+        "sfc /scannow"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-31",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-video-tdr-failure-fix",
+      "title": "Fix Windows 11 BSOD VIDEO_TDR_FAILURE (nvlddmkm / amdkmdag)",
+      "search_query": "fix windows 11 bsod video_tdr_failure nvlddmkm fix",
+      "required_items": [
+        "VIDEO_TDR_FAILURE",
+        "Win+Ctrl+Shift+B",
+        "TdrDelay",
+        "DDU",
+        "Device Manager"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-32",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-inaccessible-boot-device-fix",
+      "title": "Fix Windows 11 BSOD INACCESSIBLE_BOOT_DEVICE (VMD, AHCI & BCD)",
+      "search_query": "fix windows 11 bsod inaccessible_boot_device fix bcd",
+      "required_items": [
+        "INACCESSIBLE_BOOT_DEVICE",
+        "bcdboot",
+        "diskpart",
+        "AHCI",
+        "bootrec"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-33",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-whea-uncorrectable-error-fix",
+      "title": "Fix Windows 11 BSOD WHEA_UNCORRECTABLE_ERROR (Hardware & BIOS)",
+      "search_query": "fix windows 11 bsod whea_uncorrectable_error cpu nvme",
+      "required_items": [
+        "WHEA_UNCORRECTABLE_ERROR",
+        "Event ID 18",
+        "chkdsk",
+        "mdsched.exe",
+        "BIOS"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-34",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-system-thread-exception-not-handled-fix",
+      "title": "Fix Windows 11 BSOD SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+      "search_query": "fix windows 11 bsod system_thread_exception_not_handled fix",
+      "required_items": [
+        "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+        "Safe Mode",
+        "sfc /scannow",
+        "DISM",
+        "pnputil"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "win11-35",
+      "category": "windows-11",
+      "slug": "windows-11-bsod-unexpected-store-exception-fix",
+      "title": "Fix Windows 11 BSOD UNEXPECTED_STORE_EXCEPTION (SSD & Fast Startup)",
+      "search_query": "fix windows 11 bsod unexpected_store_exception ssd fix",
+      "required_items": [
+        "UNEXPECTED_STORE_EXCEPTION",
+        "powercfg /h off",
+        "chkdsk C: /f /r",
+        "sfc /scannow",
+        "SMART"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-11",
+      "category": "excel",
+      "slug": "excel-fix-na-error-vlookup-xlookup-match",
+      "title": "Fix #N/A Error in Excel (VLOOKUP, XLOOKUP & MATCH Complete Guide)",
+      "search_query": "how to fix #n/a error in excel vlookup xlookup",
+      "required_items": [
+        "#N/A",
+        "=IFNA(",
+        "=TRIM(",
+        "=VALUE(",
+        "=XLOOKUP("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-12",
+      "category": "excel",
+      "slug": "excel-fix-ref-error-invalid-cell-reference",
+      "title": "Fix #REF! Error in Excel: Broken Links, Deleted Rows & INDIRECT",
+      "search_query": "how to fix #ref! error in excel formula",
+      "required_items": [
+        "#REF!",
+        "=INDEX(",
+        "=INDIRECT(",
+        "Ctrl+Z",
+        "=IFERROR("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-13",
+      "category": "excel",
+      "slug": "excel-fix-value-error-wrong-data-type",
+      "title": "Fix #VALUE! Error in Excel: Spaces, Text Dates & Array Mismatches",
+      "search_query": "how to fix #value! error in excel formula",
+      "required_items": [
+        "#VALUE!",
+        "=SUM(",
+        "=TRIM(",
+        "=CLEAN(",
+        "=SUBSTITUTE("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-14",
+      "category": "excel",
+      "slug": "excel-fix-spill-error-dynamic-arrays",
+      "title": "Fix #SPILL! Error in Excel: Obstructions, Merged Cells & Tables",
+      "search_query": "how to fix #spill! error in excel table dynamic array",
+      "required_items": [
+        "#SPILL!",
+        "=FILTER(",
+        "=UNIQUE(",
+        "@",
+        "Convert to Range"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-15",
+      "category": "excel",
+      "slug": "excel-fix-calc-error-empty-arrays-lambda",
+      "title": "Fix #CALC! Error in Excel: Empty FILTER Results & Nested Arrays",
+      "search_query": "how to fix #calc! error in excel filter lambda",
+      "required_items": [
+        "#CALC!",
+        "=FILTER(",
+        "if_empty",
+        "=BYROW(",
+        "=LAMBDA("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-16",
+      "category": "excel",
+      "slug": "excel-fix-name-error-unrecognized-formula",
+      "title": "Fix #NAME? Error in Excel: Typos, Missing Quotes & Version Support",
+      "search_query": "how to fix #name? error in excel formula",
+      "required_items": [
+        "#NAME?",
+        "=XLOOKUP(",
+        "=SUMIFS(",
+        "\"",
+        "Name Manager"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-17",
+      "category": "excel",
+      "slug": "excel-fix-div0-error-clean-formulas",
+      "title": "Fix #DIV/0! Error in Excel Without Hiding Real Formula Bugs",
+      "search_query": "how to fix #div/0! error in excel iferror if",
+      "required_items": [
+        "#DIV/0!",
+        "=IF(",
+        "=IFERROR(",
+        "=AVERAGEIF(",
+        "=SUM("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-18",
+      "category": "excel",
+      "slug": "excel-fix-num-error-invalid-numeric-values",
+      "title": "Fix #NUM! Error in Excel: Dates, IRR/RATE & Circular Math",
+      "search_query": "how to fix #num! error in excel datedif irr",
+      "required_items": [
+        "#NUM!",
+        "=DATEDIF(",
+        "=IRR(",
+        "=SQRT(",
+        "Iterative Calculation"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-19",
+      "category": "excel",
+      "slug": "excel-fix-circular-reference-warning",
+      "title": "Find and Fix Circular Reference Warnings in Excel Step-by-Step",
+      "search_query": "how to find and fix circular reference in excel",
+      "required_items": [
+        "Circular References",
+        "Error Checking",
+        "Trace Precedents",
+        "=SUM(",
+        "Formulas"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-20",
+      "category": "excel",
+      "slug": "excel-fix-numbers-stored-as-text-formulas-not-calculating",
+      "title": "Fix Numbers Stored as Text & Excel Formulas Showing as Text",
+      "search_query": "excel numbers stored as text formulas not calculating fix",
+      "required_items": [
+        "=VALUE(",
+        "Text to Columns",
+        "Paste Special",
+        "Ctrl+`",
+        "Automatic"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-21",
+      "category": "excel",
+      "slug": "excel-regex-formulas-regexextract-regexreplace-365",
+      "title": "Excel REGEXEXTRACT, REGEXREPLACE & REGEXTEST Cheat Sheet (365)",
+      "search_query": "excel regexextract regexreplace regextest formula examples",
+      "required_items": [
+        "=REGEXEXTRACT(",
+        "=REGEXREPLACE(",
+        "=REGEXTEST(",
+        "[0-9]+",
+        "case_sensitivity"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-22",
+      "category": "excel",
+      "slug": "excel-groupby-pivotby-dynamic-summary-formulas",
+      "title": "Excel GROUPBY & PIVOTBY Cheat Sheet: Formula-Based Pivot Tables",
+      "search_query": "excel groupby pivotby formula examples syntax",
+      "required_items": [
+        "=GROUPBY(",
+        "=PIVOTBY(",
+        "SUM",
+        "PERCENTOF",
+        "field_headers"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-23",
+      "category": "excel",
+      "slug": "excel-xlookup-multiple-criteria-two-way-guide",
+      "title": "Excel XLOOKUP Multiple Criteria & Two-Way Matrix Cheat Sheet",
+      "search_query": "excel xlookup multiple criteria two way lookup formula",
+      "required_items": [
+        "=XLOOKUP(1,",
+        "*",
+        "=XLOOKUP(",
+        "if_not_found",
+        "search_mode"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-24",
+      "category": "excel",
+      "slug": "excel-power-query-m-language-essentials-cheat-sheet",
+      "title": "Excel Power Query M Language Cheat Sheet: Common Transformations",
+      "search_query": "excel power query m code cheat sheet examples",
+      "required_items": [
+        "Table.SelectRows",
+        "Table.AddColumn",
+        "Table.Group",
+        "Table.TransformColumnTypes",
+        "Text.Trim"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-25",
+      "category": "excel",
+      "slug": "excel-date-time-hours-overtime-formulas",
+      "title": "Excel Time & Overtime Formulas Cheat Sheet (Over 24 Hours & Shifts)",
+      "search_query": "excel calculate hours worked overnight shift overtime formula",
+      "required_items": [
+        "=MOD(",
+        "[h]:mm",
+        "*24",
+        "=MIN(",
+        "=MAX("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-26",
+      "category": "excel",
+      "slug": "excel-dynamic-chart-ranges-offset-index-tables",
+      "title": "Excel Dynamic Ranges Cheat Sheet: Tables, INDEX & TRIMRANGE",
+      "search_query": "excel dynamic named range formula table index trimrange",
+      "required_items": [
+        "Ctrl+T",
+        "=INDEX(",
+        "=COUNTA(",
+        "TRIMRANGE",
+        "A1:.A1000"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-27",
+      "category": "excel",
+      "slug": "excel-remove-duplicates-unique-count-formulas",
+      "title": "Excel Count Unique Values & Remove Duplicates Formula Cheat Sheet",
+      "search_query": "excel count unique values with criteria formula unique",
+      "required_items": [
+        "=UNIQUE(",
+        "=COUNTA(",
+        "=FILTER(",
+        "=SUMPRODUCT(",
+        "=COUNTIF("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-28",
+      "category": "excel",
+      "slug": "excel-running-total-ytd-moving-average-formulas",
+      "title": "Excel Running Total, YTD & Rolling Average Formula Cheat Sheet",
+      "search_query": "excel running total scan ytd moving average formula",
+      "required_items": [
+        "=SCAN(",
+        "=SUM($B$2:B2)",
+        "=AVERAGE(",
+        "=OFFSET(",
+        "=SUMIFS("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-29",
+      "category": "excel",
+      "slug": "excel-keyboard-shortcuts-power-user-reference",
+      "title": "Excel Keyboard Shortcuts Cheat Sheet: Navigation, Formulas & Formatting",
+      "search_query": "excel keyboard shortcuts cheat sheet windows formulas",
+      "required_items": [
+        "Ctrl+Shift+L",
+        "Alt+=",
+        "F4",
+        "Ctrl+Shift+Down",
+        "Ctrl+1"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "excel-30",
+      "category": "excel",
+      "slug": "excel-vlookup-vs-xlookup-vs-index-match-comparison",
+      "title": "VLOOKUP vs XLOOKUP vs INDEX MATCH: Speed, Syntax & Migration Guide",
+      "search_query": "vlookup vs xlookup vs index match excel comparison",
+      "required_items": [
+        "=VLOOKUP(",
+        "=XLOOKUP(",
+        "=INDEX(",
+        "=MATCH(",
+        "col_index_num"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-01",
+      "category": "google-sheets",
+      "slug": "google-sheets-query-function-complete-cheat-sheet",
+      "title": "Google Sheets QUERY Function Cheat Sheet: SELECT, WHERE, GROUP BY",
+      "search_query": "google sheets query function cheat sheet examples",
+      "required_items": [
+        "=QUERY(",
+        "SELECT",
+        "WHERE",
+        "GROUP BY",
+        "ORDER BY"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-02",
+      "category": "google-sheets",
+      "slug": "google-sheets-fix-query-parse-error-formula",
+      "title": "Fix Google Sheets QUERY Parse Error (#VALUE! Unable to Parse String)",
+      "search_query": "fix google sheets query parse error unable to parse query string",
+      "required_items": [
+        "Unable to parse query string",
+        "Col1",
+        "date '",
+        "=QUERY(",
+        "single quotes"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-03",
+      "category": "google-sheets",
+      "slug": "google-sheets-importrange-cheat-sheet-permissions",
+      "title": "Google Sheets IMPORTRANGE Cheat Sheet: Combine Tabs, QUERY & Fixes",
+      "search_query": "google sheets importrange with query multiple sheets formula",
+      "required_items": [
+        "=IMPORTRANGE(",
+        "=QUERY(",
+        "Col1",
+        "VSTACK",
+        "#REF!"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-04",
+      "category": "google-sheets",
+      "slug": "google-sheets-fix-importrange-internal-error-ref",
+      "title": "Fix Google Sheets IMPORTRANGE Internal Error, #REF! & Loading Stuck",
+      "search_query": "fix google sheets importrange internal error stuck loading",
+      "required_items": [
+        "IMPORTRANGE internal error",
+        "#REF!",
+        "Allow access",
+        "=IMPORTRANGE(",
+        "10 million"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-05",
+      "category": "google-sheets",
+      "slug": "google-sheets-arrayformula-complete-cheat-sheet",
+      "title": "Google Sheets ARRAYFORMULA Cheat Sheet: Auto-Fill, IF & Blank Guards",
+      "search_query": "google sheets arrayformula cheat sheet if vlookup blank rows",
+      "required_items": [
+        "=ARRAYFORMULA(",
+        "IF(A2:A=\"\"",
+        "*",
+        "+",
+        "=BYROW("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-06",
+      "category": "google-sheets",
+      "slug": "google-sheets-fix-arrayformula-not-expanding-ref",
+      "title": "Fix Google Sheets #REF! Array Result Was Not Expanded Error",
+      "search_query": "fix google sheets array result was not expanded overwrite data",
+      "required_items": [
+        "Array result was not expanded",
+        "#REF!",
+        "=ARRAYFORMULA(",
+        "overwrite",
+        "=FILTER("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-07",
+      "category": "google-sheets",
+      "slug": "google-sheets-regexextract-regexmatch-regexreplace-guide",
+      "title": "Google Sheets REGEXEXTRACT, REGEXMATCH & REGEXREPLACE Cheat Sheet",
+      "search_query": "google sheets regexextract regexmatch regexreplace cheat sheet",
+      "required_items": [
+        "=REGEXEXTRACT(",
+        "=REGEXMATCH(",
+        "=REGEXREPLACE(",
+        "RE2",
+        "#N/A"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-08",
+      "category": "google-sheets",
+      "slug": "google-sheets-fix-formula-parse-error-semicolon",
+      "title": "Fix Google Sheets #ERROR! Formula Parse Error (Commas vs Semicolons)",
+      "search_query": "fix google sheets formula parse error semicolon locale",
+      "required_items": [
+        "#ERROR!",
+        "Formula parse error",
+        ";",
+        "Locale",
+        "=IF("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-09",
+      "category": "google-sheets",
+      "slug": "google-sheets-fix-na-ref-value-name-errors",
+      "title": "Fix #N/A, #REF!, #VALUE! & #NAME? Errors in Google Sheets",
+      "search_query": "fix google sheets formula errors na ref value name",
+      "required_items": [
+        "#N/A",
+        "#REF!",
+        "#VALUE!",
+        "#NAME?",
+        "=IFERROR("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-10",
+      "category": "google-sheets",
+      "slug": "google-sheets-xlookup-vlookup-index-match-guide",
+      "title": "Google Sheets XLOOKUP vs VLOOKUP Cheat Sheet & Multi-Column Lookups",
+      "search_query": "google sheets xlookup formula examples vs vlookup",
+      "required_items": [
+        "=XLOOKUP(",
+        "=VLOOKUP(",
+        "=INDEX(",
+        "=MATCH(",
+        "ARRAYFORMULA"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-11",
+      "category": "google-sheets",
+      "slug": "google-sheets-filter-sort-unique-cheat-sheet",
+      "title": "Google Sheets FILTER, SORT & UNIQUE Cheat Sheet: Multiple Criteria",
+      "search_query": "google sheets filter multiple criteria sort unique formula",
+      "required_items": [
+        "=FILTER(",
+        "=SORT(",
+        "=UNIQUE(",
+        "*",
+        "+"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-12",
+      "category": "google-sheets",
+      "slug": "google-sheets-query-dates-between-today-formulas",
+      "title": "Google Sheets QUERY Date Filters Cheat Sheet: TODAY, Between & Format",
+      "search_query": "google sheets query filter by date today between",
+      "required_items": [
+        "date '",
+        "=TEXT(TODAY(),\"yyyy-mm-dd\")",
+        "=QUERY(",
+        "WHERE",
+        "TIMESTAMP"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-13",
+      "category": "google-sheets",
+      "slug": "google-sheets-query-pivot-label-format-guide",
+      "title": "Google Sheets QUERY PIVOT, LABEL & FORMAT Cheat Sheet",
+      "search_query": "google sheets query pivot label format examples",
+      "required_items": [
+        "PIVOT",
+        "LABEL",
+        "FORMAT",
+        "GROUP BY",
+        "=QUERY("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-14",
+      "category": "google-sheets",
+      "slug": "google-sheets-conditional-formatting-custom-formulas",
+      "title": "Google Sheets Conditional Formatting Custom Formulas Cheat Sheet",
+      "search_query": "google sheets conditional formatting custom formula entire row",
+      "required_items": [
+        "=$A2",
+        "=COUNTIF(",
+        "=TODAY()",
+        "=ISBLANK(",
+        "=REGEXMATCH("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-15",
+      "category": "google-sheets",
+      "slug": "google-sheets-sparkline-progress-bars-charts-guide",
+      "title": "Google Sheets SPARKLINE Cheat Sheet: Progress Bars, Lines & Colors",
+      "search_query": "google sheets sparkline formula progress bar charttype examples",
+      "required_items": [
+        "=SPARKLINE(",
+        "charttype",
+        "bar",
+        "color1",
+        "max"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-16",
+      "category": "google-sheets",
+      "slug": "google-sheets-let-lambda-map-byrow-cheat-sheet",
+      "title": "Google Sheets LET, LAMBDA, MAP & BYROW Named Functions Cheat Sheet",
+      "search_query": "google sheets lambda map byrow let formula examples",
+      "required_items": [
+        "=LET(",
+        "=LAMBDA(",
+        "=MAP(",
+        "=BYROW(",
+        "=SCAN("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-17",
+      "category": "google-sheets",
+      "slug": "google-sheets-split-textjoin-flatten-text-cleaning",
+      "title": "Google Sheets SPLIT, TEXTJOIN, TRIM & FLATTEN Text Cleaning Guide",
+      "search_query": "google sheets split textjoin flatten trim clean formulas",
+      "required_items": [
+        "=SPLIT(",
+        "=TEXTJOIN(",
+        "=FLATTEN(",
+        "=TRIM(",
+        "=SUBSTITUTE("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-18",
+      "category": "google-sheets",
+      "slug": "google-sheets-apps-script-essential-snippets",
+      "title": "Google Sheets Apps Script Cheat Sheet: OnEdit, Timestamps & Menus",
+      "search_query": "google sheets apps script onedit timestamp custom menu examples",
+      "required_items": [
+        "function onEdit(e)",
+        "SpreadsheetApp.getActiveSpreadsheet()",
+        "getRange",
+        "onOpen",
+        "Utilities.formatDate"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-19",
+      "category": "google-sheets",
+      "slug": "google-sheets-sumifs-countifs-date-wildcards",
+      "title": "Google Sheets SUMIFS & COUNTIFS Cheat Sheet: Dates, Blanks & Wildcards",
+      "search_query": "google sheets sumifs countifs date range wildcard examples",
+      "required_items": [
+        "=SUMIFS(",
+        "=COUNTIFS(",
+        "<>",
+        "*",
+        "=EOMONTH("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-20",
+      "category": "google-sheets",
+      "slug": "google-sheets-combine-multiple-tabs-vstack-curly-braces",
+      "title": "Combine Multiple Google Sheets Tabs with VSTACK & Curly Braces {}",
+      "search_query": "combine multiple tabs google sheets vstack curly braces query",
+      "required_items": [
+        "=VSTACK(",
+        "{Sheet1!A2:D; Sheet2!A2:D}",
+        "=QUERY(",
+        "Col1 is not null",
+        "IFERROR"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-21",
+      "category": "google-sheets",
+      "slug": "google-sheets-data-validation-dependent-dropdowns",
+      "title": "Google Sheets Dependent Dropdown Lists & Data Validation Guide",
+      "search_query": "google sheets dependent dropdown list indirect filter",
+      "required_items": [
+        "Data validation",
+        "=FILTER(",
+        "=INDIRECT(",
+        "=UNIQUE(",
+        "Dropdown (from a range)"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sheets-22",
+      "category": "google-sheets",
+      "slug": "google-sheets-keyboard-shortcuts-windows-mac",
+      "title": "Google Sheets Keyboard Shortcuts Cheat Sheet (Windows & Mac)",
+      "search_query": "google sheets keyboard shortcuts cheat sheet formulas",
+      "required_items": [
+        "Ctrl+Shift+V",
+        "Ctrl+;",
+        "F4",
+        "Ctrl+/",
+        "Alt+Shift+5"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-01",
+      "category": "sql-regex",
+      "slug": "sql-joins-complete-cheat-sheet-examples",
+      "title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
+      "search_query": "sql joins cheat sheet inner left right full anti join",
+      "required_items": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "FULL OUTER JOIN",
+        "IS NULL",
+        "ON"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-02",
+      "category": "sql-regex",
+      "slug": "sql-window-functions-row-number-rank-lag-lead",
+      "title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals",
+      "search_query": "sql window functions cheat sheet row_number partition by lag",
+      "required_items": [
+        "OVER (",
+        "PARTITION BY",
+        "ROW_NUMBER()",
+        "DENSE_RANK()",
+        "LAG("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-03",
+      "category": "sql-regex",
+      "slug": "sql-cte-with-recursive-queries-cheat-sheet",
+      "title": "SQL CTE & WITH RECURSIVE Cheat Sheet: Clean Subqueries & Trees",
+      "search_query": "sql cte with recursive cheat sheet examples",
+      "required_items": [
+        "WITH ",
+        "WITH RECURSIVE",
+        "UNION ALL",
+        "SELECT",
+        "JOIN"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-04",
+      "category": "sql-regex",
+      "slug": "sql-group-by-having-rollup-cheat-sheet",
+      "title": "SQL GROUP BY, HAVING, ROLLUP & Conditional Aggregation Cheat Sheet",
+      "search_query": "sql group by having rollup case when aggregation",
+      "required_items": [
+        "GROUP BY",
+        "HAVING",
+        "COUNT(DISTINCT",
+        "SUM(CASE WHEN",
+        "ROLLUP"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-05",
+      "category": "sql-regex",
+      "slug": "sql-remove-find-duplicate-rows-cheat-sheet",
+      "title": "Find and Delete Duplicate Rows in SQL (PostgreSQL, MySQL & SQL Server)",
+      "search_query": "sql find and delete duplicate rows row_number group by",
+      "required_items": [
+        "ROW_NUMBER()",
+        "PARTITION BY",
+        "HAVING COUNT(*) > 1",
+        "DELETE FROM",
+        "ctid"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-06",
+      "category": "sql-regex",
+      "slug": "sql-null-coalesce-nullif-three-valued-logic",
+      "title": "SQL NULL Handling Cheat Sheet: COALESCE, NULLIF & IS DISTINCT FROM",
+      "search_query": "sql null handling coalesce nullif is null cheat sheet",
+      "required_items": [
+        "COALESCE(",
+        "NULLIF(",
+        "IS NULL",
+        "IS NOT NULL",
+        "IS DISTINCT FROM"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-07",
+      "category": "sql-regex",
+      "slug": "sql-date-time-functions-postgresql-mysql-tsql",
+      "title": "SQL Date & Time Cheat Sheet: DATE_TRUNC, INTERVAL & DATEDIFF",
+      "search_query": "sql date functions postgresql mysql sql server cheat sheet",
+      "required_items": [
+        "DATE_TRUNC(",
+        "INTERVAL",
+        "DATEDIFF(",
+        "CURRENT_TIMESTAMP",
+        "EXTRACT("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-08",
+      "category": "sql-regex",
+      "slug": "sql-case-when-pivot-conditional-logic-guide",
+      "title": "SQL CASE WHEN Cheat Sheet: Bucketing, Pivot Columns & NULL Safety",
+      "search_query": "sql case when cheat sheet conditional sum pivot",
+      "required_items": [
+        "CASE WHEN",
+        "THEN",
+        "ELSE",
+        "END",
+        "SUM(CASE WHEN"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-09",
+      "category": "sql-regex",
+      "slug": "sql-string-functions-split-trim-substring-regex",
+      "title": "SQL String Functions Cheat Sheet: CONCAT, SUBSTRING, SPLIT_PART & TRIM",
+      "search_query": "sql string functions cheat sheet trim substring split_part",
+      "required_items": [
+        "SUBSTRING(",
+        "TRIM(",
+        "SPLIT_PART(",
+        "REPLACE(",
+        "REGEXP_REPLACE("
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-10",
+      "category": "sql-regex",
+      "slug": "sql-upsert-on-conflict-merge-cheat-sheet",
+      "title": "SQL UPSERT Cheat Sheet: ON CONFLICT, ON DUPLICATE KEY & MERGE",
+      "search_query": "sql upsert on conflict do update on duplicate key merge",
+      "required_items": [
+        "ON CONFLICT",
+        "DO UPDATE SET",
+        "ON DUPLICATE KEY UPDATE",
+        "MERGE INTO",
+        "EXCLUDED"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-11",
+      "category": "sql-regex",
+      "slug": "sql-postgresql-jsonb-queries-operators-cheat-sheet",
+      "title": "PostgreSQL JSONB Cheat Sheet: ->, ->>, @>, jsonb_agg & GIN Indexes",
+      "search_query": "postgresql jsonb cheat sheet operators queries gin index",
+      "required_items": [
+        "->>",
+        "->",
+        "@>",
+        "jsonb_array_elements",
+        "USING GIN"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-12",
+      "category": "sql-regex",
+      "slug": "sql-query-optimization-explain-analyze-indexes",
+      "title": "SQL Performance & EXPLAIN ANALYZE Cheat Sheet: Composite Indexes & SARGable",
+      "search_query": "sql explain analyze composite index optimization cheat sheet",
+      "required_items": [
+        "EXPLAIN ANALYZE",
+        "CREATE INDEX",
+        "Seq Scan",
+        "Index Scan",
+        "INCLUDE"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-13",
+      "category": "sql-regex",
+      "slug": "sql-union-intersect-except-set-operators",
+      "title": "SQL Set Operators Cheat Sheet: UNION ALL, INTERSECT & EXCEPT",
+      "search_query": "sql union vs union all intersect except cheat sheet",
+      "required_items": [
+        "UNION ALL",
+        "UNION",
+        "INTERSECT",
+        "EXCEPT",
+        "ORDER BY"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-14",
+      "category": "sql-regex",
+      "slug": "regex-quick-reference-cheat-sheet-tokens-flags",
+      "title": "Regular Expressions (Regex) Cheat Sheet: Tokens, Quantifiers & Flags",
+      "search_query": "regex cheat sheet quantifiers character classes flags",
+      "required_items": [
+        "\\d+",
+        "\\w+",
+        "^",
+        "$",
+        "(?:...)"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-15",
+      "category": "sql-regex",
+      "slug": "regex-lookahead-lookbehind-assertions-guide",
+      "title": "Regex Lookahead & Lookbehind Cheat Sheet: (?=), (?!), (?<=), (?<!)",
+      "search_query": "regex lookahead lookbehind examples positive negative",
+      "required_items": [
+        "(?=",
+        "(?!",
+        "(?<=",
+        "(?<!",
+        "non-consuming"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-16",
+      "category": "sql-regex",
+      "slug": "regex-capture-groups-backreferences-named-groups",
+      "title": "Regex Capture Groups, Named Groups & Backreferences Cheat Sheet",
+      "search_query": "regex capture groups named groups backreferences replace",
+      "required_items": [
+        "(?<name>",
+        "(?:",
+        "\\1",
+        "$1",
+        "matchAll"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-17",
+      "category": "sql-regex",
+      "slug": "regex-common-validation-patterns-email-url-ip-date",
+      "title": "Copy-Paste Regex Patterns: Email, URL, IPv4, UUID, Dates & Slugs",
+      "search_query": "common regex patterns email url ipv4 uuid date slug",
+      "required_items": [
+        "^[a-z0-9-]+$",
+        "YYYY-MM-DD",
+        "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+        "UUID",
+        "flags"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-18",
+      "category": "sql-regex",
+      "slug": "regex-greedy-vs-lazy-quantifiers-catastrophic-backtracking",
+      "title": "Regex Greedy vs Lazy Quantifiers & Fixing Catastrophic Backtracking",
+      "search_query": "regex greedy vs lazy quantifier fix catastrophic backtracking",
+      "required_items": [
+        ".*?",
+        "+?",
+        "[^",
+        "ReDoS",
+        "atomic"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-19",
+      "category": "sql-regex",
+      "slug": "regex-in-vs-code-find-and-replace-cheat-sheet",
+      "title": "VS Code Regex Find & Replace Cheat Sheet: $1, Case Transform & Multiline",
+      "search_query": "vs code regex find and replace cheat sheet capture groups",
+      "required_items": [
+        "$1",
+        "\\u$1",
+        "\\n",
+        "Ctrl+H",
+        "Alt+R"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-20",
+      "category": "sql-regex",
+      "slug": "regex-in-python-re-module-cheat-sheet",
+      "title": "Python re Module Regex Cheat Sheet: search, findall, sub & compile",
+      "search_query": "python regex re module cheat sheet search findall sub",
+      "required_items": [
+        "re.compile(",
+        "re.search(",
+        "re.findall(",
+        "re.sub(",
+        "re.VERBOSE"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-21",
+      "category": "sql-regex",
+      "slug": "regex-in-sql-postgresql-mysql-bigquery",
+      "title": "SQL Regex Cheat Sheet: PostgreSQL (~), MySQL (REGEXP_LIKE) & BigQuery",
+      "search_query": "sql regex postgresql mysql bigquery regexp_replace examples",
+      "required_items": [
+        "~*",
+        "REGEXP_LIKE(",
+        "REGEXP_EXTRACT(",
+        "REGEXP_REPLACE(",
+        "RE2"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "sql-22",
+      "category": "sql-regex",
+      "slug": "regex-csv-log-parsing-extract-fields-guide",
+      "title": "Regex for Log Parsing & Messy CSV Extraction Cheat Sheet",
+      "search_query": "regex log parsing extract timestamps ip errors cheat sheet",
+      "required_items": [
+        "(?<timestamp>",
+        "HTTP/[0-9.]+",
+        "grep -E",
+        "awk",
+        "non-greedy"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-01",
+      "category": "dev-tools",
+      "slug": "vs-code-keyboard-shortcuts-cheat-sheet-windows-mac",
+      "title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
+      "search_query": "vs code keyboard shortcuts cheat sheet multi cursor navigation",
+      "required_items": [
+        "Ctrl+Shift+P",
+        "Ctrl+P",
+        "Ctrl+D",
+        "Alt+Up",
+        "Ctrl+Shift+L"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-02",
+      "category": "dev-tools",
+      "slug": "vs-code-multi-cursor-column-selection-guide",
+      "title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)",
+      "search_query": "vs code multi cursor column selection shortcuts cheat sheet",
+      "required_items": [
+        "Ctrl+D",
+        "Ctrl+Shift+L",
+        "Shift+Alt+I",
+        "Ctrl+Alt+Down",
+        "Alt+Click"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-03",
+      "category": "dev-tools",
+      "slug": "vs-code-integrated-terminal-debugging-shortcuts",
+      "title": "VS Code Terminal, Git & Debugging Shortcuts Cheat Sheet",
+      "search_query": "vs code terminal shortcuts git debug launch json",
+      "required_items": [
+        "Ctrl+`",
+        "Ctrl+Shift+`",
+        "F5",
+        "F9",
+        "F10"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-04",
+      "category": "dev-tools",
+      "slug": "git-commands-cheat-sheet-everyday-workflow",
+      "title": "Git Everyday Commands Cheat Sheet: Branch, Stash, Rebase & Log",
+      "search_query": "git commands cheat sheet branch stash rebase log",
+      "required_items": [
+        "git switch -c",
+        "git stash push",
+        "git rebase",
+        "git log --oneline",
+        "git cherry-pick"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-05",
+      "category": "dev-tools",
+      "slug": "git-undo-commit-reset-revert-reflog-guide",
+      "title": "Git Undo Cheat Sheet: Soft Reset, Hard Reset, Revert & Reflog Recovery",
+      "search_query": "git undo last commit reset soft hard revert reflog",
+      "required_items": [
+        "git reset --soft HEAD~1",
+        "git revert",
+        "git restore --staged",
+        "git reflog",
+        "git reset --hard"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-06",
+      "category": "dev-tools",
+      "slug": "git-merge-conflicts-resolution-cheat-sheet",
+      "title": "Fix Git Merge & Rebase Conflicts Fast: Step-by-Step CLI Guide",
+      "search_query": "how to resolve git merge conflicts cli cheat sheet",
+      "required_items": [
+        "git status",
+        "git merge --abort",
+        "git checkout --ours",
+        "git checkout --theirs",
+        "git rebase --continue"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-07",
+      "category": "dev-tools",
+      "slug": "bash-essential-commands-one-liners-cheat-sheet",
+      "title": "Linux Bash Essential Commands & Safe One-Liners Cheat Sheet",
+      "search_query": "linux bash commands one liners cheat sheet find grep",
+      "required_items": [
+        "find . -name",
+        "grep -rn",
+        "du -sh *",
+        "xargs",
+        "set -euo pipefail"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-08",
+      "category": "dev-tools",
+      "slug": "powershell-essential-commands-cheat-sheet-windows-11",
+      "title": "PowerShell Essential Commands Cheat Sheet for Windows 11 Admins",
+      "search_query": "powershell commands cheat sheet windows 11 files processes",
+      "required_items": [
+        "Get-ChildItem",
+        "Select-String",
+        "Get-NetTCPConnection",
+        "Where-Object",
+        "-WhatIf"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-09",
+      "category": "dev-tools",
+      "slug": "linux-chmod-chown-permissions-cheat-sheet",
+      "title": "Linux chmod & chown Permissions Cheat Sheet: 755, 644, 600 & Sticky Bit",
+      "search_query": "linux chmod chown permissions cheat sheet 755 644 600",
+      "required_items": [
+        "chmod 755",
+        "chmod 644",
+        "chmod 600",
+        "chown -R",
+        "ls -la"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-10",
+      "category": "dev-tools",
+      "slug": "cron-job-syntax-schedule-examples-cheat-sheet",
+      "title": "Cron Job Syntax Cheat Sheet: Schedules, Off-Peak Times & Crontab Logs",
+      "search_query": "cron syntax cheat sheet crontab examples every 5 minutes",
+      "required_items": [
+        "crontab -e",
+        "*/5 * * * *",
+        "0 9 * * 1-5",
+        "2>&1",
+        "/var/log"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-11",
+      "category": "dev-tools",
+      "slug": "curl-http-requests-headers-auth-cheat-sheet",
+      "title": "cURL Cheat Sheet: GET, POST JSON, Auth Headers, Cookies & Debugging",
+      "search_query": "curl cheat sheet post json headers bearer token debug",
+      "required_items": [
+        "curl -X POST",
+        "-H \"Content-Type: application/json\"",
+        "-d '",
+        "-i",
+        "-L"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-12",
+      "category": "dev-tools",
+      "slug": "docker-cli-compose-commands-cheat-sheet",
+      "title": "Docker & Docker Compose Essential Commands Cheat Sheet",
+      "search_query": "docker cli docker compose commands cheat sheet cleanup",
+      "required_items": [
+        "docker compose up -d",
+        "docker logs -f",
+        "docker exec -it",
+        "docker ps -a",
+        "docker system prune"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-13",
+      "category": "dev-tools",
+      "slug": "ssh-keys-config-port-forwarding-cheat-sheet",
+      "title": "SSH Cheat Sheet: Ed25519 Keys, ~/.ssh/config, SCP & Local Tunnels",
+      "search_query": "ssh cheat sheet ed25519 config scp port forwarding",
+      "required_items": [
+        "ssh-keygen -t ed25519",
+        "ssh-copy-id",
+        "ssh -L",
+        "scp -r",
+        "chmod 600"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-14",
+      "category": "dev-tools",
+      "slug": "jq-json-command-line-cheat-sheet",
+      "title": "jq Command-Line JSON Processor Cheat Sheet: Filter, Map & CSV Export",
+      "search_query": "jq cheat sheet filter map select json command line",
+      "required_items": [
+        "jq '.[]'",
+        "select(",
+        "map(",
+        "@csv",
+        "jq -r"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-15",
+      "category": "dev-tools",
+      "slug": "grep-ripgrep-find-search-files-cheat-sheet",
+      "title": "grep, ripgrep (rg) & find Cheat Sheet: Search Code & Logs Fast",
+      "search_query": "grep ripgrep find search files command line cheat sheet",
+      "required_items": [
+        "grep -rn",
+        "rg -i",
+        "find . -type f",
+        "-mtime",
+        "--exclude-dir"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-16",
+      "category": "dev-tools",
+      "slug": "sed-awk-text-processing-one-liners-guide",
+      "title": "sed & awk Text Processing Cheat Sheet: Replace, Columns & Summaries",
+      "search_query": "sed awk cheat sheet replace columns text processing",
+      "required_items": [
+        "sed -i",
+        "awk -F",
+        "{print $1}",
+        "NR==1",
+        "s/old/new/g"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-17",
+      "category": "dev-tools",
+      "slug": "tar-gzip-zip-archive-commands-cheat-sheet",
+      "title": "tar, gzip & zip Archive Commands Cheat Sheet (Create, Extract, Exclude)",
+      "search_query": "tar gzip zip commands cheat sheet extract exclude",
+      "required_items": [
+        "tar -czvf",
+        "tar -xzvf",
+        "tar -tzvf",
+        "--exclude=",
+        "unzip -l"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-18",
+      "category": "dev-tools",
+      "slug": "linux-network-debugging-ss-dig-nc-cheat-sheet",
+      "title": "Terminal Network Debugging Cheat Sheet: ss, lsof, dig, ping & traceroute",
+      "search_query": "linux network debugging commands ss lsof dig port check",
+      "required_items": [
+        "ss -tulnp",
+        "lsof -i :",
+        "dig +short",
+        "nc -zv",
+        "ip addr"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-19",
+      "category": "dev-tools",
+      "slug": "windows-terminal-wsl2-productivity-cheat-sheet",
+      "title": "Windows Terminal & WSL 2 Cheat Sheet: Panes, Profiles & File Paths",
+      "search_query": "windows terminal wsl2 shortcuts commands cheat sheet",
+      "required_items": [
+        "Alt+Shift+D",
+        "wsl --list --verbose",
+        "wsl --shutdown",
+        "\\\\wsl$",
+        "explorer.exe ."
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-20",
+      "category": "dev-tools",
+      "slug": "systemd-systemctl-journalctl-service-cheat-sheet",
+      "title": "Linux systemctl & journalctl Cheat Sheet: Manage Services & Logs",
+      "search_query": "systemctl journalctl cheat sheet linux service logs",
+      "required_items": [
+        "systemctl status",
+        "systemctl restart",
+        "systemctl enable --now",
+        "journalctl -u",
+        "journalctl -f"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "dev-21",
+      "category": "dev-tools",
+      "slug": "npm-pnpm-python-venv-uv-cli-cheat-sheet",
+      "title": "Python venv/uv & Node npm/pnpm Quick CLI Reference Cheat Sheet",
+      "search_query": "python uv venv npm pnpm cli commands cheat sheet",
+      "required_items": [
+        "uv pip install",
+        "python -m venv",
+        "pip freeze",
+        "npm ci",
+        "npx"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-11",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-google-sheets-query-apps-script",
+      "title": "AI Prompts for Google Sheets QUERY, ARRAYFORMULA & Apps Script",
+      "search_query": "ai prompts for google sheets query apps script formulas",
+      "required_items": [
+        "QUERY",
+        "ARRAYFORMULA",
+        "Apps Script",
+        "Col1",
+        "RE2"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-12",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-code-review-refactoring-unit-tests",
+      "title": "AI Prompts for Code Review, Safe Refactoring & Edge-Case Unit Tests",
+      "search_query": "ai prompts for code review refactoring unit tests",
+      "required_items": [
+        "edge cases",
+        "diff",
+        "regression",
+        "unit tests",
+        "security"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-13",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-regex-log-analysis-incident-triage",
+      "title": "AI Prompts for Writing Regex, Parsing Logs & Incident Root-Cause Analysis",
+      "search_query": "ai prompts for log analysis regex incident triage",
+      "required_items": [
+        "stack trace",
+        "timeline",
+        "root cause",
+        "regex",
+        "redacted"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-14",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-executive-one-pagers-board-updates",
+      "title": "AI Prompts for Executive 1-Pagers, Board Updates & QBR Summaries",
+      "search_query": "ai prompts for executive summary board update qbr memo",
+      "required_items": [
+        "BLUF",
+        "KPIs",
+        "Risks",
+        "Decision Needed",
+        "word limit"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-15",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-data-cleaning-csv-json-transformation",
+      "title": "AI Prompts for Cleaning Messy CSV Data, JSON Mapping & Schema Validation",
+      "search_query": "ai prompts for cleaning csv json schema transformation",
+      "required_items": [
+        "JSON Schema",
+        "strict",
+        "null",
+        "deduplicate",
+        "CSV"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-16",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-product-specs-prd-user-stories",
+      "title": "AI Prompts for Writing Tight PRDs, Acceptance Criteria & User Stories",
+      "search_query": "ai prompts for prd product requirements user stories",
+      "required_items": [
+        "Acceptance Criteria",
+        "Non-Goals",
+        "Edge Cases",
+        "Given/When/Then",
+        "Metrics"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-17",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-negotiation-pricing-renewal-emails",
+      "title": "AI Prompts for Vendor Negotiation, Pricing Pushback & Renewal Emails",
+      "search_query": "ai prompts for negotiation pricing renewal business email",
+      "required_items": [
+        "BATNA",
+        "anchor",
+        "concession",
+        "tone",
+        "next step"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-18",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-learning-technical-docs-study-guides",
+      "title": "AI Prompts to Master New Tech Docs, APIs & Certification Study Guides",
+      "search_query": "ai prompts to learn technical documentation api study guide",
+      "required_items": [
+        "mental model",
+        "worked example",
+        "quiz",
+        "pitfalls",
+        "cheat sheet"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-19",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-seo-content-briefs-meta-tags-audits",
+      "title": "AI Prompts for Technical SEO Briefs, Search Intent & Meta Tag Audits",
+      "search_query": "ai prompts for seo content brief search intent meta description",
+      "required_items": [
+        "search intent",
+        "H2 outline",
+        "FAQ",
+        "meta description",
+        "internal links"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
+    },
+    {
+      "id": "ai-20",
+      "category": "ai-prompts",
+      "slug": "ai-prompts-system-prompt-engineering-guardrails",
+      "title": "System Prompt Engineering Cheat Sheet: Structure, Guardrails & Eval Tests",
+      "search_query": "system prompt engineering best practices guardrails template",
+      "required_items": [
+        "Role",
+        "Constraints",
+        "Output Format",
+        "Few-Shot",
+        "Fallback"
+      ],
+      "used": false,
+      "used_at": null,
+      "generated_slug": null
     }
-  ]
+  ],
+  "next_article_category_index": 2
 }
