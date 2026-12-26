@@ -198,6 +198,76 @@
       "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-professional-emails.png",
       "board": "AI Prompts",
       "published_at": "2026-12-25T20:08:03Z"
+    },
+    {
+      "slug": "list-to-csv-cleaner",
+      "category": "calculators",
+      "rss_feed": "excel",
+      "status": "published_rss",
+      "article_title": "List to CSV Cleaner & Delimiter Formatter",
+      "pin_title": "Free List to CSV Cleaner & Deduplicator Tool",
+      "pin_description": "Clean messy lists in seconds: strip blank lines, trim spaces, remove duplicates, sort items, and join with commas, semicolons, pipes, or SQL-ready quotes. Try this free browser tool now — no sign-up required! #Excel #ExcelFormulas #ExcelTips #SpreadsheetCheatSheet #OfficeProductivity",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/list-to-csv-cleaner/",
+      "pin_image": "pins/list-to-csv-cleaner.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/list-to-csv-cleaner.png",
+      "board": "Excel Cheat Sheets",
+      "published_at": "2026-12-26T10:02:18Z"
+    },
+    {
+      "slug": "windows-11-psu-wattage-calculator",
+      "category": "calculators",
+      "rss_feed": "windows",
+      "status": "published_rss",
+      "article_title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
+      "pin_title": "PC Power Supply (PSU) Wattage Calculator",
+      "pin_description": "Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting",
+      "article_url": "https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/",
+      "pin_image": "pins/windows-11-psu-wattage-calculator.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/windows-11-psu-wattage-calculator.png",
+      "board": "Windows 11 Fixes",
+      "published_at": "2026-12-26T10:02:20Z"
+    },
+    {
+      "slug": "sql-joins-complete-cheat-sheet-examples",
+      "category": "sql-regex",
+      "rss_feed": "sql",
+      "status": "published_rss",
+      "article_title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
+      "pin_title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
+      "pin_description": "Master SQL JOINs with this copy-ready cheat sheet covering INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and anti-join examples plus common pitfalls. Save this cheat sheet for fast desk reference! #SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/",
+      "pin_image": "pins/sql-joins-complete-cheat-sheet-examples.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/sql-joins-complete-cheat-sheet-examples.png",
+      "board": "SQL & Regex Cheat Sheets",
+      "published_at": "2026-12-26T10:02:21Z"
+    },
+    {
+      "slug": "vs-code-keyboard-shortcuts-cheat-sheet-windows-mac",
+      "category": "dev-tools",
+      "rss_feed": "devtools",
+      "status": "published_rss",
+      "article_title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
+      "pin_title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
+      "pin_description": "Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings. Save this cheat sheet for fast desk reference! #VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/",
+      "pin_image": "pins/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac.png",
+      "board": "VS Code & Terminal Guides",
+      "published_at": "2026-12-26T10:02:22Z"
+    },
+    {
+      "slug": "ai-prompts-project-planning-sop",
+      "category": "ai-prompts",
+      "rss_feed": "ai",
+      "status": "published_rss",
+      "article_title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports",
+      "pin_title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports",
+      "pin_description": "Draft crystal-clear Standard Operating Procedures (SOPs), project milestone plans, RACI matrices, and RAG weekly status reports with ready-to-paste AI prompts. Save this cheat sheet for fast desk reference! #AIPrompts #WorkProductivity #ChatGPTPrompts #GeminiPrompts #AIWorkflow",
+      "article_url": "https://deskcheatsheet.pages.dev/articles/ai-prompts-project-planning-sop/",
+      "pin_image": "pins/ai-prompts-project-planning-sop.png",
+      "pin_image_url": "https://deskcheatsheet.pages.dev/pins/ai-prompts-project-planning-sop.png",
+      "board": "AI Prompts",
+      "published_at": "2026-12-26T10:02:23Z"
     }
   ]
 }

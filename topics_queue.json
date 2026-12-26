@@ -32,9 +32,9 @@
         "=EOMONTH(",
         "=EDATE("
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T10:02:18Z",
+      "generated_slug": "excel-date-difference-working-days-formulas"
     },
     {
       "id": "excel-03",
@@ -386,9 +386,9 @@
         "milestones",
         "assumptions"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T09:59:03Z",
+      "generated_slug": "ai-prompts-client-proposals-scope-of-work"
     },
     {
       "id": "ai-04",
@@ -1661,9 +1661,9 @@
         "IS NULL",
         "ON"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T09:49:50Z",
+      "generated_slug": "sql-joins-complete-cheat-sheet-examples"
     },
     {
       "id": "sql-02",
@@ -2035,9 +2035,9 @@
         "Alt+Up",
         "Ctrl+Shift+L"
       ],
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T09:54:45Z",
+      "generated_slug": "vs-code-keyboard-shortcuts-cheat-sheet-windows-mac"
     },
     {
       "id": "dev-02",
@@ -2550,5 +2550,5 @@
       "generated_slug": null
     }
   ],
-  "next_article_category_index": 2
+  "next_article_category_index": 0
 }

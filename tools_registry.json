@@ -3,6 +3,29 @@
   "description": "Dynamic registry of all DeskCheatSheet interactive tools & calculators. Existing built-in tools reference templates/ + static/js/; autonomous cloud-generated tools live cleanly in tools/<slug>/ (top.html, bottom.html, script.js).",
   "tools": [
     {
+      "title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
+      "slug": "windows-11-psu-wattage-calculator",
+      "url": "/calculators/windows-11-psu-wattage-calculator/",
+      "category": "calculators",
+      "category_label": "Free Tool · Windows 11",
+      "topic_category": "windows-11",
+      "rss_feed": "windows",
+      "description": "Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.",
+      "reading_time": "Interactive Tool",
+      "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom",
+      "source_dir": "tools/windows-11-psu-wattage-calculator",
+      "script": "/assets/js/tools/windows-11-psu-wattage-calculator.js",
+      "date": "2026-12-26",
+      "source": "gemini",
+      "pin_title": "PC Power Supply (PSU) Wattage Calculator",
+      "pin_subtitle": "Size gaming and workstation PSUs with transient spike headroom and 80 PLUS tiers",
+      "pin_bullets": [
+        "Sum CPU, GPU, RAM, drives, cooling, and motherboard power draw.",
+        "Apply transient spike headroom and map to retail PSU wattages.",
+        "Check 50-70% load efficiency zone and suggested 80 PLUS rating."
+      ]
+    },
+    {
       "title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)",
       "slug": "windows-11-subnet-cidr-ip-calculator",
       "url": "/calculators/windows-11-subnet-cidr-ip-calculator/",

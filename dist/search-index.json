@@ -8,6 +8,14 @@
     "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"
   },
   {
+    "title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines",
+    "url": "/articles/excel-date-difference-working-days-formulas/",
+    "category": "excel",
+    "category_label": "Excel Formulas",
+    "reading_time": "6 min read",
+    "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"
+  },
+  {
     "title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas",
     "url": "/articles/excel-filter-sort-unique-dynamic-arrays/",
     "category": "excel",
@@ -112,6 +120,30 @@
     "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"
   },
   {
+    "title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples",
+    "url": "/articles/sql-joins-complete-cheat-sheet-examples/",
+    "category": "sql-regex",
+    "category_label": "SQL & Regex",
+    "reading_time": "6 min read",
+    "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"
+  },
+  {
+    "title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor",
+    "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/",
+    "category": "dev-tools",
+    "category_label": "VS Code & Terminal",
+    "reading_time": "6 min read",
+    "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"
+  },
+  {
+    "title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers",
+    "url": "/articles/ai-prompts-client-proposals-scope-of-work/",
+    "category": "ai-prompts",
+    "category_label": "Work AI Prompts",
+    "reading_time": "6 min read",
+    "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"
+  },
+  {
     "title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis",
     "url": "/articles/ai-prompts-excel-data-analysis/",
     "category": "ai-prompts",
@@ -174,6 +206,14 @@
     "category_label": "Work AI Prompts",
     "reading_time": "6 min read",
     "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"
+  },
+  {
+    "title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
+    "url": "/calculators/windows-11-psu-wattage-calculator/",
+    "category": "calculators",
+    "category_label": "Free Tool · Windows 11",
+    "reading_time": "Interactive Tool",
+    "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"
   },
   {
     "title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)",

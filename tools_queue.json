@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_tool_category_index": 2,
+  "next_tool_category_index": 3,
   "description": "Curated queue of 90+ client-side vanilla JS tool ideas across 6 verticals (excel, google-sheets, windows-11, sql-regex, dev-tools, ai-prompts) consumed in round-robin rotation.",
   "tools": [
     {
@@ -344,9 +344,9 @@
           "Suggested 80 PLUS Rating"
         ]
       },
-      "used": false,
-      "used_at": null,
-      "generated_slug": null
+      "used": true,
+      "used_at": "2026-12-26T09:43:51Z",
+      "generated_slug": "windows-11-psu-wattage-calculator"
     },
     {
       "id": "tool-win11-03",

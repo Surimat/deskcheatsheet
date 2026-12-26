@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompts for Client Proposals, Scopes of Work &amp; Pricing Tiers | DeskCheatSheet</title>
+  <meta name="description" content="Copy-ready AI prompts for writing client proposals, scope of work documents, milestones, Out of Scope clauses, and 3-tier pricing tables fast.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/ai-prompts-client-proposals-scope-of-work/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="AI Prompts for Client Proposals, Scopes of Work &amp; Pricing Tiers | DeskCheatSheet">
+  <meta property="og:description" content="Copy-ready AI prompts for writing client proposals, scope of work documents, milestones, Out of Scope clauses, and 3-tier pricing tables fast.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/ai-prompts-client-proposals-scope-of-work/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/ai-prompts-client-proposals-scope-of-work.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/ai-prompts-client-proposals-scope-of-work.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "description": "Copy-ready AI prompts for writing client proposals, scope of work documents, milestones, Out of Scope clauses, and 3-tier pricing tables fast.", "image": "https://deskcheatsheet.pages.dev/og/ai-prompts-client-proposals-scope-of-work.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/ai-prompts-client-proposals-scope-of-work/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I prevent AI from inventing deliverables I do not offer?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the Step 1 JSON extractor so missing facts stay flagged as TBD, then paste only your approved [DELIVERABLES] downstream. Steps 2, 3, and 4 include the hard constraint: \"Do not add services, platforms, or tasks outside the approved [DELIVERABLES] list\" to block scope hallucination."}}, {"@type": "Question", "name": "Should I send AI-generated pricing tiers directly to a client?", "acceptedAnswer": {"@type": "Answer", "text": "No. AI should structure the comparison table, scope separation, and value framing while you set dollar figures, margins, and resource hours from your internal cost sheet. Always confirm that Tier 1 stays profitable if a client selects it and that invoice percentages sum to exactly 100%."}}, {"@type": "Question", "name": "What makes an Out of Scope section practically useful?", "acceptedAnswer": {"@type": "Answer", "text": "Specificity. Generic lines like \"anything not listed above\" rarely prevent friction during delivery. Effective Out of Scope clauses name the exact adjacent requests clients assume are free—such as paid media budgets, stock licenses, CRM data cleanup, extra stakeholder workshops, and ongoing post-launch maintenance—and separate them cleanly from any time-boxed defect warranty."}}, {"@type": "Question", "name": "How do I reuse these prompts across different client niches?", "acceptedAnswer": {"@type": "Answer", "text": "Save Steps 1 through 5 as a snippet library with [CLIENT GOAL] and [DELIVERABLES] left blank, and start a fresh chat thread for every new prospect so prior client context never bleeds across drafts. Swap in a short niche rule block (such as regulatory limits for healthcare, CMS platforms for web builds, or ad-spend disclaimers for paid social) while keeping the core milestones and assumptions structure identical."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link is-active" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link is-active" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ai-prompts/">Work AI Prompts</a>
+  </nav>
+  <span class="badge badge--ai-prompts">Work AI Prompts</span>
+  <h1>AI Prompts for Client Proposals, Scopes of Work &amp; Pricing Tiers</h1>
+  <p class="content-lead">Copy-ready AI prompts for writing client proposals, scope of work documents, milestones, Out of Scope clauses, and 3-tier pricing tables fast.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-26">2026-12-26</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#prompt-quick-reference-matrix">Prompt Quick-Reference Matrix</a></li><li><a href="#step-by-step-proposal-sow-workflow">Step-by-Step Proposal &amp; SOW Workflow</a></li><li><a href="#common-mistakes-fixes">Common Mistakes &amp; Fixes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>Strong AI prompts for writing client proposals and scope of work documents turn raw call notes into tight, revenue-protecting agreements in minutes instead of hours. Replace vague drafting instructions with the structured templates below to lock down <code>[CLIENT GOAL]</code>, <code>[DELIVERABLES]</code>, <code>milestones</code>, client <code>assumptions</code>, and explicit <code>Out of Scope</code> boundaries.</p>
+<h2 id="prompt-quick-reference-matrix">Prompt Quick-Reference Matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Proposal Section</th><th>Primary Input Variables</th><th>Required Output Format</th><th>Core Protection Built In</th></tr></thead><tbody><tr><td>1</td><td>Discovery Extraction</td><td>Raw transcript, emails, Slack notes</td><td>Strict JSON object</td><td>Flags missing facts as <code>TBD</code> instead of lying</td></tr><tr><td>2</td><td>Executive Summary</td><td><code>[CLIENT GOAL]</code>, bottleneck, target duration</td><td>2 short paragraphs + 3 bullets</td><td>Frames impact before stating price</td></tr><tr><td>3</td><td>Scope of Work (SOW)</td><td><code>[DELIVERABLES]</code>, revision caps, duration</td><td>Tables + numbered <code>milestones</code></td><td>Pairs every item with acceptance criteria</td></tr><tr><td>3</td><td>Out of Scope &amp; Change Log</td><td>Common creep triggers, change rate</td><td>6+ exclusions + CR clause</td><td>Blocks unbilled extra requests</td></tr><tr><td>4</td><td>3-Tier Pricing Table</td><td>Base scope, Tier 3 add-ons, payment <code>milestones</code></td><td>Good / Better / Best Markdown table</td><td>Shifts buyer choice from yes/no to which tier</td></tr><tr><td>5</td><td>Risk &amp; Assumptions Audit</td><td>Draft SOW text, pricing table, client dependencies</td><td>Risk table + 100% billing check</td><td>Catches vague verbs, gaps, and conflicts</td></tr></tbody></table></div>
+<h2 id="step-by-step-proposal-sow-workflow">Step-by-Step Proposal &amp; SOW Workflow</h2>
+<p>Run these five prompts sequentially inside a single chat thread dedicated to one client so each step inherits verified facts from Step 1 without losing constraints.</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/ai-token-cost-calculator/">AI Token Counter &amp; LLM API Cost Calculator</a></div><p class="tool-cta-banner__desc">Count words, characters, and estimated LLM tokens for any prompt or document, and compare per-request and monthly API costs across Gemini, GPT-4o, Claude, and DeepSeek models.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/ai-token-cost-calculator/">Open Free Tool &rarr;</a></aside>
+
+<h3 id="1-normalize-discovery-notes-into-a-structured-brief">1. Normalize Discovery Notes into a Structured Brief</h3>
+<p>Paste raw call notes inside the <code>&lt;raw_notes&gt;</code> tags below rather than inside JSON strings so quotes, line breaks, and timestamps never break the prompt structure.</p>
+<pre><code class="language-text">Extract a factual project brief from the notes inside &lt;raw_notes&gt;. Do not invent numbers, tools, budgets, or timelines. Use &quot;TBD&quot; for any missing scalar field and [&quot;TBD&quot;] for any missing list.
+
+Respond ONLY with a valid JSON object matching this exact schema (no markdown fences or commentary):
+{
+  &quot;client_name&quot;: &quot;string or TBD&quot;,
+  &quot;client_goal&quot;: &quot;[CLIENT GOAL] - single measurable outcome or TBD&quot;,
+  &quot;current_bottleneck&quot;: &quot;string or TBD&quot;,
+  &quot;deliverables&quot;: [&quot;[DELIVERABLES] - concrete artifact only&quot;],
+  &quot;target_launch_date&quot;: &quot;YYYY-MM-DD or TBD&quot;,
+  &quot;budget_signal&quot;: &quot;string or TBD&quot;,
+  &quot;stakeholders_approving&quot;: [&quot;role&quot;],
+  &quot;client_dependencies&quot;: [&quot;asset, access, or data client must supply&quot;],
+  &quot;risks_or_unknowns&quot;: [&quot;unresolved question&quot;]
+}
+
+&lt;raw_notes&gt;
+PASTE_DISCOVERY_NOTES_HERE
+&lt;/raw_notes&gt;</code></pre>
+<p>Resolve every <code>TBD</code> field before continuing. Answering three clarifying questions now stops scope errors from multiplying across every downstream section.</p>
+<h3 id="2-draft-the-executive-summary-outcome-framing">2. Draft the Executive Summary &amp; Outcome Framing</h3>
+<p>Feed the verified Step 1 JSON into this prompt to produce a crisp opening focused on business impact instead of agency bio fluff.</p>
+<pre><code class="language-text">Role: Senior B2B proposal strategist writing for a busy decision-maker.
+Inputs:
+- Client Goal: [CLIENT GOAL]
+- Current Problem: [INSERT BOTTLENECK]
+- Proposed Deliverables: [DELIVERABLES]
+- Timeline: [INSERT TARGET DURATION]
+
+Write an Executive Summary (maximum 140 words):
+1. Paragraph 1: Restate [CLIENT GOAL]. If the inputs contain a cost or metric, quantify the cost of staying stuck; otherwise describe the operational impact qualitatively without inventing numbers.
+2. Paragraph 2: Summarize how [DELIVERABLES] close the gap without technical jargon.
+3. End with 3 bullet points titled &quot;Success Criteria&quot; showing how both parties will verify completion.
+
+Hard constraints:
+- Do not add services, platforms, or tasks outside the approved [DELIVERABLES] list.
+- Banned words: seamless, unlock, cutting-edge, holistic, leverage, synergy.
+- Tone: Direct, calm, peer-to-peer.</code></pre>
+<h3 id="3-generate-the-scope-of-work-milestones-out-of-scope-block">3. Generate the Scope of Work, Milestones &amp; Out of Scope Block</h3>
+<p>Use this template to build the operational backbone of your agreement, pairing measurable workstreams with payment <code>milestones</code>, client <code>assumptions</code>, and explicit <code>Out of Scope</code> exclusions.</p>
+<pre><code class="language-text">Create a client-ready Scope of Work (SOW) based strictly on:
+- Client Goal: [CLIENT GOAL]
+- Approved Deliverables: [DELIVERABLES]
+- Duration: [INSERT WEEKS]
+- Revision Limit: [e.g., 2 consolidated rounds per deliverable]
+- Hourly Change Rate: [e.g., $150/hr]
+- Feedback SLA: [e.g., 3 business days; deemed accepted after 5 business days]
+
+Include these exact sections:
+1. Deliverables &amp; Acceptance Criteria: Markdown table with columns | Phase | Deliverable | Quantity/Format | Revision Limit | Acceptance Criteria |.
+2. Schedule &amp; Milestones: Map work into numbered milestones (M1, M2, M3) with week number, client sign-off gate, and invoice percentage totaling exactly 100%. State that if written feedback is not received within 5 business days of delivery, the milestone is deemed accepted for invoicing.
+3. Client Assumptions: Bulleted list of explicit assumptions (asset delivery deadlines, feedback SLA, single point of contact, account access prior to kickoff, and approval authority).
+4. Out of Scope: At least 6 specific exclusions relevant to [DELIVERABLES] (e.g., third-party software licenses, paid ad spend, copywriting beyond approved briefs, ongoing post-launch maintenance, extra stakeholder workshops, CRM data cleanup). End with a 2-sentence Change Request clause stating out-of-scope work requires a written estimate referencing the Hourly Change Rate above, including cost and schedule impact, signed before work starts.
+
+Hard constraints:
+- Do not add services, platforms, or tasks outside the approved [DELIVERABLES] list.
+- Replace vague verbs (&#x27;support&#x27;, &#x27;manage&#x27;, &#x27;optimize&#x27;, &#x27;assist&#x27;) with measurable actions and hard counts.</code></pre>
+<h3 id="4-build-anchored-three-tier-pricing-options">4. Build Anchored Three-Tier Pricing Options</h3>
+<p>Offer three options tied to the same <code>[CLIENT GOAL]</code> so the buyer weighs speed and depth rather than haggling down a single flat quote.</p>
+<pre><code class="language-text">Build a 3-tier pricing comparison table for [CLIENT GOAL] based on core [DELIVERABLES]:
+- Tier 1 (Essential - Anchor Floor): Minimum viable subset of [DELIVERABLES] delivered in [X] weeks. Explicitly list what is excluded compared to Tier 2. Price: $[LOW].
+- Tier 2 (Recommended - Target Scope): Full [DELIVERABLES] matching the SOW, standard turnaround, [e.g., 14-day defect warranty, distinct from ongoing post-launch maintenance]. Price: $[MID].
+- Tier 3 (Accelerated - High Anchor): Full [DELIVERABLES] plus 2-3 high-value additions [LIST ADD-ONS, e.g., team training, priority 48h sprints, 60-day optimization review]. Price: $[HIGH].
+
+Output requirements:
+1. Markdown table comparing: Best For, Core Deliverables, Excluded Items, Timeline, Revision Rounds, Post-Launch Terms, Total Investment, and Payment Milestones.
+2. Mark Tier 2 clearly as &quot;Recommended&quot;.
+3. Below the table, add a 3-line &quot;Why Tier 2 Fits Best&quot; summary linking directly to [CLIENT GOAL].
+4. Keep payment milestones tied to approved delivery gates and summing to 100% (e.g., 40% kickoff, 30% M2 sign-off, 30% final handover).
+
+Hard constraints:
+- Do not add services, platforms, or tasks outside the approved [DELIVERABLES] list and listed Tier 3 add-ons.
+- Do not invent discounts, warranties, or unapproved metrics.</code></pre>
+<h3 id="5-run-a-pre-send-scope-creep-assumptions-audit">5. Run a Pre-Send Scope Creep &amp; Assumptions Audit</h3>
+<p>Before exporting to PDF or DocuSign, instruct the model to stress-test your combined SOW and pricing table like an adversarial procurement reviewer.</p>
+<pre><code class="language-text">Act as a skeptical agency operations director auditing the draft proposal inside &lt;draft_sow&gt; for unpaid scope creep, internal contradictions, and billing disputes.
+
+Return a Markdown table with columns:
+| Risky Phrase or Gap | Why It Causes Scope Creep | Exact Replacement Wording |
+
+Audit specifically for:
+1. Uncapped revisions, meetings, or Slack/email access.
+2. Missing client assumptions (late feedback, missing credentials, shifting brand guidelines).
+3. Ambiguous verbs lacking counts, formats, or acceptance criteria.
+4. Gaps in the Out of Scope section where buyers commonly assume work is free.
+5. Milestones that trigger payment on &quot;completion&quot; instead of a written sign-off gate and 5-business-day deemed-acceptance deadline.
+6. Contradictions between the SOW and pricing table (such as post-launch defect warranties clashing with Out of Scope maintenance exclusions, mismatched revision counts, or milestone percentages not totaling 100%).
+
+Below the table, add one line titled &quot;Milestone Total Check:&quot; stating the exact sum of invoice percentages found and PASS/FAIL for 100%.
+
+&lt;draft_sow&gt;
+PASTE_DRAFT_SOW_AND_PRICING_TABLE_HERE
+&lt;/draft_sow&gt;</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> Force every draft to pair its <code>milestones</code> table with a <em>deemed-acceptance</em> assumption (for example: &quot;If written feedback is not received within 5 business days of delivery, the milestone is deemed accepted for invoicing&quot;). Combining that clause with hard verb constraints eliminates vague sign-off delays and late-stage invoice hold-ups without sounding aggressive.</p></blockquote></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="common-mistakes-fixes">Common Mistakes &amp; Fixes</h2>
+<div class="table-wrap"><table><thead><tr><th>Common Mistake</th><th>Why It Breaks the Proposal</th><th>Exact Prompt Fix</th></tr></thead><tbody><tr><td>Asking &quot;write a proposal for [service]&quot;</td><td>Produces generic boilerplate clients ignore</td><td>Feed verified Step 1 JSON into Step 2 with <code>[CLIENT GOAL]</code> and banned words</td></tr><tr><td>Listing deliverables without counts</td><td>Turns &quot;website pages&quot; or &quot;emails&quot; into infinity</td><td>Require <code>Quantity/Format</code> and <code>Acceptance Criteria</code> table columns</td></tr><tr><td>Skipping the <code>Out of Scope</code> section</td><td>Buyers assume maintenance, copy, and QA are free</td><td>Mandate 6 project-specific exclusions plus a signed Change Request rule</td></tr><tr><td>Tying payment to calendar dates only</td><td>Delays client input while draining cash flow</td><td>Tie <code>milestones</code> to sign-off gates plus a 5-day deemed-acceptance clause</td></tr><tr><td>Presenting only one flat price option</td><td>Forces a binary yes/no or discount negotiation</td><td>Run Step 4 with Essential, Recommended, and Accelerated pricing tiers</td></tr></tbody></table></div>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="how-do-i-prevent-ai-from-inventing-deliverables-i-do-not-offer">How do I prevent AI from inventing deliverables I do not offer?</h3>
+<p>Start with the Step 1 JSON extractor so missing facts stay flagged as <code>TBD</code>, then paste only your approved <code>[DELIVERABLES]</code> downstream. Steps 2, 3, and 4 include the hard constraint: &quot;Do not add services, platforms, or tasks outside the approved [DELIVERABLES] list&quot; to block scope hallucination.</p>
+<h3 id="should-i-send-ai-generated-pricing-tiers-directly-to-a-client">Should I send AI-generated pricing tiers directly to a client?</h3>
+<p>No. AI should structure the comparison table, scope separation, and value framing while you set dollar figures, margins, and resource hours from your internal cost sheet. Always confirm that Tier 1 stays profitable if a client selects it and that invoice percentages sum to exactly 100%.</p>
+<h3 id="what-makes-an-out-of-scope-section-practically-useful">What makes an Out of Scope section practically useful?</h3>
+<p>Specificity. Generic lines like &quot;anything not listed above&quot; rarely prevent friction during delivery. Effective <code>Out of Scope</code> clauses name the exact adjacent requests clients assume are free—such as paid media budgets, stock licenses, CRM data cleanup, extra stakeholder workshops, and ongoing post-launch maintenance—and separate them cleanly from any time-boxed defect warranty.</p>
+<h3 id="how-do-i-reuse-these-prompts-across-different-client-niches">How do I reuse these prompts across different client niches?</h3>
+<p>Save Steps 1 through 5 as a snippet library with <code>[CLIENT GOAL]</code> and <code>[DELIVERABLES]</code> left blank, and start a fresh chat thread for every new prospect so prior client context never bleeds across drafts. Swap in a short niche rule block (such as regulatory limits for healthcare, CMS platforms for web builds, or ad-spend disclaimers for paid social) while keeping the core <code>milestones</code> and <code>assumptions</code> structure identical.</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-excel-data-analysis/">AI Prompts for Excel Formulas, Data Cleaning &amp; Pivot Analysis</a></h3><p>Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.</p><a class="article-card__cta" href="/articles/ai-prompts-excel-data-analysis/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/ai-prompts-research-summarization/">AI Prompts for Fast Research, PDF Summarization &amp; Executive Briefs</a></h3><p>Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-research-summarization/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--ai-prompts">Work AI Prompts</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/ai-prompts-meeting-notes-action-items/">AI Prompts for Meeting Notes, Summaries &amp; Action Item Trackers</a></h3><p>Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.</p><a class="article-card__cta" href="/articles/ai-prompts-meeting-notes-action-items/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

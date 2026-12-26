@@ -5,7 +5,16 @@
     <link>https://deskcheatsheet.pages.dev/dev-tools/</link>
     <description>Fast reference for VS Code shortcuts, Git, Bash, PowerShell, chmod, cron, and developer CLI utilities.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:20:07 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:02:22 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/devtools.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation &amp; Multi-Cursor</title>
+      <link>https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/</link>
+      <description>Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings. Save this cheat sheet for fast desk reference! #VSCode #Terminal #Git #PowerShell #LinuxCLI #DevTools</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/</guid>
+      <pubDate>Sat, 26 Dec 2026 10:02:22 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac.png" length="114445" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
   </channel>
 </rss>

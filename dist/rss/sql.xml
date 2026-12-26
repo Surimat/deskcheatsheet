@@ -5,7 +5,16 @@
     <link>https://deskcheatsheet.pages.dev/sql-regex/</link>
     <description>Practical SQL JOIN, window function, CTE, and regular expression cheat sheets plus interactive formatters and testers.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:20:07 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:02:21 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/sql.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL &amp; Anti-Join Examples</title>
+      <link>https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/</link>
+      <description>Master SQL JOINs with this copy-ready cheat sheet covering INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and anti-join examples plus common pitfalls. Save this cheat sheet for fast desk reference! #SQL #Regex #DataAnalytics #PostgreSQL #DeveloperCheatSheet</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/</guid>
+      <pubDate>Sat, 26 Dec 2026 10:02:21 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/sql-joins-complete-cheat-sheet-examples.png" length="98718" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/sql-joins-complete-cheat-sheet-examples.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
   </channel>
 </rss>

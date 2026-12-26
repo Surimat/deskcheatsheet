@@ -55,6 +55,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -133,6 +139,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/articles/ai-prompts-client-proposals-scope-of-work/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -177,6 +201,12 @@
   <url>
     <loc>https://deskcheatsheet.pages.dev/articles/ai-prompts-professional-emails/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

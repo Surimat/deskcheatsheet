@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Date Math Cheat Sheet: Business Days, Months &amp; Deadlines | DeskCheatSheet</title>
+  <meta name="description" content="Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.">
+  <meta name="p:domain_verify" content="73556cc55f2e951eed9e4cf01704b526"/>
+  <meta name="google-site-verification" content="5YdynPbOs7WUuRomSu3e4vVenskHwP5Ak4ATIeIaKY0" />
+  <link rel="canonical" href="https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Excel RSS" href="/rss/excel.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Google Sheets RSS" href="/rss/sheets.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet Windows 11 RSS" href="/rss/windows.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet SQL &amp; Regex RSS" href="/rss/sql.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet VS Code &amp; Terminal RSS" href="/rss/devtools.xml">
+  <link rel="alternate" type="application/rss+xml" title="DeskCheatSheet AI Prompts RSS" href="/rss/ai.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DeskCheatSheet">
+  <meta property="og:title" content="Excel Date Math Cheat Sheet: Business Days, Months &amp; Deadlines | DeskCheatSheet">
+  <meta property="og:description" content="Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.">
+  <meta property="og:url" content="https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/">
+  <meta property="og:image" content="https://deskcheatsheet.pages.dev/og/excel-date-difference-working-days-formulas.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deskcheatsheet.pages.dev/og/excel-date-difference-working-days-formulas.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "description": "Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.", "image": "https://deskcheatsheet.pages.dev/og/excel-date-difference-working-days-formulas.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "DeskCheatSheet"}, "publisher": {"@type": "Organization", "name": "DeskCheatSheet"}, "mainEntityOfPage": "https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate business days excluding custom weekends and holidays?", "acceptedAnswer": {"@type": "Answer", "text": "Use =NETWORKDAYS.INTL(start_date,end_date,weekend,holidays). Pass a preset code like 1 (Sat-Sun) or 11 (Sun only), or supply a 7-digit Mon-Sun string such as \"0000110\" (Fri-Sat off), and point the final argument at a locked range of holiday dates."}}, {"@type": "Question", "name": "Why is DATEDIF missing from Excel's formula autocomplete?", "acceptedAnswer": {"@type": "Answer", "text": "=DATEDIF( is a legacy compatibility function carried over from Lotus 1-2-3, so Excel intentionally omits it from IntelliSense tooltips. It still works in all modern Excel versions—type the full formula syntax and quotes manually, then press Enter."}}, {"@type": "Question", "name": "Does NETWORKDAYS.INTL count both the start date and end date?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If A2 and B2 fall on the same non-holiday workday, =NETWORKDAYS.INTL(A2,B2,1) returns 1. For elapsed workday differences that exclude the start day, use =IF(B2<=A2,0,NETWORKDAYS.INTL(A2+1,B2,1,$H$2:$H$3)) so same-day inputs return 0 instead of a negative count."}}, {"@type": "Question", "name": "What is the difference between EDATE and EOMONTH for monthly deadlines?", "acceptedAnswer": {"@type": "Answer", "text": "=EDATE(start,months) moves forward or backward while keeping the same day number (2025-01-15 becomes 2025-04-15), capping only if the target month is shorter. =EOMONTH(start,months) always snaps to the very last calendar day of the target month (2025-01-15 becomes 2025-04-30)."}}]}</script>
+</head>
+<body class="page-type-article">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 25h20M22 33h14M22 41h18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="43" cy="33" r="3" fill="#5EEAD4"/>
+        </svg>
+        <span>DeskCheatSheet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary categories">
+        <a class="nav-link is-active" href="/excel/">Excel</a>
+        <a class="nav-link" href="/windows-11/">Windows 11</a>
+        <a class="nav-link" href="/ai-prompts/">AI Prompts</a>
+        <div class="nav-dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown-btn"
+            data-nav-dropdown-btn
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            More Guides <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" data-nav-dropdown-menu role="menu">
+            <a class="nav-dropdown-item" href="/google-sheets/" role="menuitem">
+              <span class="nav-dot nav-dot--sheets" aria-hidden="true"></span>
+              <span>Google Sheets</span>
+            </a>
+            <a class="nav-dropdown-item" href="/sql-regex/" role="menuitem">
+              <span class="nav-dot nav-dot--sql" aria-hidden="true"></span>
+              <span>SQL &amp; Regex</span>
+            </a>
+            <a class="nav-dropdown-item" href="/dev-tools/" role="menuitem">
+              <span class="nav-dot nav-dot--dev" aria-hidden="true"></span>
+              <span>VS Code &amp; Terminal</span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/calculators/">Free Tools</a>
+      </nav>
+
+      <div class="header-search" data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div data-search-root>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search cheat sheets..."
+            aria-label="Search cheat sheet titles"
+            autocomplete="off"
+            data-search-input
+          >
+        </div>
+        <div class="search-results" data-search-results role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile categories">
+        <a class="nav-link is-active" href="/excel/">Excel Formulas</a>
+        <a class="nav-link" href="/google-sheets/">Google Sheets</a>
+        <a class="nav-link" href="/windows-11/">Windows 11 Fixes</a>
+        <a class="nav-link" href="/sql-regex/">SQL &amp; Regex</a>
+        <a class="nav-link" href="/dev-tools/">VS Code &amp; Terminal</a>
+        <a class="nav-link" href="/ai-prompts/">Work AI Prompts</a>
+        <a class="nav-link" href="/calculators/">Free Tools &amp; Calculators</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <header class="content-header">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/excel/">Excel Formulas</a>
+  </nav>
+  <span class="badge badge--excel">Excel Formulas</span>
+  <h1>Excel Date Math Cheat Sheet: Business Days, Months &amp; Deadlines</h1>
+  <p class="content-lead">Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.</p>
+  <div class="meta-row">
+    <span>Updated: <time datetime="2026-12-26">2026-12-26</time></span>
+    <span>&middot;</span>
+    <span>6 min read</span>
+    <button type="button" class="print-btn" data-print-article aria-label="Save as PDF or Print this cheat sheet">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      <span>Save as PDF / Print</span>
+    </button>
+  </div>
+</header>
+
+      <aside class="ad-slot ad-slot--top" aria-label="Advertisement" data-ad-slot="top">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <article class="prose-shell prose-shell--split-top prose"><nav class="toc-box" aria-label="Table of contents"><div class="toc-box__title">On This Cheat Sheet</div><ol class="toc-list"><li><a href="#quick-reference-date-math-matrix">Quick-Reference Date Math Matrix</a></li><li><a href="#custom-weekend-codes-for-intl-functions">Custom Weekend Codes for `.INTL` Functions</a></li><li><a href="#step-by-step-formula-workflows">Step-by-Step Formula Workflows</a></li><li><a href="#common-mistakes-troubleshooting">Common Mistakes &amp; Troubleshooting</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li></ol></nav>
+<p>When you need Excel to calculate business days and months between two dates, standard subtraction breaks down because it ignores weekends, holidays, and uneven month lengths. Use the five core functions below to compute exact durations, custom working-day schedules, and rolling deadlines without helper columns.</p>
+<h2 id="quick-reference-date-math-matrix">Quick-Reference Date Math Matrix</h2>
+<p>All sample outputs below assume start date <code>A2 = 2025-01-15</code> (Wed), end date <code>B2 = 2025-04-30</code> (Wed), and holiday range <code>$H$2:$H$3</code> containing <code>2025-01-20</code> (Mon) and <code>2025-02-17</code> (Mon).</p>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Copy-Ready Formula</th><th>Sample Result</th><th>Key Behavior</th></tr></thead><tbody><tr><td>Working days (Mon-Fri, excl. holidays)</td><td><code>=NETWORKDAYS.INTL(A2,B2,1,$H$2:$H$3)</code></td><td><code>74</code></td><td>Inclusive of both <code>A2</code> and <code>B2</code></td></tr><tr><td>Working days (6-day week, Sun off)</td><td><code>=NETWORKDAYS.INTL(A2,B2,11,$H$2:$H$3)</code></td><td><code>89</code></td><td>Weekend code <code>11</code> marks Sunday only</td></tr><tr><td>Deadline +10 business days</td><td><code>=WORKDAY.INTL(A2,10,1,$H$2:$H$3)</code></td><td><code>2025-01-30</code></td><td>Skips Sat, Sun, and Jan 20 holiday</td></tr><tr><td>Deadline +10 workdays (Sun off)</td><td><code>=WORKDAY.INTL(A2,10,11,$H$2:$H$3)</code></td><td><code>2025-01-28</code></td><td>Uses Mon-Sat workweek; skips Sun and holiday</td></tr><tr><td>Completed calendar months</td><td><code>=DATEDIF(A2,B2,&quot;m&quot;)</code></td><td><code>3</code></td><td>Ignores partial trailing days</td></tr><tr><td>Total calendar days</td><td><code>=DATEDIF(A2,B2,&quot;d&quot;)</code></td><td><code>105</code></td><td>Identical to <code>=B2-A2</code> (exclusive of start date)</td></tr><tr><td>Remaining days after full months</td><td><code>=B2-EDATE(A2,DATEDIF(A2,B2,&quot;m&quot;))</code></td><td><code>15</code></td><td>Safer than <code>&quot;md&quot;</code> across leap years and month-ends</td></tr><tr><td>Date exactly 3 months later</td><td><code>=EDATE(A2,3)</code></td><td><code>2025-04-15</code></td><td>Keeps day-of-month; caps at month-end</td></tr><tr><td>Last day of start date&#x27;s month</td><td><code>=EOMONTH(A2,0)</code></td><td><code>2025-01-31</code></td><td><code>0</code> = current month; <code>1</code> = next month</td></tr><tr><td>First day of next month</td><td><code>=EOMONTH(A2,0)+1</code></td><td><code>2025-02-01</code></td><td>Reliable anchor for billing cycles</td></tr></tbody></table></div>
+<h2 id="custom-weekend-codes-for-intl-functions">Custom Weekend Codes for <code>.INTL</code> Functions</h2>
+<p>Both <code>=NETWORKDAYS.INTL(</code> and <code>=WORKDAY.INTL(</code> accept either a preset numeric code or a 7-character binary text mask running <strong>Monday through Sunday</strong> (<code>0</code> = working day, <code>1</code> = weekend).</p>
+<aside class="tool-cta-banner" aria-label="Try Free Online Tool"><div class="tool-cta-banner__body"><span class="tool-cta-banner__eyebrow">Try Free Online Tool</span><div class="tool-cta-banner__title"><a href="/calculators/excel-column-letter-number-converter/">Excel Column Letter to Number &amp; Range Width Calculator</a></div><p class="tool-cta-banner__desc">Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.</p></div><a class="btn-primary tool-cta-banner__btn" href="/calculators/excel-column-letter-number-converter/">Open Free Tool &rarr;</a></aside>
+
+<div class="table-wrap"><table><thead><tr><th>Weekend Code</th><th>Non-Working Days</th><th>Standard Use Case</th></tr></thead><tbody><tr><td><code>1</code> (or omitted)</td><td>Saturday, Sunday</td><td>Default Mon-Fri workweek</td></tr><tr><td><code>2</code></td><td>Sunday, Monday</td><td>Retail / hospitality schedules</td></tr><tr><td><code>7</code></td><td>Friday, Saturday</td><td>Sun-Thu regional workweek</td></tr><tr><td><code>11</code></td><td>Sunday only</td><td>6-day Mon-Sat operations</td></tr><tr><td><code>&quot;0000011&quot;</code></td><td>Saturday, Sunday</td><td>Explicit mask matching code <code>1</code></td></tr><tr><td><code>&quot;0000110&quot;</code></td><td>Friday, Saturday</td><td>Explicit mask matching code <code>7</code></td></tr><tr><td><code>&quot;0101011&quot;</code></td><td>Tue, Thu, Sat, Sun</td><td>Part-time Mon/Wed/Fri schedule</td></tr></tbody></table></div></article>
+      <aside class="ad-slot ad-slot--middle" aria-label="Advertisement" data-ad-slot="middle">
+  <div class="ad-slot__inner">
+    <span class="ad-slot__label">Advertisement</span>
+    <!-- BEGIN AADS AD UNIT 2467094 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2467094' src='//acceptable.a-ads.com/2467094/?size=Adaptive' style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2467094 -->
+  </div>
+</aside>
+      <div class="prose-shell prose-shell--split-bottom prose"><h2 id="step-by-step-formula-workflows">Step-by-Step Formula Workflows</h2>
+<h3 id="1-validate-dates-lock-holidays-and-guard-blanks">1. Validate Dates, Lock Holidays, and Guard Blanks</h3>
+<p>Verify every input date is a true Excel serial number (right-aligned by default when unformatted) rather than text. Put company holidays in a locked vertical range (<code>$H$2:$H$15</code>) or an Excel Table column (<code>Holidays[Date]</code>) so copying formulas down never shifts the reference; blank trailing rows inside a holiday range are ignored safely.</p>
+<pre><code class="language-excel">=ISNUMBER(A2)</code></pre>
+<p>If <code>=ISNUMBER(A2)</code> returns <code>FALSE</code>, convert text dates with <code>=DATEVALUE(A2)</code> or run <strong>Data &gt; Text to Columns &gt; Finish</strong> on the column. Always guard optional input cells against blanks, because Excel silently evaluates an empty date cell as <code>0</code> (<code>1900-01-00</code>), producing wildly inflated counts or <code>1900</code>-era deadlines:</p>
+<pre><code class="language-excel">=IF(COUNT(A2:B2)&lt;2,&quot;&quot;,NETWORKDAYS.INTL(A2,B2,1,$H$2:$H$3))</code></pre>
+<h3 id="2-calculate-business-days-between-two-dates">2. Calculate Business Days Between Two Dates</h3>
+<p>Use <code>=NETWORKDAYS.INTL(</code> to count exact billable days, SLA compliance windows, or employee workdays between a start and end date. If <code>A2</code> is later than <code>B2</code>, Excel returns a negative integer (<code>-74</code> for reversed sample dates).</p>
+<pre><code class="language-excel">=NETWORKDAYS.INTL(A2,B2,1,$H$2:$H$3)</code></pre>
+<p>To count elapsed business days <em>exclusive</em> of the start date (matching standard calendar subtraction), guard against same-day or reversed inputs before passing <code>A2+1</code>. Without the <code>IF</code> guard, passing <code>A2+1</code> when <code>A2</code> and <code>B2</code> are the same weekday reverses the range and returns <code>-2</code> (or <code>-1</code> on a Friday) instead of <code>0</code>:</p>
+<pre><code class="language-excel">=IF(COUNT(A2:B2)&lt;2,&quot;&quot;,IF(B2&lt;=A2,0,NETWORKDAYS.INTL(A2+1,B2,1,$H$2:$H$3)))</code></pre>
+<p>For custom part-time schedules, pass a 7-digit binary string directly inside quotes (example: Mon, Wed, Fri working):</p>
+<pre><code class="language-excel">=NETWORKDAYS.INTL(A2,B2,&quot;0101011&quot;,$H$2:$H$3)</code></pre>
+<h3 id="3-project-forward-and-backward-deadlines">3. Project Forward and Backward Deadlines</h3>
+<p>Use <code>=WORKDAY.INTL(</code> when you have a start date and a fixed SLA duration in business days. Positive numbers move forward (<code>2025-01-30</code> from <code>A2</code>); negative numbers roll backward to find launch prep dates or filing cutoffs (<code>2025-04-23</code> from <code>B2</code>).</p>
+<pre><code class="language-excel">=IF(A2=&quot;&quot;,&quot;&quot;,WORKDAY.INTL(A2,10,1,$H$2:$H$3))</code></pre>
+<pre><code class="language-excel">=IF(B2=&quot;&quot;,&quot;&quot;,WORKDAY.INTL(B2,-5,1,$H$2:$H$3))</code></pre>
+<p>Format every target cell as a date (<code>Ctrl+1</code> &gt; <strong>Date</strong>), because General-formatted cells display raw serial numbers such as <code>45687</code> instead of <code>2025-01-30</code>.</p>
+<h3 id="4-calculate-completed-months-years-and-combined-text">4. Calculate Completed Months, Years, and Combined Text</h3>
+<p><code>=DATEDIF(</code> calculates exact calendar intervals that account for 28-, 29-, 30-, and 31-day months. Use <code>&quot;y&quot;</code> for complete years, <code>&quot;ym&quot;</code> for remaining months within the final year, and <code>&quot;m&quot;</code> for total completed months.</p>
+<pre><code class="language-excel">=DATEDIF(A2,B2,&quot;m&quot;)</code></pre>
+<p>To build a human-readable tenure or contract duration string (avoiding the documented <code>&quot;md&quot;</code> bug), pair <code>=DATEDIF(</code> with <code>=EDATE(</code> for the leftover days and wrap it with both blank and reversed-range checks:</p>
+<pre><code class="language-excel">=IF(COUNT(A2:B2)&lt;2,&quot;&quot;,IF(A2&gt;B2,&quot;Invalid range&quot;,DATEDIF(A2,B2,&quot;y&quot;)&amp;&quot;y &quot;&amp;DATEDIF(A2,B2,&quot;ym&quot;)&amp;&quot;m &quot;&amp;(B2-EDATE(A2,DATEDIF(A2,B2,&quot;m&quot;)))&amp;&quot;d&quot;))</code></pre>
+<p>On <code>2025-01-15</code> to <code>2025-04-30</code>, this formula returns <code>0y 3m 15d</code> and prevents <code>#NUM!</code> errors when dates are entered out of order.</p>
+<h3 id="5-build-renewal-dates-and-month-end-cutoffs">5. Build Renewal Dates and Month-End Cutoffs</h3>
+<p>Use <code>=EDATE(</code> to preserve the same day of the month across billing or warranty intervals. Use <code>=EOMONTH(</code> to snap cleanly to the final calendar day of a target month regardless of whether it has 28, 29, 30, or 31 days.</p>
+<pre><code class="language-excel">=EDATE(A2,6)</code></pre>
+<pre><code class="language-excel">=EOMONTH(A2,0)</code></pre>
+<p>To calculate the first business day of the <em>following</em> month (useful for payroll or reporting deadlines), start on the final calendar day of the current month with <code>=EOMONTH(A2,0)</code> and jump forward <code>1</code> workday (returning <code>2025-02-03</code>, Monday, for <code>A2 = 2025-01-15</code>):</p>
+<pre><code class="language-excel">=WORKDAY.INTL(EOMONTH(A2,0),1,1,$H$2:$H$3)</code></pre>
+<blockquote><p><strong>Pro Tip:</strong> To find the <strong>last working day of any month</strong> in one formula, add <code>+1</code> to <code>=EOMONTH(</code> before stepping back <code>-1</code> workday: <code>=WORKDAY.INTL(EOMONTH(A2,0)+1,-1,1,$H$2:$H$3)</code>. Adding <code>+1</code> anchors Excel on the 1st of the next month so that if the month&#x27;s final calendar day is already a non-holiday workday, Excel lands directly on it instead of skipping it.</p></blockquote>
+<h2 id="common-mistakes-troubleshooting">Common Mistakes &amp; Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom / Error</th><th>Root Cause</th><th>Exact Fix</th></tr></thead><tbody><tr><td><code>#NUM!</code> in <code>=DATEDIF(</code></td><td>Start date is later than end date (<code>A2 &gt; B2</code>)</td><td>Wrap with <code>=IF(A2&lt;=B2,DATEDIF(A2,B2,&quot;m&quot;),-DATEDIF(B2,A2,&quot;m&quot;))</code></td></tr><tr><td>Wrong count from <code>&quot;md&quot;</code></td><td>Known Excel bug across certain leap-year and month-end dates</td><td>Replace <code>=DATEDIF(A2,B2,&quot;md&quot;)</code> with <code>=B2-EDATE(A2,DATEDIF(A2,B2,&quot;m&quot;))</code></td></tr><tr><td>Result shows <code>45687</code> instead of date</td><td>Cell format is set to <code>General</code> or <code>Number</code></td><td>Press <code>Ctrl+1</code> and apply <code>yyyy-mm-dd</code> or Short Date format</td></tr><tr><td>Off by 1 (or <code>-2</code> on same day)</td><td><code>NETWORKDAYS.INTL</code> is inclusive; <code>A2+1</code> reverses when <code>A2=B2</code></td><td>Use <code>=IF(B2&lt;=A2,0,NETWORKDAYS.INTL(A2+1,B2,1,$H$2:$H$3))</code></td></tr><tr><td>Wild 1900-era date or ~125-year count</td><td>Empty input cell evaluated silently as serial <code>0</code> (<code>1900-01-00</code>)</td><td>Guard with <code>=IF(COUNT(A2:B2)&lt;2,&quot;&quot;,...)</code> or <code>=IF(A2=&quot;&quot;,&quot;&quot;,...)</code></td></tr><tr><td><code>#VALUE!</code> in any date function</td><td>Date or holiday cell contains text, spaces, or <code>CHAR(160)</code></td><td>Check <code>=ISNUMBER(cell)</code>; clean with <code>=DATEVALUE(TRIM(SUBSTITUTE(cell,CHAR(160),&quot; &quot;)))</code></td></tr><tr><td>Holiday shifts when dragging down</td><td>Relative range (<code>H2:H3</code>) moves down row by row</td><td>Lock range with <code>$H$2:$H$3</code> or convert holidays to an Excel Table</td></tr><tr><td>Month-end drifts after <code>EDATE</code></td><td>Chaining <code>=EDATE(</code> from <code>2025-02-28</code> stays on the 28th in March</td><td>Anchor off the original date or use <code>=EOMONTH(A2,n)</code> for month-end schedules</td></tr></tbody></table></div>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="how-do-i-calculate-business-days-excluding-custom-weekends-and-holidays">How do I calculate business days excluding custom weekends and holidays?</h3>
+<p>Use <code>=NETWORKDAYS.INTL(start_date,end_date,weekend,holidays)</code>. Pass a preset code like <code>1</code> (Sat-Sun) or <code>11</code> (Sun only), or supply a 7-digit Mon-Sun string such as <code>&quot;0000110&quot;</code> (Fri-Sat off), and point the final argument at a locked range of holiday dates.</p>
+<h3 id="why-is-datedif-missing-from-excels-formula-autocomplete">Why is DATEDIF missing from Excel&#x27;s formula autocomplete?</h3>
+<p><code>=DATEDIF(</code> is a legacy compatibility function carried over from Lotus 1-2-3, so Excel intentionally omits it from IntelliSense tooltips. It still works in all modern Excel versions—type the full formula syntax and quotes manually, then press Enter.</p>
+<h3 id="does-networkdaysintl-count-both-the-start-date-and-end-date">Does NETWORKDAYS.INTL count both the start date and end date?</h3>
+<p>Yes. If <code>A2</code> and <code>B2</code> fall on the same non-holiday workday, <code>=NETWORKDAYS.INTL(A2,B2,1)</code> returns <code>1</code>. For elapsed workday differences that exclude the start day, use <code>=IF(B2&lt;=A2,0,NETWORKDAYS.INTL(A2+1,B2,1,$H$2:$H$3))</code> so same-day inputs return <code>0</code> instead of a negative count.</p>
+<h3 id="what-is-the-difference-between-edate-and-eomonth-for-monthly-deadlines">What is the difference between EDATE and EOMONTH for monthly deadlines?</h3>
+<p><code>=EDATE(start,months)</code> moves forward or backward while keeping the same day number (<code>2025-01-15</code> becomes <code>2025-04-15</code>), capping only if the target month is shorter. <code>=EOMONTH(start,months)</code> always snaps to the very last calendar day of the target month (<code>2025-01-15</code> becomes <code>2025-04-30</code>).</p></div>
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related Cheat Sheets</h2><div class="card-grid"><article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-filter-sort-unique-dynamic-arrays/">Excel FILTER, SORT &amp; UNIQUE Cheat Sheet: Dynamic Array Formulas</a></h3><p>Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.</p><a class="article-card__cta" href="/articles/excel-filter-sort-unique-dynamic-arrays/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">5 min read</span></div><h3><a href="/articles/excel-if-ifs-nested-logic/">Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas</a></h3><p>Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.</p><a class="article-card__cta" href="/articles/excel-if-ifs-nested-logic/">Read Cheat Sheet &rarr;</a></article>
+<article class="article-card"><div class="article-card__top"><span class="badge badge--excel">Excel Formulas</span><span class="article-card__time">6 min read</span></div><h3><a href="/articles/excel-text-cleaning-formulas/">Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT &amp; XMATCH</a></h3><p>Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.</p><a class="article-card__cta" href="/articles/excel-text-cleaning-formulas/">Read Cheat Sheet &rarr;</a></article></div></section>
+    </div>
+    <div class="print-source-footer" aria-hidden="true">Source: DeskCheatSheet &mdash; https://deskcheatsheet.pages.dev</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">DeskCheatSheet</div>
+          <p>Practical, copy-ready cheat sheets for Excel formulas, Windows 11 troubleshooting, workplace AI prompts, and instant browser calculators.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/excel/">Excel Formulas</a></li>
+            <li><a href="/google-sheets/">Google Sheets</a></li>
+            <li><a href="/windows-11/">Windows 11 Fixes</a></li>
+            <li><a href="/sql-regex/">SQL &amp; Regex</a></li>
+            <li><a href="/dev-tools/">VS Code &amp; Terminal</a></li>
+            <li><a href="/ai-prompts/">Work AI Prompts</a></li>
+            <li><a href="/calculators/">Free Tools &amp; Calculators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 DeskCheatSheet. All rights reserved.</span>
+        <span>Fast static guides &mdash; zero bloat, built for desk work.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script id="dcs-search-index" type="application/json">[{"title": "Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules", "url": "/articles/excel-conditional-formatting-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "Excel conditional formatting conditional formatting custom formulas highlight entire row Excel Excel duplicate values formula conditional formatting date rules Excel Manage Rules precedence"}, {"title": "Excel Date Math Cheat Sheet: Business Days, Months & Deadlines", "url": "/articles/excel-date-difference-working-days-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel calculate business days and months between two dates excel datedif formula examples excel networkdays intl holidays excel workday intl deadline calculator excel eomonth edate cheat sheet excel date difference working days"}, {"title": "Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas", "url": "/articles/excel-filter-sort-unique-dynamic-arrays/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel filter sort unique formula multiple criteria excel dynamic array formulas cheat sheet excel filter function multiple criteria excel sortby and unique formulas excel spill error troubleshooting"}, {"title": "Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas", "url": "/articles/excel-if-ifs-nested-logic/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "5 min read", "keywords": "excel if ifs cheat sheet excel if and or formula replace nested if excel excel if blank cell"}, {"title": "Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH", "url": "/articles/excel-text-cleaning-formulas/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel text cleaning formulas excel remove non breaking spaces char 160 textsplit textbefore textafter cheat sheet excel trim clean substitute"}, {"title": "INDEX MATCH Cheat Sheet: Left Lookups, Two-Way & Multi-Criteria Formulas", "url": "/articles/excel-index-match-guide/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel index match cheat sheet two way lookup index match index match multiple criteria index match vs xlookup"}, {"title": "SUMIFS and COUNTIFS Cheat Sheet: Multiple Criteria, Dates & Wildcards", "url": "/articles/excel-sumifs-countifs-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel sumifs cheat sheet countifs date range sumifs not equal to sumifs wildcard cell reference"}, {"title": "XLOOKUP in Excel: Complete Formula Cheat Sheet & Examples", "url": "/articles/excel-xlookup-cheat-sheet/", "category": "excel", "category_label": "Excel Formulas", "reading_time": "6 min read", "keywords": "excel xlookup cheat sheet xlookup multiple criteria xlookup vs vlookup fix xlookup #N/A"}, {"title": "Fix 100% Disk, High CPU & RAM Usage in Windows 11", "url": "/articles/windows-11-high-ram-cpu-usage-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 high ram usage fix windows 11 100 disk usage fix high cpu usage antimalware service executable sysmain windows 11 disable"}, {"title": "Fix Bluetooth Missing or Not Connecting in Windows 11", "url": "/articles/windows-11-bluetooth-not-working-missing-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 bluetooth disappeared or not connecting fix bluetooth missing windows 11 restart bthserv powershell windows 11 bluetooth toggle missing devmgmt.msc bluetooth adapter fix windows 11 bluetooth pairing error"}, {"title": "Fix Frozen or Unresponsive Taskbar in Windows 11 (Step-by-Step)", "url": "/articles/windows-11-taskbar-frozen-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 taskbar frozen fix windows 11 start menu not opening restart windows explorer taskbar powershell re-register taskbar windows 11"}, {"title": "Fix No Sound or Audio Not Working in Windows 11", "url": "/articles/windows-11-audio-no-sound-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 no sound fix windows 11 audio not working headphones restart windows audio service audio enhancements windows 11 off"}, {"title": "Fix Wi-Fi Connected But No Internet in Windows 11", "url": "/articles/windows-11-wifi-connected-no-internet-fix/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 wifi connected no internet fix netsh winsock reset windows 11 flush dns windows 11 wifi keeps disconnecting windows 11"}, {"title": "Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)", "url": "/articles/windows-11-update-stuck-error-0x8007000d/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "6 min read", "keywords": "windows 11 update error 0x8007000d windows 11 update stuck downloading fix 0x800f081f windows 11 reset softwaredistribution windows 11"}, {"title": "Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference", "url": "/articles/windows-11-keyboard-shortcuts-cheat-sheet/", "category": "windows-11", "category_label": "Windows 11 Fixes", "reading_time": "5 min read", "keywords": "windows 11 keyboard shortcuts windows 11 shortcuts cheat sheet windows 11 snap layouts shortcut windows 11 virtual desktop shortcuts win r run commands windows 11 windows 11 productivity hotkeys"}, {"title": "SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples", "url": "/articles/sql-joins-complete-cheat-sheet-examples/", "category": "sql-regex", "category_label": "SQL & Regex", "reading_time": "6 min read", "keywords": "sql joins cheat sheet inner join vs left join full outer join example sql anti join is null right join vs left join sql join syntax"}, {"title": "VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor", "url": "/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/", "category": "dev-tools", "category_label": "VS Code & Terminal", "reading_time": "6 min read", "keywords": "vs code keyboard shortcuts cheat sheet vs code multi cursor shortcuts vs code navigation shortcuts windows mac visual studio code keybindings vs code editing shortcuts"}, {"title": "AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers", "url": "/articles/ai-prompts-client-proposals-scope-of-work/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing client proposals and scope of work scope of work prompt template AI proposal generator prompts three tier pricing proposal prompt freelance agency SOW AI prompts"}, {"title": "AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis", "url": "/articles/ai-prompts-excel-data-analysis/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for excel formulas chatgpt gemini excel formula prompt debug excel formula error ai excel data analysis ai prompt"}, {"title": "AI Prompts for Fast Research, PDF Summarization & Executive Briefs", "url": "/articles/ai-prompts-research-summarization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for pdf summarization research comparison table ai prompt executive decision memo prompt prevent ai hallucinations summary"}, {"title": "AI Prompts for Meeting Notes, Summaries & Action Item Trackers", "url": "/articles/ai-prompts-meeting-notes-action-items/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "5 min read", "keywords": "ai prompts for meeting notes summarize meeting transcript action items executive meeting summary prompt decision log ai prompt"}, {"title": "AI Prompts for Resume Tailoring, ATS Keywords & Cover Letters", "url": "/articles/ai-prompts-resume-tailoring-cover-letters/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts to tailor resume to job description ats resume tailoring prompts ats keyword extraction prompt ai cover letter prompt star resume bullet prompt chatgpt resume optimization"}, {"title": "AI Prompts for Slide Decks, Presentations & Speaker Notes", "url": "/articles/ai-prompts-for-slide-decks-presentations-speaker-notes/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "AI prompts for presentations PowerPoint AI prompt templates Google Slides AI prompts AI speaker notes prompts executive pitch deck prompts"}, {"title": "AI Prompts for SOPs, Project Plans & Weekly Status Reports", "url": "/articles/ai-prompts-project-planning-sop/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for sop documentation project plan ai prompt template raci matrix prompt weekly status report rag prompt"}, {"title": "AI Prompts for SQL Queries, Joins, Debugging & Query Tuning", "url": "/articles/ai-prompts-sql-queries-debugging-optimization/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "ai prompts for writing and debugging sql queries sql query optimization prompts chatgpt sql joins cheat sheet sql debugging prompts explain plan ai prompt"}, {"title": "Work AI Prompts for Professional Emails: Follow-Ups, Declines & Escalations", "url": "/articles/ai-prompts-professional-emails/", "category": "ai-prompts", "category_label": "Work AI Prompts", "reading_time": "6 min read", "keywords": "work ai prompts for emails professional follow up email prompt polite decline ai prompt remove robotic ai tone emails"}, {"title": "PC Power Supply (PSU) Wattage & Headroom Calculator", "url": "/calculators/windows-11-psu-wattage-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc psu wattage calculator power supply size calculator gaming pc psu calculator rtx 5090 psu wattage 80 plus efficiency zone workstation power supply calculator transient spike headroom"}, {"title": "Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)", "url": "/calculators/windows-11-subnet-cidr-ip-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "ipv4 subnet calculator cidr calculator windows 11 powershell new-netipaddress subnet mask wildcard calculator usable host range calculator windows static ip command network broadcast address calculator"}, {"title": "Excel Column Letter to Number & Range Width Calculator", "url": "/calculators/excel-column-letter-number-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "excel column letter to number converter excel column number to letter vlookup col_index_num calculator excel r1c1 column reference excel column range width excel max column xfd 16384 excel address column formula"}, {"title": "VLOOKUP to XLOOKUP Formula Converter", "url": "/calculators/vlookup-to-xlookup-converter/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "vlookup to xlookup converter excel formula upgrade transform lookup_array return_array exact match iferror"}, {"title": "List to CSV Cleaner & Delimiter Formatter", "url": "/calculators/list-to-csv-cleaner/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "list to csv converter clean list remove duplicates trim spaces delimiter sql in clause excel text join"}, {"title": "Windows 11 Repair Script Builder (PowerShell & CMD)", "url": "/calculators/windows-11-repair-script-builder/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "windows 11 repair script generator powershell ps1 bat sfc scannow dism restorehealth flush dns reset windows update explorer"}, {"title": "Monitor PPI & Windows 11 Scaling Calculator", "url": "/calculators/monitor-ppi-scaling-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "monitor ppi calculator windows 11 display scaling 125 150 200 percent 27 inch 1440p 32 inch 4k dpi retina"}, {"title": "AI Token Counter & LLM API Cost Calculator", "url": "/calculators/ai-token-cost-calculator/", "category": "calculators", "category_label": "Free Tool · AI Prompts", "reading_time": "Interactive Tool", "keywords": "ai token counter llm api cost calculator prompt tokens pricing comparison gemini gpt-4o claude deepseek words"}, {"title": "PC Power Consumption & Electricity Cost Calculator", "url": "/calculators/pc-power-calculator/", "category": "calculators", "category_label": "Free Tool · Windows 11", "reading_time": "Interactive Tool", "keywords": "pc power calculator electricity cost watts kwh gaming pc psu energy bill"}, {"title": "Percentage Calculator & Excel Formula Helper", "url": "/calculators/percentage-calculator/", "category": "calculators", "category_label": "Free Tool · Excel", "reading_time": "Interactive Tool", "keywords": "percentage calculator percent change increase decrease discount markup reverse vat excel"}]</script>
+  <script src="/assets/js/app.js?v=4" defer></script>
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d08709533cb8453d9b0e849e72a837b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

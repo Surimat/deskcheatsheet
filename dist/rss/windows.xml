@@ -5,8 +5,17 @@
     <link>https://deskcheatsheet.pages.dev/windows-11/</link>
     <description>Step-by-step Windows 11 troubleshooting cheat sheets, command fixes, and PC power tools from DeskCheatSheet.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 20:08:02 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:02:20 GMT</lastBuildDate>
     <atom:link href="https://deskcheatsheet.pages.dev/rss/windows.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PC Power Supply (PSU) Wattage Calculator</title>
+      <link>https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/</link>
+      <description>Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance. Try this free browser tool now — no sign-up required! #Windows11 #Windows11Tips #TechSupport #PCFix #WindowsTroubleshooting</description>
+      <guid isPermaLink="true">https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/</guid>
+      <pubDate>Sat, 26 Dec 2026 10:02:20 GMT</pubDate>
+      <enclosure url="https://deskcheatsheet.pages.dev/pins/windows-11-psu-wattage-calculator.png" length="108504" type="image/png" />
+      <media:content url="https://deskcheatsheet.pages.dev/pins/windows-11-psu-wattage-calculator.png" medium="image" type="image/png" width="1000" height="1500" />
+    </item>
     <item>
       <title>Windows 11 IPv4 Subnet &amp; CIDR Calculator + PowerShell</title>
       <link>https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/</link>

@@ -7,6 +7,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 
 ## Free Interactive Online Tools
 
+- [PC Power Supply (PSU) Wattage & Headroom Calculator](https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/): Calculate exact PC power supply wattage for gaming and workstation builds with transient spike headroom, 50-70% efficiency zone, and 80 PLUS guidance.
 - [Windows 11 IPv4 Subnet & CIDR Calculator (With PowerShell Command)](https://deskcheatsheet.pages.dev/calculators/windows-11-subnet-cidr-ip-calculator/): Calculate IPv4 subnet mask, wildcard mask, network, broadcast, and usable hosts. Generate a copy-ready Windows 11 PowerShell New-NetIPAddress command.
 - [Excel Column Letter to Number & Range Width Calculator](https://deskcheatsheet.pages.dev/calculators/excel-column-letter-number-converter/): Convert Excel column letters (A-XFD) to numbers bidirectionally, get R1C1 notation, calculate VLOOKUP col_index_num, and copy ready-to-use Excel formulas.
 - [VLOOKUP to XLOOKUP Formula Converter](https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/): Convert any Excel VLOOKUP formula into a clean, modern XLOOKUP formula instantly — with column range calculation, IFERROR unwrapping, argument breakdown, and 1-click copy.
@@ -20,6 +21,7 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 ## Excel Formula Cheat Sheets
 
 - [Excel Conditional Formatting Cheat Sheet: Custom Formulas & Rules](https://deskcheatsheet.pages.dev/articles/excel-conditional-formatting-cheat-sheet/): Master Excel conditional formatting with copy-ready custom formulas to highlight entire rows, spot duplicates, flag due dates, and fix rule conflicts.
+- [Excel Date Math Cheat Sheet: Business Days, Months & Deadlines](https://deskcheatsheet.pages.dev/articles/excel-date-difference-working-days-formulas/): Calculate business days, exact months, and deadlines in Excel with DATEDIF, NETWORKDAYS.INTL, WORKDAY.INTL, EOMONTH, and EDATE copy-ready formulas.
 - [Excel FILTER, SORT & UNIQUE Cheat Sheet: Dynamic Array Formulas](https://deskcheatsheet.pages.dev/articles/excel-filter-sort-unique-dynamic-arrays/): Master Excel FILTER, SORT, UNIQUE, and SORTBY dynamic array formulas. Copy-ready examples for multiple criteria, if_empty handling, and spill error fixes.
 - [Excel IF, IFS, AND, OR Cheat Sheet: Clean Conditional Formulas](https://deskcheatsheet.pages.dev/articles/excel-if-ifs-nested-logic/): Write clean, readable Excel conditional formulas using IF, IFS, SWITCH, AND, and OR — with blank-cell handling, tiered logic tables, and debugging tips.
 - [Excel Text Cleaning Cheat Sheet: TEXTSPLIT, TRIM, CLEAN, LEFT & XMATCH](https://deskcheatsheet.pages.dev/articles/excel-text-cleaning-formulas/): Fix messy CSV imports and web-scraped spreadsheets fast with Excel TRIM, CLEAN, SUBSTITUTE, TEXTSPLIT, TEXTBEFORE, TEXTAFTER, and PROPER.
@@ -37,8 +39,17 @@ All interactive tools run 100% client-side in the browser with no sign-up or ext
 - [Fix Windows 11 Update Stuck or Failing (0x8007000d, 0x800f081f, 0x80240034)](https://deskcheatsheet.pages.dev/articles/windows-11-update-stuck-error-0x8007000d/): Resolve stuck downloads and Windows 11 Update error codes 0x8007000d, 0x800f081f, and 0x80240034 by resetting SoftwareDistribution, catroot2, DISM, and SFC.
 - [Windows 11 Keyboard Shortcuts Cheat Sheet: Fast Office Reference](https://deskcheatsheet.pages.dev/articles/windows-11-keyboard-shortcuts-cheat-sheet/): Master essential Windows 11 keyboard shortcuts for window snapping, virtual desktops, screenshots, File Explorer, and fast Win+R Run commands.
 
+## SQL & Regex Pattern Cheat Sheets
+
+- [SQL JOINs Cheat Sheet: INNER, LEFT, RIGHT, FULL & Anti-Join Examples](https://deskcheatsheet.pages.dev/articles/sql-joins-complete-cheat-sheet-examples/): Master SQL JOINs with this copy-ready cheat sheet covering INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and anti-join examples plus common pitfalls.
+
+## VS Code & Terminal Cheat Sheets
+
+- [VS Code Keyboard Shortcuts Cheat Sheet: Editing, Navigation & Multi-Cursor](https://deskcheatsheet.pages.dev/articles/vs-code-keyboard-shortcuts-cheat-sheet-windows-mac/): Master VS Code keyboard shortcuts for Windows, Linux, and macOS with verified tables for navigation, line editing, multi-cursor selection, and keybindings.
+
 ## Workplace AI Prompt Cheat Sheets
 
+- [AI Prompts for Client Proposals, Scopes of Work & Pricing Tiers](https://deskcheatsheet.pages.dev/articles/ai-prompts-client-proposals-scope-of-work/): Copy-ready AI prompts for writing client proposals, scope of work documents, milestones, Out of Scope clauses, and 3-tier pricing tables fast.
 - [AI Prompts for Excel Formulas, Data Cleaning & Pivot Analysis](https://deskcheatsheet.pages.dev/articles/ai-prompts-excel-data-analysis/): Get bug-free Excel formulas, #N/A debugging, Power Query M steps, and KPI summaries from AI by specifying sheet layout, Excel version, and edge cases.
 - [AI Prompts for Fast Research, PDF Summarization & Executive Briefs](https://deskcheatsheet.pages.dev/articles/ai-prompts-research-summarization/): Distill long PDFs, vendor proposals, and multi-source research into accurate comparison tables and 1-page decision memos with anti-hallucination AI prompts.
 - [AI Prompts for Meeting Notes, Summaries & Action Item Trackers](https://deskcheatsheet.pages.dev/articles/ai-prompts-meeting-notes-action-items/): Turn messy meeting transcripts and bullet notes into clean action-item tables, decision logs, and stakeholder recap emails using structured AI prompts.
