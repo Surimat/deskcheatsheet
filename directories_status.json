@@ -1,0 +1,130 @@
+{
+  "project": "DeskCheatSheet",
+  "website": "https://deskcheatsheet.pages.dev/",
+  "updated_at": "2026-12-26T17:21:00Z",
+  "budget_spent_usd": 0,
+  "launch_kit_local_dir": "launch_kit/",
+  "directories": [
+    {
+      "name": "DevHunt",
+      "url": "https://devhunt.org/",
+      "status": "published",
+      "submission_url": "https://devhunt.org/tool/deskcheatsheet",
+      "dashboard_url": "https://devhunt.org/account/tools?free=DeskCheatSheet",
+      "tab_open": false,
+      "manual_action": null,
+      "notes": "Submitted via $0 Free launch queue with logo_512.png, 3 screenshots (01-home.png, 02-sheets-query.png, 03-xlookup.png), categories (Helpers, Docs, Code, DevOps), and first maker comment."
+    },
+    {
+      "name": "SaaSHub",
+      "url": "https://www.saashub.com/",
+      "status": "needs_manual_step",
+      "submission_url": "https://www.saashub.com/services/new?url=https%3A%2F%2Fdeskcheatsheet.pages.dev%2F&commit=Continue",
+      "tab_open": true,
+      "manual_action": "In the open SaaSHub tab, enter your contact email into the required 'Contact email' field, scroll to 'Submission Type', and click the Free ($0) button (avoid paid Priority buttons).",
+      "notes": "Verified not previously listed. Filled URL, Product Name, Tagline, Categories (Free Tools, Productivity, Developer Tools, Spreadsheets, Web App, Cheat Sheets), and Competitors (DevDocs, OverAPI, DevToys). Note: SaaSHub guidelines state free subdomains may be declined during editorial review."
+    },
+    {
+      "name": "Uneed",
+      "url": "https://www.uneed.best/",
+      "status": "needs_manual_step",
+      "submission_url": "https://www.uneed.best/submit-a-tool",
+      "tab_open": true,
+      "manual_action": "In the open Uneed tab, sign in or create an account via Google or email, upload logo/screenshots from launch_kit/ if prompted, and choose the Free ($0) 'Join the line' launch queue.",
+      "notes": "Confirmed Free ($0) queue ('Join the line') is currently available. Filled Product Name (DeskCheatSheet) and URL (https://deskcheatsheet.pages.dev/) and ran site preview scan before login gate."
+    },
+    {
+      "name": "Fazier",
+      "url": "https://fazier.com/",
+      "status": "needs_manual_step",
+      "submission_url": "https://fazier.com/submit",
+      "tab_open": true,
+      "manual_action": "In the open Fazier tab, sign in with Google or email to access the submission form and submit under the Basic (Free) tier using launch_kit/copy.md and images. Note that Basic (Free) states a backlink/embed badge requirement on your site; skip if you prefer not to add a backlink.",
+      "notes": "Confirmed Basic (Free, $0) listing tier exists. Submission form is gated behind Google/Email login (no GitHub login option)."
+    },
+    {
+      "name": "AlternativeTo",
+      "url": "https://alternativeto.net/",
+      "status": "needs_manual_step",
+      "submission_url": "https://alternativeto.net/",
+      "tab_open": true,
+      "manual_action": "Complete the Cloudflare security verification in the open AlternativeTo tab, sign in, open Add Application, and submit DeskCheatSheet as a Free Online/Web App using launch_kit/copy.md and launch_kit/ screenshots.",
+      "notes": "Returned HTTP 403 Cloudflare security verification immediately on load; anti-bot challenge was not bypassed."
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/",
+      "status": "needs_manual_step",
+      "submission_url": "https://www.producthunt.com/",
+      "tab_open": true,
+      "manual_action": "Complete the Cloudflare security verification in the open Product Hunt tab and sign in via Google or GitHub; then either create the DeskCheatSheet draft using launch_kit/copy.md, logo_512.png, and 01-home.png..05-sql-cheatsheet.png (choose publish now or schedule 00:01 PST), or reply to have the browser agent finish populating the draft.",
+      "notes": "Returned HTTP 403 Cloudflare security verification immediately on load; anti-bot challenge was not bypassed."
+    },
+    {
+      "name": "SimpleLister",
+      "url": "https://simplelister.com/",
+      "status": "needs_manual_step",
+      "submission_url": null,
+      "tab_open": false,
+      "manual_action": "Do not submit to simplelister.com: the domain timed out and redirected to an unrelated gambling/spam domain (earlystagedesignjobs.com). Skip unless SimpleLister relocates to a verified official domain.",
+      "notes": "Skipped because domain appears hijacked/redirecting to spam."
+    }
+  ],
+  "github_prs": [
+    {
+      "name": "utilzyhubtools/awesome-online-tools",
+      "url": "https://github.com/utilzyhubtools/awesome-online-tools",
+      "status": "pending_review",
+      "submission_url": "https://github.com/utilzyhubtools/awesome-online-tools/pull/991",
+      "pr_number": 991,
+      "target_file": "_data/tools.json",
+      "section": "Developer Tools",
+      "manual_action": null,
+      "notes": "Added DeskCheatSheet JSON entry (22-word factual description, pricing Free, featured false) per CONTRIBUTING.md."
+    },
+    {
+      "name": "detailyang/awesome-cheatsheet",
+      "url": "https://github.com/detailyang/awesome-cheatsheet",
+      "status": "pending_review",
+      "submission_url": "https://github.com/detailyang/awesome-cheatsheet/pull/175",
+      "pr_number": 175,
+      "target_file": "README.md",
+      "section": "Databases -> SQL",
+      "manual_action": null,
+      "notes": "Added SQL Window Functions Cheat Sheet entry matching existing nested format."
+    },
+    {
+      "name": "atakanaltok/awesome-useful-websites",
+      "url": "https://github.com/atakanaltok/awesome-useful-websites",
+      "status": "pending_review",
+      "submission_url": "https://github.com/atakanaltok/awesome-useful-websites/pull/524",
+      "pr_number": 524,
+      "target_file": "README.md",
+      "section": "Tools",
+      "manual_action": null,
+      "notes": "Added DeskCheatSheet under Tools after verifying no duplicate."
+    },
+    {
+      "name": "danhuss/awesome-sql",
+      "url": "https://github.com/danhuss/awesome-sql",
+      "status": "pending_review",
+      "submission_url": "https://github.com/danhuss/awesome-sql/pull/114",
+      "pr_number": 114,
+      "target_file": "README.md",
+      "section": "Resources",
+      "manual_action": null,
+      "notes": "Added DeskCheatSheet SQL Reference (JOINs & Window Functions) under Resources."
+    },
+    {
+      "name": "sancarn/awesome-excel",
+      "url": "https://github.com/sancarn/awesome-excel",
+      "status": "pending_review",
+      "submission_url": "https://github.com/sancarn/awesome-excel/pull/97",
+      "pr_number": 97,
+      "target_file": "README.md",
+      "section": "External Tools",
+      "manual_action": null,
+      "notes": "Added VLOOKUP to XLOOKUP Formula Converter under External Tools per CURATION.md and CONTRIBUTION.md."
+    }
+  ]
+}

@@ -7,3 +7,4 @@ venv/
 Thumbs.db
 daily_report.json
 syndication_report.json
+launch_kit/
