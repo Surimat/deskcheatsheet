@@ -646,6 +646,7 @@ def format_russian_report(
     indexnow_urls: str = "",
     syndication_summary: str = "",
     catalog_status: str = "",
+    mastodon_status: str = "",
 ) -> str:
     pub_norm = (publish_status or "unknown").strip().lower()
     dep_norm = (deploy_status or "unknown").strip().lower()
@@ -820,6 +821,9 @@ def format_russian_report(
     clean_synd = (syndication_summary or "").strip()
     if clean_synd:
         synd_parts.append(_esc(clean_synd))
+    clean_masto = (mastodon_status or "").strip()
+    if clean_masto and "mastodon" not in clean_synd.lower():
+        synd_parts.append(f"Mastodon: {_esc(clean_masto)}")
     clean_cat = (catalog_status or "").strip().lower()
     if clean_cat:
         cat_label = CATALOG_STATUS_SHORT.get(clean_cat, clean_cat)
@@ -961,7 +965,12 @@ def main() -> None:
     parser.add_argument(
         "--syndication-summary",
         default=os.environ.get("SYNDICATION_SUMMARY", ""),
-        help="Compact Dev.to / Gists / Bluesky syndication summary.",
+        help="Compact Dev.to / Gists / Bluesky / Mastodon syndication summary.",
+    )
+    parser.add_argument(
+        "--mastodon-status",
+        default=os.environ.get("MASTODON_STATUS", ""),
+        help="Optional Mastodon status override when not already present in syndication summary.",
     )
     parser.add_argument(
         "--catalog-status",
@@ -1039,6 +1048,7 @@ def main() -> None:
         indexnow_urls=args.indexnow_urls,
         syndication_summary=args.syndication_summary,
         catalog_status=args.catalog_status,
+        mastodon_status=args.mastodon_status,
     )
 
     if args.dry_run:

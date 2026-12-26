@@ -4,8 +4,9 @@ External distribution & auto-syndication for DeskCheatSheet:
   1. Dev.to REST API (up to 2 new articles/UTC day with canonical_url & OG cover)
   2. GitHub Gists REST API (up to 2 public practical snippets/UTC day via CATALOG_GH_TOKEN)
   3. Bluesky AT Protocol API (up to 3 posts/UTC day with OG image card & hashtag facets)
+  4. Mastodon REST API (up to 3 public posts/UTC day with OG image & alt-text)
 
-Uses Python standard library only (urllib, json, base64, hashlib, re, subprocess).
+Uses Python standard library only (urllib, json, uuid, time, hashlib, re, subprocess).
 Tracks published state and daily UTC quotas in `syndicated_articles.json`.
 
 Secrets are read strictly from environment variables:
@@ -13,6 +14,8 @@ Secrets are read strictly from environment variables:
   - CATALOG_GH_TOKEN (fallback: GH_TOKEN or local authenticated `gh` CLI)
   - BLUESKY_HANDLE
   - BLUESKY_APP_PASSWORD
+  - MASTODON_INSTANCE
+  - MASTODON_ACCESS_TOKEN
 
 Never prints or logs API keys, tokens, or passwords.
 Exits 0 on transient network/API/missing-secret conditions unless --strict is passed.
@@ -32,6 +35,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -51,8 +55,13 @@ BLUESKY_XRPC_BASE = "https://bsky.social/xrpc"
 DEFAULT_DEVTO_DAILY_LIMIT = 2
 DEFAULT_GIST_DAILY_LIMIT = 2
 DEFAULT_BLUESKY_DAILY_LIMIT = 3
+DEFAULT_MASTODON_DAILY_LIMIT = 3
 BLUESKY_MAX_TEXT_CHARS = 260
 BLUESKY_MAX_BLOB_BYTES = 900 * 1024  # 900 KB safety ceiling (< 1 MB ATProto limit)
+MASTODON_MAX_TEXT_CHARS = 460
+MASTODON_MAX_MEDIA_BYTES = 10 * 1024 * 1024  # 10 MB safety ceiling
+MASTODON_MEDIA_POLL_TIMEOUT_SECONDS = 15.0
+MASTODON_MEDIA_POLL_INTERVAL_SECONDS = 1.5
 
 # Dev.to allows max 4 tags, lowercase alphanumeric only (no hyphens/spaces)
 DEVTO_CATEGORY_TAGS: Dict[str, List[str]] = {
@@ -71,6 +80,15 @@ BLUESKY_CATEGORY_TAGS: Dict[str, List[str]] = {
     "sql-regex": ["#SQL", "#Regex", "#DevTools"],
     "dev-tools": ["#VSCode", "#DevTools", "#Terminal"],
     "ai-prompts": ["#AI", "#PromptEngineering", "#Productivity"],
+}
+
+MASTODON_CATEGORY_TAGS: Dict[str, List[str]] = {
+    "excel": ["#Excel", "#Spreadsheets", "#Productivity", "#CheatSheet"],
+    "google-sheets": ["#GoogleSheets", "#Spreadsheets", "#Productivity", "#CheatSheet"],
+    "windows-11": ["#Windows11", "#PowerShell", "#TechTips", "#SysAdmin"],
+    "sql-regex": ["#SQL", "#Regex", "#Database", "#DevTools"],
+    "dev-tools": ["#VSCode", "#Terminal", "#DevTools", "#Productivity"],
+    "ai-prompts": ["#AIPrompts", "#PromptEngineering", "#Productivity", "#AI"],
 }
 
 CATEGORY_PRIORITY_BOOST: Dict[str, int] = {
@@ -1184,6 +1202,283 @@ def publish_to_bluesky(
 
 
 # ---------------------------------------------------------------------------
+# Channel 4: Mastodon (Official REST API, pure stdlib)
+# ---------------------------------------------------------------------------
+
+def _normalize_mastodon_instance(raw_instance: str) -> str:
+    inst = (raw_instance or "").strip().rstrip("/")
+    if not inst:
+        return ""
+    if not inst.startswith(("http://", "https://")):
+        inst = "https://" + inst
+    return inst.rstrip("/")
+
+
+def _build_mastodon_alt_text(item: Dict[str, Any]) -> str:
+    """Build accessible English alt-text for the Mastodon OG preview image."""
+    kind_label = "free browser tool" if item.get("kind") == "tool" else "cheat sheet"
+    title = " ".join(str(item.get("title") or "").split())
+    desc = " ".join(str(item.get("description") or "").split())
+    alt = f"DeskCheatSheet {kind_label} preview card: {title}."
+    if desc:
+        alt = f"{alt} {desc}"
+    return _trim_text(alt, 450)
+
+
+def _build_mastodon_status_text(item: Dict[str, Any]) -> str:
+    """
+    Build concise English Mastodon post text (<= 460 chars) with direct canonical link
+    and 3-4 CamelCase hashtags.
+    """
+    tags = list(
+        MASTODON_CATEGORY_TAGS.get(
+            item["category"], ["#Productivity", "#DevTools", "#CheatSheet"]
+        )
+    )[:4]
+    tags_line = " ".join(tags)
+    url = str(item["canonical_url"]).strip()
+    prefix = "Free browser tool: " if item.get("kind") == "tool" else "Desk cheat sheet: "
+    cta = (
+        "Try it free in your browser (100% client-side):"
+        if item.get("kind") == "tool"
+        else "Read the copy-ready guide:"
+    )
+
+    title_clean = " ".join(str(item["title"]).split())
+    desc_clean = " ".join(str(item["description"]).split())
+
+    tail = f"\n\n{cta}\n{url}\n\n{tags_line}"
+    budget = MASTODON_MAX_TEXT_CHARS - len(tail)
+    if budget < 40:
+        tail = f"\n\n{url}\n\n{tags_line}"
+        budget = MASTODON_MAX_TEXT_CHARS - len(tail)
+
+    head = f"{prefix}{title_clean}"
+    if desc_clean:
+        candidate = f"{head}\n\n{desc_clean}"
+        if len(candidate) <= budget:
+            head = candidate
+        else:
+            rem = budget - len(head) - 2
+            if rem >= 45:
+                head = f"{head}\n\n{_trim_text(desc_clean, rem)}"
+            else:
+                head = _trim_text(head, budget)
+    elif len(head) > budget:
+        head = _trim_text(head, budget)
+
+    full_text = f"{head}{tail}"
+    if len(full_text) > MASTODON_MAX_TEXT_CHARS:
+        short_tail = f"\n\n{url}\n\n{tags_line}"
+        allowed = max(20, MASTODON_MAX_TEXT_CHARS - len(short_tail))
+        full_text = f"{_trim_text(f'{prefix}{title_clean}', allowed)}{short_tail}"
+    return full_text
+
+
+def _encode_multipart_form_data(
+    fields: Dict[str, str],
+    file_field: str,
+    filename: str,
+    file_bytes: bytes,
+    content_type: str = "image/png",
+) -> Tuple[bytes, str]:
+    """Encode multipart/form-data request body using Python standard library only."""
+    boundary = f"----DeskCheatSheetBoundary{uuid.uuid4().hex}"
+    chunks: List[bytes] = []
+    for name, value in fields.items():
+        chunks.append(f"--{boundary}\r\n".encode("utf-8"))
+        chunks.append(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode("utf-8"))
+        chunks.append(str(value).encode("utf-8"))
+        chunks.append(b"\r\n")
+
+    safe_filename = re.sub(r'["\\\r\n]', "_", filename) or "preview.png"
+    chunks.append(f"--{boundary}\r\n".encode("utf-8"))
+    chunks.append(
+        f'Content-Disposition: form-data; name="{file_field}"; filename="{safe_filename}"\r\n'.encode(
+            "utf-8"
+        )
+    )
+    chunks.append(f"Content-Type: {content_type}\r\n\r\n".encode("utf-8"))
+    chunks.append(file_bytes)
+    chunks.append(b"\r\n")
+    chunks.append(f"--{boundary}--\r\n".encode("utf-8"))
+    return b"".join(chunks), f"multipart/form-data; boundary={boundary}"
+
+
+def mastodon_upload_media(
+    instance_url: str,
+    access_token: str,
+    image_path: Path,
+    alt_text: str,
+    timeout: int = 30,
+) -> Tuple[Optional[str], str]:
+    """
+    Upload horizontal OG PNG preview via POST /api/v2/media (multipart/form-data)
+    with mandatory English alt-text. On HTTP 202, polls GET /api/v1/media/<id>
+    every ~1.5s up to 15s until processing completes. Never logs access_token.
+    """
+    candidates: List[Path] = [image_path]
+    default_og = DIST_DIR / "og" / "default.png"
+    if default_og.is_file() and default_og != image_path:
+        candidates.append(default_og)
+
+    chosen: Optional[Path] = None
+    raw_bytes: Optional[bytes] = None
+    for cand in candidates:
+        if not cand.is_file():
+            continue
+        size = cand.stat().st_size
+        if 0 < size <= MASTODON_MAX_MEDIA_BYTES:
+            chosen = cand
+            raw_bytes = cand.read_bytes()
+            break
+    if not chosen or not raw_bytes:
+        return None, "OG image file missing or exceeds size limit"
+
+    body_bytes, content_type = _encode_multipart_form_data(
+        fields={"description": alt_text},
+        file_field="file",
+        filename=chosen.name,
+        file_bytes=raw_bytes,
+        content_type="image/png",
+    )
+    upload_url = f"{instance_url}/api/v2/media"
+    req = urllib.request.Request(
+        upload_url,
+        data=body_bytes,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": content_type,
+            "Accept": "application/json",
+            "User-Agent": "DeskCheatSheet-Syndicator/2.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", resp.getcode()))
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        err_text = ""
+        try:
+            err_text = exc.read().decode("utf-8", errors="replace")[:220]
+        except Exception:
+            pass
+        return None, f"Mastodon media HTTP {exc.code}: {err_text or exc.reason}"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return None, f"Mastodon media network error ({type(exc).__name__})"
+    except Exception as exc:
+        return None, f"Mastodon media error ({type(exc).__name__})"
+
+    media_id = str(payload.get("id") or "").strip()
+    if not media_id:
+        return None, f"Mastodon media HTTP {status} response missing id"
+
+    if status == 200 and payload.get("url"):
+        return media_id, ""
+
+    # HTTP 202 (async processing) — poll GET /api/v1/media/<id> until HTTP 200 (max 15s)
+    poll_url = f"{instance_url}/api/v1/media/{media_id}"
+    deadline = time.monotonic() + MASTODON_MEDIA_POLL_TIMEOUT_SECONDS
+    while time.monotonic() < deadline:
+        time.sleep(MASTODON_MEDIA_POLL_INTERVAL_SECONDS)
+        poll_req = urllib.request.Request(
+            poll_url,
+            method="GET",
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Accept": "application/json",
+                "User-Agent": "DeskCheatSheet-Syndicator/2.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(poll_req, timeout=timeout) as poll_resp:
+                p_status = int(getattr(poll_resp, "status", poll_resp.getcode()))
+                p_body = json.loads(poll_resp.read().decode("utf-8", errors="replace"))
+                if p_status == 200 and p_body.get("url"):
+                    return media_id, ""
+                # HTTP 206 Partial Content indicates Mastodon is still processing
+        except urllib.error.HTTPError as exc:
+            return None, f"Mastodon media poll HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError, OSError):
+            continue
+        except Exception:
+            continue
+
+    return None, "Mastodon media processing timed out after 15s"
+
+
+def publish_to_mastodon(
+    instance_url: str,
+    access_token: str,
+    item: Dict[str, Any],
+    timeout: int = 30,
+) -> Tuple[bool, Optional[Dict[str, Any]], str]:
+    """
+    Publish a public English status to Mastodon with attached OG preview image
+    and Idempotency-Key header. Never logs access_token.
+    """
+    status_text = _build_mastodon_status_text(item)
+    alt_text = _build_mastodon_alt_text(item)
+
+    media_id: Optional[str] = None
+    og_path = item.get("og_path")
+    if isinstance(og_path, Path):
+        media_id, media_err = mastodon_upload_media(instance_url, access_token, og_path, alt_text)
+        if not media_id and media_err:
+            print(f"[Syndicate][Mastodon] Warning: media upload skipped for {item['slug']} ({media_err}).")
+
+    payload: Dict[str, Any] = {
+        "status": status_text,
+        "visibility": "public",
+        "language": "en",
+    }
+    if media_id:
+        payload["media_ids"] = [media_id]
+
+    idem_key = str(uuid.uuid5(uuid.NAMESPACE_URL, f"dcs-mastodon:{_today_utc()}:{item['slug']}"))
+    url = f"{instance_url}/api/v1/statuses"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json; charset=utf-8",
+            "Accept": "application/json",
+            "Idempotency-Key": idem_key,
+            "User-Agent": "DeskCheatSheet-Syndicator/2.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", resp.getcode()))
+            body = json.loads(resp.read().decode("utf-8", errors="replace"))
+            post_url = str(body.get("url") or "").strip()
+            if status in (200, 201) and post_url:
+                return True, {
+                    "id": str(body.get("id") or ""),
+                    "url": post_url,
+                    "instance": instance_url,
+                    "media_id": media_id or "",
+                    "has_media": bool(media_id),
+                    "published_at": _utc_now_iso(),
+                }, ""
+            return False, None, f"Unexpected Mastodon status HTTP {status}"
+    except urllib.error.HTTPError as exc:
+        err_text = ""
+        try:
+            err_text = exc.read().decode("utf-8", errors="replace")[:220]
+        except Exception:
+            pass
+        return False, None, f"Mastodon HTTP {exc.code}: {err_text or exc.reason}"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return False, None, f"Mastodon network error ({type(exc).__name__})"
+    except Exception as exc:
+        return False, None, f"Mastodon unexpected error ({type(exc).__name__})"
+
+
+# ---------------------------------------------------------------------------
 # Summary & CLI Entrypoint
 # ---------------------------------------------------------------------------
 
@@ -1222,6 +1517,7 @@ def build_compact_summary(report: Dict[str, Any]) -> str:
         _fmt("Dev.to", "devto"),
         _fmt("Gists", "gists"),
         _fmt("Bluesky", "bluesky"),
+        _fmt("Mastodon", "mastodon"),
     ])
 
 
@@ -1240,7 +1536,7 @@ def _record_item(state: Dict[str, Any], item: Dict[str, Any], channel: str, meta
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Syndicate DeskCheatSheet content to Dev.to, GitHub Gists, and Bluesky."
+        description="Syndicate DeskCheatSheet content to Dev.to, GitHub Gists, Bluesky, and Mastodon."
     )
     parser.add_argument("--site-url", default=os.environ.get("SITE_URL", DEFAULT_SITE_URL))
     parser.add_argument("--state-path", type=Path, default=STATE_PATH)
@@ -1248,8 +1544,9 @@ def main() -> None:
     parser.add_argument("--max-devto", type=int, default=DEFAULT_DEVTO_DAILY_LIMIT)
     parser.add_argument("--max-gists", type=int, default=DEFAULT_GIST_DAILY_LIMIT)
     parser.add_argument("--max-bluesky", type=int, default=DEFAULT_BLUESKY_DAILY_LIMIT)
+    parser.add_argument("--max-mastodon", type=int, default=DEFAULT_MASTODON_DAILY_LIMIT)
     parser.add_argument("--slugs", nargs="*", help="Optional explicit slugs to target.")
-    parser.add_argument("--only", choices=["all", "devto", "gists", "bluesky"], default="all")
+    parser.add_argument("--only", choices=["all", "devto", "gists", "bluesky", "mastodon"], default="all")
     parser.add_argument("--dry-run", action="store_true", help="Preview selected items and payloads without API calls.")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any configured channel fails.")
     args = parser.parse_args()
@@ -1262,17 +1559,21 @@ def main() -> None:
 
     today = _today_utc()
     today_counts = state.setdefault("daily_counts", {}).setdefault(
-        today, {"devto": 0, "gists": 0, "bluesky": 0}
+        today, {"devto": 0, "gists": 0, "bluesky": 0, "mastodon": 0}
     )
+    today_counts.setdefault("mastodon", 0)
     devto_quota = max(0, args.max_devto - int(today_counts.get("devto") or 0))
     gists_quota = max(0, args.max_gists - int(today_counts.get("gists") or 0))
     bsky_quota = max(0, args.max_bluesky - int(today_counts.get("bluesky") or 0))
+    masto_quota = max(0, args.max_mastodon - int(today_counts.get("mastodon") or 0))
 
     devto_key = (os.environ.get("DEVTO_API_KEY") or "").strip()
     gh_token = _resolve_github_token()
     gh_available = bool(gh_token or shutil.which("gh") or shutil.which("gh.cmd") or shutil.which("gh.exe"))
     bsky_handle = (os.environ.get("BLUESKY_HANDLE") or "").strip().lstrip("@")
     bsky_password = (os.environ.get("BLUESKY_APP_PASSWORD") or "").strip()
+    masto_instance = _normalize_mastodon_instance(os.environ.get("MASTODON_INSTANCE") or "")
+    masto_token = (os.environ.get("MASTODON_ACCESS_TOKEN") or "").strip()
 
     report: Dict[str, Any] = {
         "generated_at": _utc_now_iso(),
@@ -1281,6 +1582,7 @@ def main() -> None:
         "devto": {"status": "unconfigured", "published": [], "errors": []},
         "gists": {"status": "unconfigured", "published": [], "errors": []},
         "bluesky": {"status": "unconfigured", "published": [], "errors": []},
+        "mastodon": {"status": "unconfigured", "published": [], "errors": []},
     }
 
     if args.dry_run:
@@ -1289,6 +1591,7 @@ def main() -> None:
             ("Dev.to", articles, "devto", devto_quota),
             ("Gists", all_items, "gists", gists_quota),
             ("Bluesky", all_items, "bluesky", bsky_quota),
+            ("Mastodon", all_items, "mastodon", masto_quota),
         ):
             cands = select_candidates(pool, state, chan, quota, args.slugs)
             print(f"[Syndicate] {label} candidates ({len(cands)}/{quota} left today):")
@@ -1301,6 +1604,11 @@ def main() -> None:
                     txt, fac = _build_bluesky_post_text_and_facets(it)
                     og_sz = it["og_path"].stat().st_size if it["og_path"].is_file() else 0
                     print(f"  - [{it['kind']}] {it['slug']} -> {len(txt)}c, {len(fac)} tags, og={og_sz}B")
+                elif chan == "mastodon":
+                    txt = _build_mastodon_status_text(it)
+                    alt = _build_mastodon_alt_text(it)
+                    og_sz = it["og_path"].stat().st_size if it["og_path"].is_file() else 0
+                    print(f"  - [{it['kind']}] {it['slug']} -> {len(txt)}c, alt={len(alt)}c, og={og_sz}B")
                 else:
                     print(f"  - [{it['kind']}] {it['slug']} -> canonical={it['canonical_url']} tags={_devto_tags(it)}")
         sys.exit(0)
@@ -1421,6 +1729,47 @@ def main() -> None:
         else:
             print("[Syndicate][Bluesky] BLUESKY_HANDLE or BLUESKY_APP_PASSWORD not set — skipping Bluesky.")
 
+    # 4. Mastodon (Official REST API)
+    if args.only in ("all", "mastodon"):
+        if masto_instance and masto_token:
+            if masto_quota == 0:
+                report["mastodon"]["status"] = "quota_reached"
+                print(
+                    f"[Syndicate][Mastodon] Daily limit reached ({today_counts.get('mastodon', 0)}/{args.max_mastodon})."
+                )
+            else:
+                masto_cands = select_candidates(all_items, state, "mastodon", masto_quota, args.slugs)
+                if not masto_cands:
+                    report["mastodon"]["status"] = "up_to_date"
+                    print("[Syndicate][Mastodon] All live tools and articles are already posted.")
+                else:
+                    report["mastodon"]["status"] = "ok"
+                    for idx, item in enumerate(masto_cands):
+                        if idx > 0:
+                            time.sleep(2)
+                        ok, meta, err = publish_to_mastodon(masto_instance, masto_token, item)
+                        if ok and meta:
+                            _record_item(state, item, "mastodon", meta)
+                            today_counts["mastodon"] = int(today_counts.get("mastodon") or 0) + 1
+                            state_dirty = True
+                            report["mastodon"]["published"].append(
+                                {
+                                    "slug": item["slug"],
+                                    "title": item["title"],
+                                    "url": meta["url"],
+                                    "has_media": meta["has_media"],
+                                }
+                            )
+                            print(f"[Syndicate][Mastodon] Published: {item['slug']} -> {meta['url']}")
+                        else:
+                            had_error = True
+                            report["mastodon"]["errors"].append(f"{item['slug']}: {err}")
+                            print(f"[Syndicate][Mastodon] Error for {item['slug']}: {err}")
+                    if report["mastodon"]["errors"] and not report["mastodon"]["published"]:
+                        report["mastodon"]["status"] = "error"
+        else:
+            print("[Syndicate][Mastodon] MASTODON_INSTANCE or MASTODON_ACCESS_TOKEN not set — skipping Mastodon.")
+
     if state_dirty or not args.state_path.exists():
         save_state(args.state_path, state)
 
@@ -1437,6 +1786,7 @@ def main() -> None:
             "syndication_devto_new": len(report["devto"]["published"]),
             "syndication_gists_new": len(report["gists"]["published"]),
             "syndication_bluesky_new": len(report["bluesky"]["published"]),
+            "syndication_mastodon_new": len(report["mastodon"]["published"]),
         }
     )
     print(f"[Syndicate] Summary: {summary_line}")

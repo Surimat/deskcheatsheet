@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "updated_at": "2026-12-26T12:45:43Z",
+  "updated_at": "2026-12-26T16:30:36Z",
   "daily_counts": {
     "2026-12-26": {
       "devto": 2,
       "gists": 2,
-      "bluesky": 3
+      "bluesky": 3,
+      "mastodon": 3
     }
   },
   "articles": {
@@ -41,6 +42,32 @@
         "url": "https://dev.to/deskcheatsheet/sql-joins-cheat-sheet-inner-left-right-full-anti-join-examples-422m",
         "published_at": "2026-12-26T10:49:18Z"
       }
+    },
+    "sql-window-functions-row-number-rank-lag-lead": {
+      "title": "SQL Window Functions Cheat Sheet: ROW_NUMBER, RANK, LAG & Running Totals",
+      "category": "sql-regex",
+      "canonical_url": "https://deskcheatsheet.pages.dev/articles/sql-window-functions-row-number-rank-lag-lead/",
+      "mastodon": {
+        "id": "117853560969771494",
+        "url": "https://mastodon.social/@deskcheatsheet/117853560969771494",
+        "instance": "https://mastodon.social",
+        "media_id": "117853560850741452",
+        "has_media": true,
+        "published_at": "2026-12-26T16:30:30Z"
+      }
+    },
+    "vs-code-multi-cursor-column-selection-guide": {
+      "title": "VS Code Multi-Cursor & Column Editing Cheat Sheet (Edit 100 Lines Fast)",
+      "category": "dev-tools",
+      "canonical_url": "https://deskcheatsheet.pages.dev/articles/vs-code-multi-cursor-column-selection-guide/",
+      "mastodon": {
+        "id": "117853561398698830",
+        "url": "https://mastodon.social/@deskcheatsheet/117853561398698830",
+        "instance": "https://mastodon.social",
+        "media_id": "117853561303071422",
+        "has_media": true,
+        "published_at": "2026-12-26T16:30:36Z"
+      }
     }
   },
   "tools": {
@@ -72,6 +99,19 @@
         "url": "https://bsky.app/profile/deskcheatsheet.bsky.social/post/3n5l5cqrjcg2o",
         "has_thumb": true,
         "published_at": "2026-12-26T12:45:43Z"
+      }
+    },
+    "google-sheets-query-formula-builder": {
+      "title": "Google Sheets QUERY Formula Builder & Syntax Helper",
+      "category": "google-sheets",
+      "canonical_url": "https://deskcheatsheet.pages.dev/calculators/google-sheets-query-formula-builder/",
+      "mastodon": {
+        "id": "117853560484407927",
+        "url": "https://mastodon.social/@deskcheatsheet/117853560484407927",
+        "instance": "https://mastodon.social",
+        "media_id": "117853560320036521",
+        "has_media": true,
+        "published_at": "2026-12-26T16:30:24Z"
       }
     }
   }

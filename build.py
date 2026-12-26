@@ -1422,6 +1422,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
                     "https://gist.github.com/Surimat",
                     "https://dev.to/deskcheatsheet",
                     "https://bsky.app/profile/deskcheatsheet.bsky.social",
+                    "https://mastodon.social/@deskcheatsheet",
                     "https://www.pinterest.com/deskcheatsheet/",
                 ],
             },

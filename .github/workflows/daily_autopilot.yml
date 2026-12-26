@@ -89,7 +89,7 @@ jobs:
           SITE_URL: https://deskcheatsheet.pages.dev
         run: python3 sync_github_catalog.py
 
-      - name: Auto-syndicate to Dev.to, GitHub Gists, and Bluesky
+      - name: Auto-syndicate to Dev.to, GitHub Gists, Bluesky, and Mastodon
         id: syndicate
         continue-on-error: true
         env:
@@ -97,6 +97,8 @@ jobs:
           CATALOG_GH_TOKEN: ${{ secrets.CATALOG_GH_TOKEN }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
           SITE_URL: https://deskcheatsheet.pages.dev
         run: python3 syndicate_articles.py
 
@@ -109,7 +111,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No syndication state changes to commit."
           else
-            git commit -m "chore(syndication): record Dev.to, GitHub Gists, and Bluesky posts"
+            git commit -m "chore(syndication): record Dev.to, GitHub Gists, Bluesky, and Mastodon posts"
             git pull --rebase origin main || true
             git push origin HEAD:main
           fi
