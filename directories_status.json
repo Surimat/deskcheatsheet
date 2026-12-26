@@ -1,7 +1,7 @@
 {
   "project": "DeskCheatSheet",
   "website": "https://deskcheatsheet.pages.dev/",
-  "updated_at": "2026-12-26T17:21:00Z",
+  "updated_at": "2026-12-26T18:15:00Z",
   "budget_spent_usd": 0,
   "launch_kit_local_dir": "launch_kit/",
   "directories": [
@@ -13,7 +13,35 @@
       "dashboard_url": "https://devhunt.org/account/tools?free=DeskCheatSheet",
       "tab_open": false,
       "manual_action": null,
-      "notes": "Submitted via $0 Free launch queue with logo_512.png, 3 screenshots (01-home.png, 02-sheets-query.png, 03-xlookup.png), categories (Helpers, Docs, Code, DevOps), and first maker comment."
+      "notes": "Published via $0 Free launch queue with logo_512.png, 3 screenshots (01-home.png, 02-sheets-query.png, 03-xlookup.png), categories (Helpers, Docs, Code, DevOps), and first maker comment."
+    },
+    {
+      "name": "AlternativeTo",
+      "url": "https://alternativeto.net/",
+      "status": "pending_review",
+      "submission_url": "https://alternativeto.net/software/deskcheatsheet/about/",
+      "alternatives_url": "https://alternativeto.net/software/deskcheatsheet/",
+      "tab_open": false,
+      "manual_action": null,
+      "notes": "Submitted via $0 Free queue (declined paid priority review). Uploaded logo_512.png and all 5 screenshots (01-home.png..05-sql-cheatsheet.png), filled descriptions, tags, features (No Tracking, Lightweight, Privacy focused, No registration required), Mastodon link, GitHub reviewer note, and linked 3 alternatives (DevDocs, DevToys, Cheatography). Status: 'Your submission is waiting to be reviewed'."
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/",
+      "status": "needs_manual_step",
+      "submission_url": "https://www.producthunt.com/posts/deskcheatsheet/edit",
+      "tab_open": true,
+      "manual_action": "All 7/7 required items are complete and saved. In the open 'Schedule your launch' modal at https://www.producthunt.com/posts/deskcheatsheet/edit, pick your preferred launch date (midnight PT / 00:01 PST) and confirm scheduling (or click Cancel to keep as an unscheduled draft). Optional polish: replace '&' with 'and' in 'SQL & Regex' in the description if you want to avoid Product Hunt's '&amp;' escaping.",
+      "notes": "Saved draft ($0, no paid boosts) with logo_512.png, all 5 gallery screenshots in order (01-home.png..05-sql-cheatsheet.png), tagline (49/60 chars), 236-char short pitch, Website + GitHub + Mastodon links, Open Source checked, Pricing Free, 3/3 tags (Productivity, Spreadsheets, Developer Tools), and verbatim First Maker Comment."
+    },
+    {
+      "name": "Uneed",
+      "url": "https://www.uneed.best/",
+      "status": "skipped_paid",
+      "submission_url": "https://www.uneed.best/edit/waiting-line/101420",
+      "tab_open": true,
+      "manual_action": "Skipped per $0 budget rule: Uneed's 'Schedule your launch' modal reports 'This product isn't eligible for the free waiting line' and only offers paid launches ($19.99 Fast-track or $39.99 Pick exact date). Full draft (logo, 3 images, cover, description, tags, GitHub link) remains saved if you ever decide otherwise.",
+      "notes": "All draft fields and media saved at https://www.uneed.best/edit/waiting-line/101420; no paid plan selected."
     },
     {
       "name": "SaaSHub",
@@ -21,44 +49,17 @@
       "status": "needs_manual_step",
       "submission_url": "https://www.saashub.com/services/new?url=https%3A%2F%2Fdeskcheatsheet.pages.dev%2F&commit=Continue",
       "tab_open": true,
-      "manual_action": "In the open SaaSHub tab, enter your contact email into the required 'Contact email' field, scroll to 'Submission Type', and click the Free ($0) button (avoid paid Priority buttons).",
+      "manual_action": "In the open SaaSHub tab (no Google/GitHub OAuth available), enter your contact email into the required 'Contact email' field, scroll to 'Submission Type', and click the Free ($0) button (avoid paid Priority buttons).",
       "notes": "Verified not previously listed. Filled URL, Product Name, Tagline, Categories (Free Tools, Productivity, Developer Tools, Spreadsheets, Web App, Cheat Sheets), and Competitors (DevDocs, OverAPI, DevToys). Note: SaaSHub guidelines state free subdomains may be declined during editorial review."
-    },
-    {
-      "name": "Uneed",
-      "url": "https://www.uneed.best/",
-      "status": "needs_manual_step",
-      "submission_url": "https://www.uneed.best/submit-a-tool",
-      "tab_open": true,
-      "manual_action": "In the open Uneed tab, sign in or create an account via Google or email, upload logo/screenshots from launch_kit/ if prompted, and choose the Free ($0) 'Join the line' launch queue.",
-      "notes": "Confirmed Free ($0) queue ('Join the line') is currently available. Filled Product Name (DeskCheatSheet) and URL (https://deskcheatsheet.pages.dev/) and ran site preview scan before login gate."
     },
     {
       "name": "Fazier",
       "url": "https://fazier.com/",
       "status": "needs_manual_step",
-      "submission_url": "https://fazier.com/submit",
+      "submission_url": "https://fazier.com/launch",
       "tab_open": true,
-      "manual_action": "In the open Fazier tab, sign in with Google or email to access the submission form and submit under the Basic (Free) tier using launch_kit/copy.md and images. Note that Basic (Free) states a backlink/embed badge requirement on your site; skip if you prefer not to add a backlink.",
-      "notes": "Confirmed Basic (Free, $0) listing tier exists. Submission form is gated behind Google/Email login (no GitHub login option)."
-    },
-    {
-      "name": "AlternativeTo",
-      "url": "https://alternativeto.net/",
-      "status": "needs_manual_step",
-      "submission_url": "https://alternativeto.net/",
-      "tab_open": true,
-      "manual_action": "Complete the Cloudflare security verification in the open AlternativeTo tab, sign in, open Add Application, and submit DeskCheatSheet as a Free Online/Web App using launch_kit/copy.md and launch_kit/ screenshots.",
-      "notes": "Returned HTTP 403 Cloudflare security verification immediately on load; anti-bot challenge was not bypassed."
-    },
-    {
-      "name": "Product Hunt",
-      "url": "https://www.producthunt.com/",
-      "status": "needs_manual_step",
-      "submission_url": "https://www.producthunt.com/",
-      "tab_open": true,
-      "manual_action": "Complete the Cloudflare security verification in the open Product Hunt tab and sign in via Google or GitHub; then either create the DeskCheatSheet draft using launch_kit/copy.md, logo_512.png, and 01-home.png..05-sql-cheatsheet.png (choose publish now or schedule 00:01 PST), or reply to have the browser agent finish populating the draft.",
-      "notes": "Returned HTTP 403 Cloudflare security verification immediately on load; anti-bot challenge was not bypassed."
+      "manual_action": "Signed in and selected Basic (Free) tier with https://deskcheatsheet.pages.dev/ entered on https://fazier.com/launch. Unlocking the Free submission form requires: (1) posting 3 comments on other products on Fazier, (2) embedding a visible Fazier badge on deskcheatsheet.pages.dev (site code was not modified per constraints), and (3) clicking Verify Badge. Skip if you prefer not to add a third-party badge.",
+      "notes": "Basic (Free, $0) prerequisite gate reached; product submission fields and media uploads unlock only after badge verification and 3 comments."
     },
     {
       "name": "SimpleLister",
