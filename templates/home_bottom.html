@@ -1,7 +1,7 @@
 <section aria-labelledby="directory-heading">
   <div class="section-heading">
-    <h2 id="directory-heading">All Cheat Sheets &amp; Tools</h2>
-    <div class="filter-bar" role="group" aria-label="Filter by category">
+    <h2 id="directory-heading">Latest Cheat Sheets</h2>
+    <div class="filter-bar" role="group" aria-label="Filter latest cheat sheets by category">
       <button type="button" class="filter-btn is-active" data-category-filter="all">All</button>
       <button type="button" class="filter-btn" data-category-filter="excel">Excel</button>
       <button type="button" class="filter-btn" data-category-filter="google-sheets">Google Sheets</button>
@@ -9,11 +9,16 @@
       <button type="button" class="filter-btn" data-category-filter="sql-regex">SQL &amp; Regex</button>
       <button type="button" class="filter-btn" data-category-filter="dev-tools">VS Code &amp; Terminal</button>
       <button type="button" class="filter-btn" data-category-filter="ai-prompts">AI Prompts</button>
-      <button type="button" class="filter-btn" data-category-filter="calculators">Free Tools</button>
     </div>
   </div>
   <div class="card-grid" id="directory-grid">
-    {{ALL_CARDS}}
+    {{LATEST_ARTICLE_CARDS}}
   </div>
-  <p id="directory-empty" class="search-empty" style="display:none;">No matching cheat sheets found. Try another keyword or switch category.</p>
+  <p id="directory-empty" class="search-empty" style="display:none;">No featured cheat sheets in this category yet. Browse the full category hub below.</p>
+  <nav class="hub-links-strip" aria-label="Browse all cheat sheet categories">
+    <span class="hub-links-strip__label">Browse all {{TOTAL_ARTICLES}} cheat sheets by category:</span>
+    <div class="hub-links-strip__items">
+      {{CATEGORY_HUB_LINKS}}
+    </div>
+  </nav>
 </section>

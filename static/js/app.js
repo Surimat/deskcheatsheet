@@ -63,7 +63,7 @@
         }
 
         resultsBox.innerHTML = matches
-          .slice(0, 8)
+          .slice(0, 10)
           .map(function (item) {
             return (
               '<a class="search-result-item" href="' +
@@ -122,7 +122,6 @@
   }
 
   function bindHomeDirectoryFilter() {
-    var heroInput = document.getElementById("home-filter-search");
     var filterBtns = document.querySelectorAll("[data-category-filter]");
     var cards = document.querySelectorAll("[data-directory-card]");
     var emptyNotice = document.getElementById("directory-empty");
@@ -131,21 +130,17 @@
     var activeCategory = "all";
 
     function applyFilters() {
-      var q = heroInput ? heroInput.value.trim().toLowerCase() : "";
       var visible = 0;
 
       cards.forEach(function (card) {
         var cat = card.getAttribute("data-category") || "";
         var topicCat = card.getAttribute("data-topic-category") || "";
-        var title = (card.getAttribute("data-title") || "").toLowerCase();
         var catOk =
           activeCategory === "all" ||
           cat === activeCategory ||
           (topicCat && topicCat === activeCategory);
-        var textOk = !q || title.indexOf(q) !== -1;
-        var show = catOk && textOk;
-        card.classList.toggle("is-hidden", !show);
-        if (show) visible += 1;
+        card.classList.toggle("is-hidden", !catOk);
+        if (catOk) visible += 1;
       });
 
       if (emptyNotice) {
@@ -162,10 +157,6 @@
         applyFilters();
       });
     });
-
-    if (heroInput) {
-      heroInput.addEventListener("input", applyFilters);
-    }
   }
 
   function bindNavDropdowns() {

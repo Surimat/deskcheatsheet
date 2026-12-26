@@ -1,7 +1,7 @@
 <section class="page-hero">
   <h1>Free Cheat Sheets &amp; Tools for Excel, Sheets, Windows 11, SQL, VS Code &amp; AI</h1>
   <p>Skip the 2,000-word fluff. Grab copy-ready Excel &amp; Google Sheets formulas, Windows 11 fixes, SQL &amp; Regex patterns, VS Code &amp; Terminal shortcuts, AI prompts, and interactive online tools.</p>
-  <div class="hero-search-bar">
+  <div class="hero-search-bar" data-search-root>
     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <circle cx="11" cy="11" r="7"/>
       <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
@@ -9,9 +9,12 @@
     <input
       type="search"
       id="home-filter-search"
-      placeholder="Search XLOOKUP, QUERY, 0x80070005, SQL JOIN, cron..."
-      aria-label="Filter cheat sheets by title"
+      placeholder="Search XLOOKUP, QUERY, 0x80070005, SQL JOIN, PSU..."
+      aria-label="Search all cheat sheets and free tools"
+      autocomplete="off"
+      data-search-input
     >
+    <div class="search-results search-results--hero" data-search-results role="listbox" aria-label="Search suggestions"></div>
   </div>
   <div class="hero-stats">
     <span class="hero-pill">{{TOTAL_ARTICLES}} Verified Cheat Sheets</span>

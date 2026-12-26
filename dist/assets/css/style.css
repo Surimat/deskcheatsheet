@@ -400,6 +400,8 @@ svg {
 
 /* Page Header / Hero */
 .page-hero {
+  position: relative;
+  z-index: 2;
   background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
@@ -1932,6 +1934,62 @@ svg {
   .print-btn {
     margin-left: 0;
   }
+}
+
+.hero-search-bar .search-results--hero {
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.section-footer-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.hub-links-strip {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-links-strip__label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+
+.hub-links-strip__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hub-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.hub-pill-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .print-source-footer {

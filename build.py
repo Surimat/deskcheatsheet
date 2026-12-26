@@ -516,6 +516,59 @@ def render_template(template_str: str, context: Dict[str, str]) -> str:
     return result
 
 
+def select_featured_tools(tools: List[Dict[str, Any]], limit: int = 6) -> List[Dict[str, Any]]:
+    """Select up to `limit` newest tools, covering distinct verticals first for homepage breadth."""
+    indexed = list(enumerate(tools))
+    indexed.sort(key=lambda pair: (str(pair[1].get("date") or ""), -pair[0]), reverse=True)
+    selected: List[Dict[str, Any]] = []
+    seen_slugs: Set[str] = set()
+    seen_topics: Set[str] = set()
+    for _, tool in indexed:
+        topic = str(tool.get("topic_category") or "")
+        if topic not in seen_topics and tool["slug"] not in seen_slugs:
+            selected.append(tool)
+            seen_slugs.add(tool["slug"])
+            seen_topics.add(topic)
+            if len(selected) >= limit:
+                return selected
+    for _, tool in indexed:
+        if tool["slug"] not in seen_slugs:
+            selected.append(tool)
+            seen_slugs.add(tool["slug"])
+            if len(selected) >= limit:
+                break
+    return selected
+
+
+def select_latest_articles(
+    articles: List[Dict[str, Any]], per_category: int = 2, limit: int = 12
+) -> List[Dict[str, Any]]:
+    """Select up to `limit` latest cheat sheets (up to `per_category` per vertical across all 6 verticals)."""
+    verticals = ("excel", "google-sheets", "windows-11", "sql-regex", "dev-tools", "ai-prompts")
+    selected: List[Dict[str, Any]] = []
+    seen_slugs: Set[str] = set()
+
+    for cat in verticals:
+        cat_items = [a for a in articles if a["category"] == cat]
+        cat_items.sort(key=lambda a: (str(a.get("date") or ""), a["title"].lower()), reverse=True)
+        for art in cat_items[:per_category]:
+            if art["slug"] not in seen_slugs:
+                selected.append(art)
+                seen_slugs.add(art["slug"])
+                if len(selected) >= limit:
+                    return selected
+
+    if len(selected) < limit:
+        remaining = [a for a in articles if a["slug"] not in seen_slugs]
+        remaining.sort(key=lambda a: (str(a.get("date") or ""), a["title"].lower()), reverse=True)
+        for art in remaining:
+            selected.append(art)
+            seen_slugs.add(art["slug"])
+            if len(selected) >= limit:
+                break
+    return selected
+
+
 def build_card_html(item: Dict[str, Any], include_filter_attrs: bool = False) -> str:
     cat = item["category"]
     cat_label = item["category_label"]
@@ -1137,8 +1190,23 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "</a>"
         )
 
-    calc_cards_html = "\n".join(build_card_html(c) for c in CALCULATORS)
-    all_cards_html = "\n".join(build_card_html(item, include_filter_attrs=True) for item in articles + CALCULATORS)
+    featured_tools = select_featured_tools(CALCULATORS, limit=6)
+    latest_articles = select_latest_articles(articles, per_category=2, limit=12)
+
+    calc_cards_html = "\n".join(build_card_html(c) for c in featured_tools)
+    latest_article_cards_html = "\n".join(
+        build_card_html(item, include_filter_attrs=True) for item in latest_articles
+    )
+
+    hub_links_html: List[str] = []
+    for cat_slug in ("excel", "google-sheets", "windows-11", "sql-regex", "dev-tools", "ai-prompts"):
+        info = CATEGORIES[cat_slug]
+        count = sum(1 for a in articles if a["category"] == cat_slug)
+        hub_links_html.append(
+            f'<a class="hub-pill-link" href="/{cat_slug}/">'
+            f'{html.escape(info["label"])} ({count}) &rarr;'
+            "</a>"
+        )
 
     home_header = render_template(
         load_template("home_header.html"),
@@ -1152,11 +1220,16 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
         {
             "CATEGORY_CARDS": "\n".join(cat_cards_html),
             "CALCULATOR_CARDS": calc_cards_html,
+            "TOTAL_CALCULATORS": str(len(CALCULATORS)),
         },
     )
     home_bottom = render_template(
         load_template("home_bottom.html"),
-        {"ALL_CARDS": all_cards_html},
+        {
+            "LATEST_ARTICLE_CARDS": latest_article_cards_html,
+            "TOTAL_ARTICLES": str(len(articles)),
+            "CATEGORY_HUB_LINKS": "\n".join(hub_links_html),
+        },
     )
     org_same_as = [
         "https://github.com/Surimat/awesome-desk-cheatsheets",
