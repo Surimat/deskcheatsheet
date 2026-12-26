@@ -1405,6 +1405,28 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
 
     # 5. Required Static Pages: About, Privacy Policy, Contact, 404
     page_header_tpl = load_template("page_header.html")
+    about_ld = json_ld_tag(
+        {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "About DeskCheatSheet",
+            "url": f"{site_url}/about/",
+            "description": "Learn how DeskCheatSheet builds verified, zero-fluff cheat sheets and client-side browser tools for Excel, Google Sheets, Windows 11, SQL, Regex, VS Code, and AI prompts.",
+            "mainEntity": {
+                "@type": "Organization",
+                "name": "DeskCheatSheet",
+                "url": f"{site_url}/",
+                "logo": f"{site_url}/assets/img/favicon.svg",
+                "sameAs": [
+                    "https://github.com/Surimat/awesome-desk-cheatsheets",
+                    "https://gist.github.com/Surimat",
+                    "https://dev.to/deskcheatsheet",
+                    "https://bsky.app/profile/deskcheatsheet.bsky.social",
+                    "https://www.pinterest.com/deskcheatsheet/",
+                ],
+            },
+        }
+    )
     static_pages = [
         (
             "about/index.html",
@@ -1412,9 +1434,10 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "About",
             "Editorial",
             "About DeskCheatSheet",
-            "Learn how DeskCheatSheet builds verified, clutter-free cheat sheets for Excel, Windows 11, AI prompts, and desk calculators.",
+            "Learn how DeskCheatSheet builds verified, zero-fluff cheat sheets and client-side browser tools for Excel, Google Sheets, Windows 11, SQL, Regex, VS Code, and AI prompts.",
             "about_top.html",
             "about_bottom.html",
+            about_ld,
         ),
         (
             "privacy-policy/index.html",
@@ -1425,6 +1448,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "How DeskCheatSheet handles hosting logs, browser-only calculators, advertising disclosures, and privacy requests.",
             "privacy_top.html",
             "privacy_bottom.html",
+            "",
         ),
         (
             "contact/index.html",
@@ -1432,12 +1456,13 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             "Contact",
             "Support",
             "Contact DeskCheatSheet",
-            "Suggest a new Excel, Windows 11, or AI prompt cheat sheet, report a correction, or reach our editorial team.",
+            "Suggest a new Excel, Google Sheets, Windows 11, SQL, Dev Tools, or AI prompt cheat sheet, report a correction, or reach our editorial team.",
             "contact_top.html",
             "contact_bottom.html",
+            "",
         ),
     ]
-    for rel_path, url_path, label, badge, title, desc, top_tpl, bottom_tpl in static_pages:
+    for rel_path, url_path, label, badge, title, desc, top_tpl, bottom_tpl, extra_ld in static_pages:
         header_html = render_template(
             page_header_tpl,
             {
@@ -1456,6 +1481,7 @@ def build_site(site_url: str = DEFAULT_SITE_URL) -> Dict[str, Any]:
             page_header=header_html,
             content_top=load_template(top_tpl),
             content_bottom=load_template(bottom_tpl),
+            structured_data=extra_ld,
             priority="0.5",
             changefreq="monthly",
         )
