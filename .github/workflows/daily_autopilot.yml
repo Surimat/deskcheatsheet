@@ -88,13 +88,14 @@ jobs:
           SITE_URL: https://deskcheatsheet.pages.dev
         run: python3 sync_github_catalog.py
 
-      - name: Auto-syndicate up to 2 articles to Dev.to and Hashnode
+      - name: Auto-syndicate to Dev.to, GitHub Gists, and Bluesky
         id: syndicate
         continue-on-error: true
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
-          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+          CATALOG_GH_TOKEN: ${{ secrets.CATALOG_GH_TOKEN }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           SITE_URL: https://deskcheatsheet.pages.dev
         run: python3 syndicate_articles.py
 
@@ -107,7 +108,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No syndication state changes to commit."
           else
-            git commit -m "chore(syndication): record Dev.to and Hashnode cross-posts"
+            git commit -m "chore(syndication): record Dev.to, GitHub Gists, and Bluesky posts"
             git pull --rebase origin main || true
             git push origin HEAD:main
           fi

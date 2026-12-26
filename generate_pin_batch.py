@@ -184,23 +184,28 @@ def _build_seo_description(desc: str, category: str, is_tool: bool, keywords: st
     return _trim_limit(short, 495)
 
 
-def _load_manual_published_pairs() -> Tuple[Set[str], Set[Tuple[str, str]]]:
+def _load_published_pin_state() -> Tuple[Set[str], Set[Tuple[str, str]], Set[str]]:
     manual_slugs: Set[str] = set()
     manual_pairs: Set[Tuple[str, str]] = set()
+    rss_slugs: Set[str] = set()
     if not PUBLISHED_PATH.exists():
-        return manual_slugs, manual_pairs
+        return manual_slugs, manual_pairs, rss_slugs
     try:
         data = json.loads(PUBLISHED_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return manual_slugs, manual_pairs
+        return manual_slugs, manual_pairs, rss_slugs
     for entry in data.get("published", []):
         status = str(entry.get("status") or "").lower()
         slug = str(entry.get("slug") or "").strip()
         variant = str(entry.get("variant") or "A").strip().upper()
-        if status == "published_manual" and slug:
+        if not slug:
+            continue
+        if status == "published_manual":
             manual_slugs.add(slug)
             manual_pairs.add((slug, variant))
-    return manual_slugs, manual_pairs
+        elif status == "published_rss":
+            rss_slugs.add(slug)
+    return manual_slugs, manual_pairs, rss_slugs
 
 
 def collect_catalog(site_url: str) -> List[Dict[str, Any]]:
@@ -286,9 +291,11 @@ def generate_batch(
     """
     Generate `count` visually varied 1000x1500 px pins + ready-to-upload Pinterest metadata.
     Skips any (slug, variant) already recorded as `published_manual` in published_pins.json.
+    For items already published via RSS (`published_rss`, which uses standard Variant A),
+    strictly prioritizes visually distinct variants B and C to avoid duplicate card layouts.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
-    manual_slugs, manual_pairs = _load_manual_published_pairs()
+    manual_slugs, manual_pairs, rss_slugs = _load_published_pin_state()
     catalog = collect_catalog(site_url)
     by_slug = {item["slug"]: item for item in catalog}
 
@@ -309,12 +316,28 @@ def generate_batch(
             ordered.append(item)
             seen.add(item["slug"])
 
+    rss_distinct_variants: Tuple[str, ...] = ("B", "C")
+    rss_idx = 0
     batch: List[Dict[str, Any]] = []
     for idx, item in enumerate(ordered):
         if len(batch) >= count:
             break
-        variant = variants_cycle[idx % len(variants_cycle)]
-        if (item["slug"], variant) in manual_pairs:
+        if not include_rss_items and item["slug"] in rss_slugs:
+            continue
+        if item["slug"] in rss_slugs:
+            # Never duplicate standard Variant A for items already released in RSS feeds
+            preferred = [
+                rss_distinct_variants[(rss_idx + offset) % len(rss_distinct_variants)]
+                for offset in range(len(rss_distinct_variants))
+            ]
+            rss_idx += 1
+        else:
+            preferred = [
+                variants_cycle[(idx + offset) % len(variants_cycle)]
+                for offset in range(len(variants_cycle))
+            ]
+        variant = next((v for v in preferred if (item["slug"], v) not in manual_pairs), None)
+        if variant is None:
             continue
 
         hook_title = _make_variant_hook(item["title"], variant, item["is_tool"])

@@ -1,10 +1,11 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-26T10:49:25Z",
+  "version": 2,
+  "updated_at": "2026-12-26T12:45:43Z",
   "daily_counts": {
     "2026-12-26": {
       "devto": 2,
-      "hashnode": 0
+      "gists": 2,
+      "bluesky": 3
     }
   },
   "articles": {
@@ -16,6 +17,19 @@
         "id": 5376028,
         "url": "https://dev.to/deskcheatsheet/vs-code-keyboard-shortcuts-cheat-sheet-editing-navigation-multi-cursor-2l9i",
         "published_at": "2026-12-26T10:49:15Z"
+      },
+      "gists": {
+        "id": "a63ea305b5e6115db7094bf8c7d9ecf1",
+        "url": "https://gist.github.com/Surimat/a63ea305b5e6115db7094bf8c7d9ecf1",
+        "filename": "vs-code-keyboard-shortcuts-cheat-sheet-windows-mac.md",
+        "published_at": "2026-12-26T12:41:59Z"
+      },
+      "bluesky": {
+        "uri": "at://did:plc:ptjs2wab3nmopqluzqkzo7b5/app.bsky.feed.post/3n5l5cirqez2a",
+        "cid": "bafyreifjow5iimny7w2kiag4sfkls74etumb3ldkwpifn7btres6kc7xum",
+        "url": "https://bsky.app/profile/deskcheatsheet.bsky.social/post/3n5l5cirqez2a",
+        "has_thumb": true,
+        "published_at": "2026-12-26T12:45:34Z"
       }
     },
     "sql-joins-complete-cheat-sheet-examples": {
@@ -26,6 +40,38 @@
         "id": 5376029,
         "url": "https://dev.to/deskcheatsheet/sql-joins-cheat-sheet-inner-left-right-full-anti-join-examples-422m",
         "published_at": "2026-12-26T10:49:18Z"
+      }
+    }
+  },
+  "tools": {
+    "windows-11-psu-wattage-calculator": {
+      "title": "PC Power Supply (PSU) Wattage & Headroom Calculator",
+      "category": "windows-11",
+      "canonical_url": "https://deskcheatsheet.pages.dev/calculators/windows-11-psu-wattage-calculator/",
+      "gists": {
+        "id": "141dfef158cb84845a67bee5ff1412ff",
+        "url": "https://gist.github.com/Surimat/141dfef158cb84845a67bee5ff1412ff",
+        "filename": "pc-psu-headroom-quick-reference.md",
+        "published_at": "2026-12-26T12:42:04Z"
+      },
+      "bluesky": {
+        "uri": "at://did:plc:ptjs2wab3nmopqluzqkzo7b5/app.bsky.feed.post/3n5l5cmpoob2o",
+        "cid": "bafyreibhvhfm2a6dxuk2kaizqi53gofs6h3xwtstgcpneoteb5hvpc7jzy",
+        "url": "https://bsky.app/profile/deskcheatsheet.bsky.social/post/3n5l5cmpoob2o",
+        "has_thumb": true,
+        "published_at": "2026-12-26T12:45:38Z"
+      }
+    },
+    "vlookup-to-xlookup-converter": {
+      "title": "VLOOKUP to XLOOKUP Formula Converter",
+      "category": "excel",
+      "canonical_url": "https://deskcheatsheet.pages.dev/calculators/vlookup-to-xlookup-converter/",
+      "bluesky": {
+        "uri": "at://did:plc:ptjs2wab3nmopqluzqkzo7b5/app.bsky.feed.post/3n5l5cqrjcg2o",
+        "cid": "bafyreicksyeoxkcjpaeszpkvloqajqo3tsyi2q7jdb3tlk24rnyihxrkvy",
+        "url": "https://bsky.app/profile/deskcheatsheet.bsky.social/post/3n5l5cqrjcg2o",
+        "has_thumb": true,
+        "published_at": "2026-12-26T12:45:43Z"
       }
     }
   }

@@ -961,7 +961,7 @@ def main() -> None:
     parser.add_argument(
         "--syndication-summary",
         default=os.environ.get("SYNDICATION_SUMMARY", ""),
-        help="Compact Dev.to / Hashnode syndication summary.",
+        help="Compact Dev.to / Gists / Bluesky syndication summary.",
     )
     parser.add_argument(
         "--catalog-status",
